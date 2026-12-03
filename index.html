@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#65935A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HALO Tabata">
+  <title>HALO — Tabata Timer</title>
+  <style>
+    :root {
+      /* Paleta extraída del logo HALO */
+      --halo-green: #65935A;
+      --halo-green-dark: #4E7545;
+      --halo-green-deep: #385531;
+      --halo-cream: #DCD8C8;
+      --halo-cream-light: #EFECE2;
+      --halo-cream-card: #E6E2D3;
+      --halo-ink: #273823;
+      --halo-ink-soft: #4A6344;
+
+      /* Colores de fases armonizados con la paleta HALO */
+      --color-prepare: #5B8A4E;
+      --color-work: #C84B31;
+      --color-rest: #4A7C7E;
+      --color-rest-sets: #3E6B7A;
+      --color-cooldown: #4E7545;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--halo-cream);
+      color: var(--halo-ink);
+      user-select: none;
+    }
+
+    /* Logo HALO reutilizable */
+    .halo-logo-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--halo-cream);
+      color: var(--halo-green);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.04em;
+      line-height: 0.86;
+      border-radius: 7px;
+      padding: 4px 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+    .halo-logo-badge span {
+      display: flex;
+      gap: 2px;
+    }
+    .halo-logo-sm {
+      font-size: 11px;
+      width: 34px;
+      height: 30px;
+    }
+    .halo-logo-md {
+      font-size: 15px;
+      width: 46px;
+      height: 40px;
+      border-radius: 9px;
+    }
+    .halo-logo-timer {
+      font-size: 12px;
+      width: 38px;
+      height: 32px;
+      opacity: 0.92;
+    }
+
+    /* ================= PANTALLA PRINCIPAL (EDITOR) ================= */
+    #screen-setup {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      background: var(--halo-cream);
+    }
+
+    .top-bar {
+      background-color: var(--halo-green);
+      color: var(--halo-cream-light);
+      padding-top: max(10px, env(safe-area-inset-top));
+      flex-shrink: 0;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      height: 50px;
+      gap: 6px;
+    }
+
+    .nav-left-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--halo-cream-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .icon-btn:active { opacity: 0.65; }
+
+    .segmented-control {
+      display: flex;
+      background: rgba(25, 42, 22, 0.28);
+      border-radius: 8px;
+      padding: 2px;
+      width: 124px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: rgba(239, 236, 226, 0.75);
+      padding: 5px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .seg-btn.active {
+      background: var(--halo-cream);
+      color: var(--halo-green-dark);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .summary-strip {
+      background-color: var(--halo-green-dark);
+      color: var(--halo-cream-light);
+      text-align: center;
+      padding: 6px 12px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      border-top: 1px solid rgba(220, 216, 200, 0.2);
+    }
+
+    /* Lista de parámetros */
+    .params-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 16px 16px 12px;
+      -webkit-overflow-scrolling: touch;
+      background-color: var(--halo-cream-light);
+    }
+
+    .param-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(101, 147, 90, 0.22);
+    }
+    .param-row:last-child {
+      border-bottom: none;
+    }
+
+    .param-icons {
+      width: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--halo-green);
+      flex-shrink: 0;
+    }
+
+    .param-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .param-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--halo-ink);
+      margin-bottom: 4px;
+    }
+
+    .param-desc {
+      font-size: 15px;
+      color: var(--halo-green-dark);
+      margin-bottom: 8px;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 4px;
+      min-height: 24px;
+    }
+    .param-desc:active { background: var(--halo-cream); }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 270px;
+      padding: 2px 8px;
+    }
+
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--halo-green);
+      color: var(--halo-cream-light);
+      border: none;
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(39, 56, 35, 0.22);
+    }
+    .circle-btn:active {
+      transform: scale(0.92);
+      background-color: var(--halo-green-dark);
+    }
+
+    .param-value {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--halo-ink);
+      min-width: 70px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* Barra inferior con Reiniciar y EMPEZAR */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+      background: var(--halo-cream);
+      border-top: 1px solid rgba(101, 147, 90, 0.25);
+      flex-shrink: 0;
+    }
+
+    .reset-btn {
+      width: 56px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--halo-green);
+      background: var(--halo-cream-light);
+      color: var(--halo-green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .reset-btn:active { background: var(--halo-cream); }
+
+    .start-btn {
+      flex: 1;
+      height: 54px;
+      border-radius: 14px;
+      background-color: var(--halo-green);
+      color: var(--halo-cream-light);
+      border: none;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(39, 56, 35, 0.28);
+    }
+    .start-btn:active {
+      background-color: var(--halo-green-dark);
+      transform: scale(0.99);
+    }
+
+    /* Vista guardados (Pestaña 2) */
+    #view-saved {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--halo-cream-light);
+    }
+    .saved-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--halo-cream);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(101, 147, 90, 0.25);
+    }
+    .saved-banner-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--halo-ink);
+    }
+    .saved-banner-sub {
+      font-size: 13px;
+      color: var(--halo-ink-soft);
+    }
+    .workout-card {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 4px rgba(39, 56, 35, 0.08);
+      border-left: 5px solid var(--halo-green);
+      cursor: pointer;
+    }
+    .workout-card h3 { font-size: 17px; color: var(--halo-ink); margin-bottom: 4px; }
+    .workout-card p { font-size: 14px; color: var(--halo-ink-soft); }
+
+    /* ================= PANTALLA DE EJECUCIÓN (TIMER) ================= */
+    #screen-timer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: #F7F5EE;
+      z-index: 100;
+      flex-direction: column;
+      transition: background-color 0.25s ease;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: rgba(247, 245, 238, 0.28);
+      z-index: 10;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--halo-cream);
+      width: 0%;
+      transition: width 0.2s linear;
+    }
+
+    .timer-layout {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+
+    .timer-left-pane {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .timer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      min-height: 56px;
+      gap: 8px;
+    }
+
+    .timer-header-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .timer-phase-title {
+      font-size: clamp(28px, 7.5vw, 46px);
+      font-weight: 300;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-center-display {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-big-number {
+      font-size: clamp(130px, 38vw, 240px);
+      font-weight: 300;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-desc-sub {
+      font-size: 21px;
+      font-weight: 400;
+      opacity: 0.92;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .timer-right-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .intervals-queue {
+      max-height: 230px;
+      overflow-y: auto;
+      margin: 0 4px 8px 4px;
+      scrollbar-width: none;
+    }
+    .intervals-queue::-webkit-scrollbar { display: none; }
+
+    .queue-item {
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 21px;
+      font-weight: 400;
+      border-bottom: 1px solid rgba(247, 245, 238, 0.45);
+      opacity: 0.92;
+      transition: all 0.2s;
+    }
+    .queue-item:last-child { border-bottom: none; }
+    .queue-item.active {
+      background-color: rgba(0, 0, 0, 0.26);
+      border-radius: 8px;
+      font-weight: 600;
+      opacity: 1;
+      border-bottom-color: transparent;
+    }
+
+    .timer-footer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 16px 6px 16px;
+      height: 60px;
+    }
+
+    .cycle-counter {
+      font-size: clamp(32px, 8vw, 44px);
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= MODO HORIZONTAL (DUPLICAR PANTALLA / LANDSCAPE) ================= */
+    @media (orientation: landscape) {
+      .timer-layout {
+        flex-direction: row;
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .timer-left-pane {
+        width: 55%;
+        border-right: 1px solid rgba(247, 245, 238, 0.72);
+        padding-right: 12px;
+      }
+
+      .timer-big-number {
+        font-size: clamp(110px, 34vh, 210px);
+      }
+
+      .timer-right-pane {
+        width: 45%;
+        padding-left: 12px;
+        justify-content: flex-start;
+      }
+
+      .intervals-queue {
+        max-height: 100%;
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .queue-item {
+        font-size: clamp(18px, 4.2vh, 25px);
+        padding: 11px 10px;
+      }
+
+      .timer-footer-controls {
+        padding: 0 12px;
+        height: 52px;
+      }
+    }
+
+    /* ================= MODALES (VISTA PREVIA & AJUSTES) ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(39, 56, 35, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .preview-card {
+      background: var(--halo-cream-light);
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      border-radius: 22px;
+      padding: 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border: 2px solid var(--halo-green);
+    }
+
+    .close-red-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #C84B31;
+      color: white;
+      border: none;
+      font-size: 17px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .preview-scroll {
+      overflow-y: auto;
+      text-align: center;
+      padding-top: 6px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--halo-ink);
+    }
+
+    .pv-logo-top {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .pv-header-stats { margin-bottom: 16px; }
+    .pv-cycle { font-weight: 600; margin: 14px 0 8px 0; color: var(--halo-ink); }
+    .pv-green { color: #4E7545; font-weight: 500; }
+    .pv-red { color: #C84B31; font-weight: 500; }
+    .pv-blue { color: #3D6B6D; font-weight: 500; }
+    .pv-finish { margin: 14px 0; padding-bottom: 14px; border-bottom: 1px solid rgba(101, 147, 90, 0.3); font-weight: 600; }
+    .pv-hint { font-size: 15px; color: var(--halo-ink-soft); margin-top: 12px; line-height: 1.4; }
+
+    /* Modal Ajustes */
+    #modal-settings {
+      padding: 0;
+      align-items: flex-end;
+    }
+    .settings-sheet {
+      background: var(--halo-cream-light);
+      width: 100%;
+      height: 92vh;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .settings-nav {
+      background: var(--halo-green);
+      color: var(--halo-cream-light);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .settings-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .settings-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .settings-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--halo-ink-soft);
+      text-transform: uppercase;
+      margin: 12px 0 6px 12px;
+    }
+    .settings-group {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(101, 147, 90, 0.2);
+    }
+    .settings-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid #ECEAE0;
+      color: var(--halo-ink);
+      font-size: 16px;
+      gap: 12px;
+    }
+    .settings-item:last-child { border-bottom: none; }
+    .settings-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* Switch estilo iOS */
+    .ios-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      appearance: none;
+      background: #D6D3C7;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.25s;
+      flex-shrink: 0;
+    }
+    .ios-switch:checked { background: var(--halo-green); }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: 0.25s;
+    }
+    .ios-switch:checked::after { left: 22px; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PANTALLA 1: CONFIGURADOR ================= -->
+  <div id="screen-setup">
+    <header class="top-bar">
+      <div class="nav-row">
+        <div class="nav-left-group">
+          <div class="halo-logo-badge halo-logo-sm" title="HALO">
+            <span>H A</span>
+            <span>L O</span>
+          </div>
+          <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="segmented-control">
+          <button class="seg-btn active" id="tab-editor" aria-label="Editor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+            </svg>
+          </button>
+          <button class="seg-btn" id="tab-saved" aria-label="Guardados">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="nav-right">
+          <button class="icon-btn" id="btn-preview" aria-label="Vista previa">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-save-workout" aria-label="Guardar rutina">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="summary-strip" id="top-summary">46 seg • 5 intervalos</div>
+    </header>
+
+    <!-- Vista 1: Parámetros -->
+    <main class="params-list" id="view-editor">
+      <!-- Preparación -->
+      <div class="param-row">
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/>
+          </svg>
+        </div>
+        <div class="param-content">
+          <div class="param-title">Preparación</div>
+          <div class="stepper-row">
+            <button class="circle-btn" data-key="prepare" data-delta="-1">−</button>
+            <span class="param-value" id="val-prepare" data-key="prepare">10</span>
+            <button class="circle-btn" data-key="prepare" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trabajo -->
+      <div class="param-row">
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
+          </svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+        </div>
+        <div class="param-content">
+          <div class="param-title">Trabajo</div>
+          <div class="param-desc" id="desc-work" onclick="editDesc('work')">Añadir descripción</div>
+          <div class="stepper-row">
+            <button class="circle-btn" data-key="work" data-delta="-1">−</button>
+            <span class="param-value" id="val-work" data-key="work">10</span>
+            <button class="circle-btn" data-key="work" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Descanso -->
+      <div class="param-row">
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/>
+          </svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+        </div>
+        <div class="param-content">
+          <div class="param-title">Descanso</div>
+          <div class="param-desc" id="desc-rest" onclick="editDesc('rest')">Añadir descripción</div>
+          <div class="stepper-row">
+            <button class="circle-btn" data-key="rest" data-delta="-1">−</button>
+            <span class="param-value" id="val-rest" data-key="rest">10</span>
+            <button class="circle-btn" data-key="rest" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ciclos -->
+      <div class="param-row">
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+          </svg>
+        </div>
+        <div class="param-content">
+          <div class="param-title">Ciclos (trabajo y descanso)</div>
+          <div class="stepper-row">
+            <button class="circle-btn" data-key="cycles" data-delta="-1">−</button>
+            <span class="param-value" id="val-cycles" data-key="cycles">2</span>
+            <button class="circle-btn" data-key="cycles" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Series -->
+      <div class="param-row">
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+          </svg>
+        </div>
+        <div class="param-content">
+          <div class="param-title">Series (repetir todo)</div>
+          <div class="stepper-row">
+            <button class="circle-btn" data-key="sets" data-delta="-1">−</button>
+            <span class="param-value" id="val-sets" data-key="sets">1</span>
+            <button class="circle-btn" data-key="sets" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Descanso entre series -->
+      <div class="param-row">
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 11v2h10v-2c0-1.86 1.28-3.41 3-3.86V6c0-1.65-1.35-3-3-3H7C5.35 3 4 4.35 4 6v1.14c1.72.45 3 2 3 3.86zm14-2c-1.1 0-2 .9-2 2v4H5v-4c0-1.1-.9-2-2-2s-2 .9-2 2v5c0 1.65 1.35 3 3 3v1c0 .55.45 1 1 1s1-.45 1-1v-1h12v1c0 .55.45 1 1 1s1-.45 1-1v-1c1.65 0 3-1.35 3-3v-5c0-1.1-.9-2-2-2z"/>
+          </svg>
+        </div>
+        <div class="param-content">
+          <div class="param-title">Descanso entre series</div>
+          <div class="stepper-row">
+            <button class="circle-btn" data-key="restSets" data-delta="-1">−</button>
+            <span class="param-value" id="val-restSets" data-key="restSets">0</span>
+            <button class="circle-btn" data-key="restSets" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enfriamiento -->
+      <div class="param-row">
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 9V6c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v3c-1.1 0-2 .9-2 2v5h1.33L4 19h1l.67-3h12.67l.66 3h1l.67-3H22v-5c0-1.1-.9-2-2-2zm-2 0H6V6h12v3z"/>
+          </svg>
+        </div>
+        <div class="param-content">
+          <div class="param-title">Enfriamiento</div>
+          <div class="stepper-row">
+            <button class="circle-btn" data-key="cooldown" data-delta="-1">−</button>
+            <span class="param-value" id="val-cooldown" data-key="cooldown">6</span>
+            <button class="circle-btn" data-key="cooldown" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Vista 2: Entrenamientos Guardados -->
+    <div id="view-saved"></div>
+
+    <!-- Barra inferior -->
+    <footer class="bottom-bar">
+      <button class="reset-btn" id="btn-reset-defaults" aria-label="Restablecer valores">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+        </svg>
+      </button>
+      <button class="start-btn" id="btn-start">EMPEZAR</button>
+    </footer>
+  </div>
+
+  <!-- ================= PANTALLA 2: TEMPORIZADOR ACTIVO (VERTICAL Y HORIZONTAL) ================= -->
+  <div id="screen-timer">
+    <div class="progress-track">
+      <div class="progress-fill" id="timer-progress-bar"></div>
+    </div>
+
+    <div class="timer-layout">
+      <div class="timer-left-pane">
+        <div class="timer-header">
+          <button class="icon-btn" id="btn-exit-timer" aria-label="Volver">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="timer-header-center">
+            <div class="halo-logo-badge halo-logo-timer" title="HALO">
+              <span>H A</span>
+              <span>L O</span>
+            </div>
+            <div class="timer-phase-title" id="timer-header-label">Preparación</div>
+          </div>
+
+          <button class="icon-btn" id="btn-pause-resume" aria-label="Pausar o continuar">
+            <svg id="icon-pause" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1.5"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1.5"></rect>
+            </svg>
+            <svg id="icon-play" style="display:none;" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+        </div>
+
+        <div class="timer-center-display">
+          <div class="timer-big-number" id="timer-seconds">10</div>
+          <div class="timer-desc-sub" id="timer-current-desc"></div>
+        </div>
+
+        <div id="portrait-queue-slot"></div>
+
+        <div class="timer-footer-controls">
+          <button class="icon-btn" id="btn-prev-interval" aria-label="Intervalo anterior">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="3"></line>
+            </svg>
+          </button>
+
+          <div class="cycle-counter" id="timer-cycle-indicator">1/2</div>
+
+          <button class="icon-btn" id="btn-next-interval" aria-label="Siguiente intervalo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="3"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="timer-right-pane" id="landscape-queue-slot">
+        <div class="intervals-queue" id="intervals-queue-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 1: VISTA PREVIA (OJO) ================= -->
+  <div class="modal-backdrop" id="modal-preview">
+    <div class="preview-card">
+      <button class="close-red-btn" id="btn-close-preview">✕</button>
+      <div class="preview-scroll" id="preview-content"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: AJUSTES ================= -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="settings-sheet">
+      <div class="settings-nav">
+        <div class="settings-nav-brand">
+          <div class="halo-logo-badge halo-logo-sm">
+            <span>H A</span>
+            <span>L O</span>
+          </div>
+          <span>Ajustes</span>
+        </div>
+        <button class="icon-btn" id="btn-close-settings" style="font-size:17px;font-weight:600;">Cerrar</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-section-title">TEMPORIZADOR</div>
+        <div class="settings-group">
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#65935A;">M:S</div>
+              <span>Mostrar tiempo en minutos y segundos</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-ms-format">
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#C84B31;">&gt;|</div>
+              <span>Omitir el último descanso antes de finalizar</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-skip-last-rest" checked>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#4A7C7E;">&gt;|</div>
+              <span>Omitir el último descanso de una serie antes del descanso entre series</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-skip-set-rest" checked>
+          </div>
+        </div>
+
+        <div class="settings-section-title">SEGUNDO PLANO Y PANTALLA</div>
+        <div class="settings-group">
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#4E7545;">🔒</div>
+              <span>Funcionamiento en segundo plano (mantener audio activo)</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-bg-work" checked>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#385531;">💡</div>
+              <span>Mantener pantalla encendida</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-wake-lock" checked>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. ESTADO INICIAL
+       ========================================================================== */
+    const DEFAULT_CONFIG = {
+      prepare: 10,
+      work: 10,
+      rest: 10,
+      cycles: 2,
+      sets: 1,
+      restSets: 0,
+      cooldown: 6,
+      workDesc: "",
+      restDesc: ""
+    };
+
+    let config = JSON.parse(localStorage.getItem('halo_tabata_current')) || { ...DEFAULT_CONFIG };
+    let settings = JSON.parse(localStorage.getItem('halo_tabata_settings')) || {
+      msFormat: false,
+      skipLastRest: true,
+      skipSetRest: true,
+      bgWork: true,
+      wakeLock: true
+    };
+    let savedWorkouts = JSON.parse(localStorage.getItem('halo_tabata_saved')) || [
+      { name: "Tabata Clásico (4 min)", config: { prepare: 10, work: 20, rest: 10, cycles: 8, sets: 1, restSets: 0, cooldown: 0, workDesc: "", restDesc: "" } },
+      { name: "Prueba Rápida (46 seg)", config: { ...DEFAULT_CONFIG } }
+    ];
+
+    /* ==========================================================================
+       2. MOTOR DE AUDIO WEB AUDIO API + KEEP-ALIVE PARA SEGUNDO PLANO
+       ========================================================================== */
+    let audioCtx = null;
+    let silentOscillator = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (settings.bgWork && !silentOscillator) {
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.0001;
+          osc.frequency.value = 100;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          silentOscillator = osc;
+        } catch (e) {}
+      }
+    }
+
+    function stopBackgroundAudio() {
+      if (silentOscillator) {
+        try { silentOscillator.stop(); } catch (e) {}
+        silentOscillator = null;
+      }
+    }
+
+    function playBeep(type) {
+      if (!audioCtx) initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'countdown') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else if (type === 'change') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1320, now);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.start(now);
+        osc.stop(now + 0.46);
+      } else if (type === 'finish') {
+        [0, 0.2, 0.4].forEach((offset, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(i === 2 ? 1567.98 : 1046.5, now + offset);
+          g.gain.setValueAtTime(0.45, now + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+          o.start(now + offset);
+          o.stop(now + offset + 0.19);
+        });
+      }
+    }
+
+    /* ==========================================================================
+       3. GENERACIÓN DE SECUENCIA DE INTERVALOS EN ESPAÑOL
+       ========================================================================== */
+    function buildTimeline(cfg) {
+      const items = [];
+      if (cfg.prepare > 0) {
+        items.push({ type: 'prepare', label: 'Preparación', duration: cfg.prepare, desc: '', cycle: 1, totalCycles: cfg.cycles });
+      }
+
+      for (let s = 1; s <= cfg.sets; s++) {
+        for (let c = 1; c <= cfg.cycles; c++) {
+          if (cfg.work > 0) {
+            items.push({ type: 'work', label: 'Trabajo', duration: cfg.work, desc: cfg.workDesc, cycle: c, totalCycles: cfg.cycles, set: s });
+          }
+
+          const isLastCycleInSet = (c === cfg.cycles);
+          const isLastSet = (s === cfg.sets);
+
+          let addRest = cfg.rest > 0;
+          if (addRest && isLastCycleInSet && isLastSet && settings.skipLastRest) addRest = false;
+          if (addRest && isLastCycleInSet && !isLastSet && settings.skipSetRest) addRest = false;
+
+          if (addRest) {
+            items.push({ type: 'rest', label: 'Descanso', duration: cfg.rest, desc: cfg.restDesc, cycle: c, totalCycles: cfg.cycles, set: s });
+          }
+        }
+
+        if (s < cfg.sets && cfg.restSets > 0) {
+          items.push({ type: 'restSets', label: 'Descanso entre series', duration: cfg.restSets, desc: '', cycle: cfg.cycles, totalCycles: cfg.cycles, set: s });
+        }
+      }
+
+      if (cfg.cooldown > 0) {
+        items.push({ type: 'cooldown', label: 'Enfriamiento', duration: cfg.cooldown, desc: '', cycle: cfg.cycles, totalCycles: cfg.cycles });
+      }
+
+      return items;
+    }
+
+    function formatTime(sec, forceMS = false) {
+      const s = Math.max(0, Math.ceil(sec));
+      if (!forceMS && !settings.msFormat && s < 60) return `${s}`;
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    /* ==========================================================================
+       4. RENDERIZADO Y CONTROLES DE LA PANTALLA PRINCIPAL
+       ========================================================================== */
+    function updateSetupUI() {
+      ['prepare', 'work', 'rest', 'cycles', 'sets', 'restSets', 'cooldown'].forEach(key => {
+        const el = document.getElementById(`val-${key}`);
+        if (key === 'cycles' || key === 'sets') {
+          el.textContent = config[key];
+        } else {
+          el.textContent = formatTime(config[key]);
+        }
+      });
+
+      document.getElementById('desc-work').textContent = config.workDesc || 'Añadir descripción';
+      document.getElementById('desc-rest').textContent = config.restDesc || 'Añadir descripción';
+
+      const timeline = buildTimeline(config);
+      const totalSec = timeline.reduce((acc, item) => acc + item.duration, 0);
+      document.getElementById('top-summary').textContent = `${formatTime(totalSec)} seg • ${timeline.length} intervalos`;
+
+      localStorage.setItem('halo_tabata_current', JSON.stringify(config));
+    }
+
+    const labelsES = {
+      prepare: 'Preparación',
+      work: 'Trabajo',
+      rest: 'Descanso',
+      cycles: 'Ciclos',
+      sets: 'Series',
+      restSets: 'Descanso entre series',
+      cooldown: 'Enfriamiento'
+    };
+
+    let holdInterval = null;
+    document.querySelectorAll('.circle-btn').forEach(btn => {
+      const applyStep = () => {
+        const key = btn.dataset.key;
+        const delta = parseInt(btn.dataset.delta, 10);
+        const minVal = (key === 'cycles' || key === 'sets') ? 1 : 0;
+        config[key] = Math.max(minVal, config[key] + delta);
+        updateSetupUI();
+      };
+
+      btn.addEventListener('pointerdown', () => {
+        applyStep();
+        holdInterval = setTimeout(() => {
+          holdInterval = setInterval(applyStep, 90);
+        }, 400);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => {
+        btn.addEventListener(ev, () => {
+          clearTimeout(holdInterval);
+          clearInterval(holdInterval);
+        });
+      });
+    });
+
+    document.querySelectorAll('.param-value').forEach(el => {
+      el.addEventListener('click', () => {
+        const key = el.dataset.key;
+        const val = prompt(`Introduce el valor para ${labelsES[key] || key}:`, config[key]);
+        if (val !== null && !isNaN(parseInt(val, 10))) {
+          const minVal = (key === 'cycles' || key === 'sets') ? 1 : 0;
+          config[key] = Math.max(minVal, parseInt(val, 10));
+          updateSetupUI();
+        }
+      });
+    });
+
+    function editDesc(type) {
+      const current = type === 'work' ? config.workDesc : config.restDesc;
+      const text = prompt(`Descripción para ${type === 'work' ? 'Trabajo' : 'Descanso'}:`, current);
+      if (text !== null) {
+        if (type === 'work') config.workDesc = text.trim();
+        else config.restDesc = text.trim();
+        updateSetupUI();
+      }
+    }
+
+    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+      config = { ...DEFAULT_CONFIG };
+      updateSetupUI();
+    });
+
+    const tabEditor = document.getElementById('tab-editor');
+    const tabSaved = document.getElementById('tab-saved');
+    const viewEditor = document.getElementById('view-editor');
+    const viewSaved = document.getElementById('view-saved');
+
+    tabEditor.addEventListener('click', () => {
+      tabEditor.classList.add('active');
+      tabSaved.classList.remove('active');
+      viewEditor.style.display = 'block';
+      viewSaved.style.display = 'none';
+    });
+
+    tabSaved.addEventListener('click', () => {
+      tabSaved.classList.add('active');
+      tabEditor.classList.remove('active');
+      viewEditor.style.display = 'none';
+      viewSaved.style.display = 'block';
+      renderSavedWorkouts();
+    });
+
+    function renderSavedWorkouts() {
+      viewSaved.innerHTML = `
+        <div class="saved-banner">
+          <div class="halo-logo-badge halo-logo-md">
+            <span>H A</span>
+            <span>L O</span>
+          </div>
+          <div>
+            <div class="saved-banner-title">Rutinas HALO Guardadas</div>
+            <div class="saved-banner-sub">Toca una rutina para cargarla en el temporizador</div>
+          </div>
+        </div>
+      `;
+
+      savedWorkouts.forEach((w, idx) => {
+        const tl = buildTimeline(w.config);
+        const tot = tl.reduce((a, b) => a + b.duration, 0);
+        const card = document.createElement('div');
+        card.className = 'workout-card';
+        card.innerHTML = `
+          <div>
+            <h3>${w.name}</h3>
+            <p>${formatMMSS(tot)} • ${tl.length} intervalos • ${w.config.cycles} ciclos</p>
+          </div>
+          <button class="icon-btn" style="color:#C84B31;" onclick="deleteWorkout(event, ${idx})">✕</button>
+        `;
+        card.addEventListener('click', () => {
+          config = { ...w.config };
+          updateSetupUI();
+          tabEditor.click();
+        });
+        viewSaved.appendChild(card);
+      });
+    }
+
+    window.deleteWorkout = function(e, idx) {
+      e.stopPropagation();
+      savedWorkouts.splice(idx, 1);
+      localStorage.setItem('halo_tabata_saved', JSON.stringify(savedWorkouts));
+      renderSavedWorkouts();
+    };
+
+    document.getElementById('btn-save-workout').addEventListener('click', () => {
+      const name = prompt('Nombre del entrenamiento:', `HALO Tabata ${savedWorkouts.length + 1}`);
+      if (name) {
+        savedWorkouts.unshift({ name, config: { ...config } });
+        localStorage.setItem('halo_tabata_saved', JSON.stringify(savedWorkouts));
+        alert('¡Entrenamiento guardado!');
+      }
+    });
+
+    /* ==========================================================================
+       5. MODAL VISTA PREVIA (ICONO OJO) EN ESPAÑOL CON LOGO HALO
+       ========================================================================== */
+    document.getElementById('btn-preview').addEventListener('click', () => {
+      const tl = buildTimeline(config);
+      const totalSec = tl.reduce((a, b) => a + b.duration, 0);
+
+      const prepSec = tl.filter(i => i.type === 'prepare').reduce((a, b) => a + b.duration, 0);
+      const prepCnt = tl.filter(i => i.type === 'prepare').length;
+      const workSec = tl.filter(i => i.type === 'work').reduce((a, b) => a + b.duration, 0);
+      const workCnt = tl.filter(i => i.type === 'work').length;
+      const restSec = tl.filter(i => i.type === 'rest').reduce((a, b) => a + b.duration, 0);
+      const restCnt = tl.filter(i => i.type === 'rest').length;
+      const coolSec = tl.filter(i => i.type === 'cooldown').reduce((a, b) => a + b.duration, 0);
+      const coolCnt = tl.filter(i => i.type === 'cooldown').length;
+
+      let html = `
+        <div class="pv-logo-top">
+          <div class="halo-logo-badge halo-logo-md">
+            <span>H A</span>
+            <span>L O</span>
+          </div>
+        </div>
+        <div class="pv-header-stats">
+          <div><strong>Total:</strong> ${totalSec} seg • ${tl.length} intervalos</div>
+          ${prepCnt ? `<div>Preparación: ${prepSec} seg • ${prepCnt} intervalo</div>` : ''}
+          ${workCnt ? `<div>Trabajo: ${workSec} seg • ${workCnt} intervalos</div>` : ''}
+          ${restCnt ? `<div>Descanso: ${restSec} seg • ${restCnt} intervalo${restCnt > 1 ? 's' : ''}</div>` : ''}
+          ${coolCnt ? `<div>Enfriamiento: ${coolSec} seg • ${coolCnt} intervalo</div>` : ''}
+        </div>
+      `;
+
+      let remaining = totalSec;
+      let lastCycle = null;
+
+      tl.forEach((item, index) => {
+        if ((item.type === 'work' || item.type === 'rest') && item.cycle !== lastCycle) {
+          html += `<div class="pv-cycle">Ciclo: ${item.cycle}</div>`;
+          lastCycle = item.cycle;
+        }
+        const colorClass = item.type === 'work' ? 'pv-red' : (item.type === 'rest' || item.type === 'restSets' ? 'pv-blue' : 'pv-green');
+        html += `<div class="${colorClass}">${index + 1}. ${item.label}: ${item.duration} • ${formatMMSS(remaining)}</div>`;
+        remaining -= item.duration;
+      });
+
+      html += `<div class="pv-finish">Fin • 00:00</div>`;
+      html += `<div class="pv-hint">Si deseas configurar intervalos de forma individual, guarda tu rutina y ajusta los tiempos a tu medida.</div>`;
+
+      document.getElementById('preview-content').innerHTML = html;
+      document.getElementById('modal-preview').style.display = 'flex';
+    });
+
+    document.getElementById('btn-close-preview').addEventListener('click', () => {
+      document.getElementById('modal-preview').style.display = 'none';
+    });
+
+    /* ==========================================================================
+       6. MOTOR DEL TEMPORIZADOR (SEGUNDO PLANO + VERTICAL / HORIZONTAL)
+       ========================================================================== */
+    let activeTimeline = [];
+    let currentIndex = 0;
+    let isRunning = false;
+    let intervalEndTime = 0;
+    let pausedRemainingMs = 0;
+    let lastBeepSecond = -1;
+    let wakeLockSentinel = null;
+
+    const workerBlob = new Blob([`
+      let timer = null;
+      self.onmessage = function(e) {
+        if (e.data === 'start') {
+          if (timer) clearInterval(timer);
+          timer = setInterval(() => self.postMessage('tick'), 100);
+        } else if (e.data === 'stop') {
+          clearInterval(timer);
+          timer = null;
+        }
+      };
+    `], { type: 'application/javascript' });
+    const bgWorker = new Worker(URL.createObjectURL(workerBlob));
+
+    async function requestWakeLock() {
+      if (settings.wakeLock && 'wakeLock' in navigator) {
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        } catch (e) {}
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    }
+
+    function syncOrientationLayout() {
+      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
+      const queueList = document.getElementById('intervals-queue-list');
+      const portraitSlot = document.getElementById('portrait-queue-slot');
+      const landscapeSlot = document.getElementById('landscape-queue-slot');
+
+      if (isLandscape) {
+        landscapeSlot.appendChild(queueList);
+      } else {
+        portraitSlot.appendChild(queueList);
+      }
+      renderTimerUI();
+    }
+    window.addEventListener('resize', syncOrientationLayout);
+
+    function startWorkout() {
+      activeTimeline = buildTimeline(config);
+      if (activeTimeline.length === 0) return;
+
+      initAudio();
+      requestWakeLock();
+
+      currentIndex = 0;
+      isRunning = true;
+      lastBeepSecond = -1;
+      intervalEndTime = Date.now() + activeTimeline[0].duration * 1000;
+
+      document.getElementById('screen-setup').style.display = 'none';
+      document.getElementById('screen-timer').style.display = 'flex';
+      document.getElementById('icon-pause').style.display = 'block';
+      document.getElementById('icon-play').style.display = 'none';
+
+      syncOrientationLayout();
+      playBeep('change');
+      bgWorker.postMessage('start');
+    }
+
+    function getRemainingWorkoutSeconds(currentIntervalRemSec) {
+      let total = currentIntervalRemSec;
+      for (let i = currentIndex + 1; i < activeTimeline.length; i++) {
+        total += activeTimeline[i].duration;
+      }
+      return total;
+    }
+
+    function getTotalWorkoutDuration() {
+      return activeTimeline.reduce((a, b) => a + b.duration, 0);
+    }
+
+    function renderTimerUI() {
+      if (currentIndex >= activeTimeline.length) return;
+      const item = activeTimeline[currentIndex];
+      const screen = document.getElementById('screen-timer');
+
+      const bgMap = {
+        prepare: 'var(--color-prepare)',
+        work: 'var(--color-work)',
+        rest: 'var(--color-rest)',
+        restSets: 'var(--color-rest-sets)',
+        cooldown: 'var(--color-cooldown)'
+      };
+      screen.style.backgroundColor = bgMap[item.type] || 'var(--color-work)';
+
+      const remMs = isRunning ? Math.max(0, intervalEndTime - Date.now()) : pausedRemainingMs;
+      const remSec = Math.ceil(remMs / 1000);
+
+      document.getElementById('timer-seconds').textContent = formatTime(remSec);
+      document.getElementById('timer-current-desc').textContent = item.desc || '';
+      document.getElementById('timer-cycle-indicator').textContent = `${item.cycle}/${item.totalCycles}`;
+
+      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
+      if (isLandscape) {
+        document.getElementById('timer-header-label').textContent = formatMMSS(getRemainingWorkoutSeconds(remSec));
+      } else {
+        document.getElementById('timer-header-label').textContent = item.label;
+      }
+
+      const totalDur = getTotalWorkoutDuration();
+      const elapsedTotal = totalDur - getRemainingWorkoutSeconds(remMs / 1000);
+      const pct = Math.min(100, Math.max(0, (elapsedTotal / totalDur) * 100));
+      document.getElementById('timer-progress-bar').style.width = `${pct}%`;
+
+      const queueEl = document.getElementById('intervals-queue-list');
+      let listHtml = '';
+      for (let i = currentIndex; i < activeTimeline.length; i++) {
+        const it = activeTimeline[i];
+        const activeCls = i === currentIndex ? 'active' : '';
+        listHtml += `<div class="queue-item ${activeCls}">${i + 1}. ${it.label}: ${it.duration}</div>`;
+      }
+      if (isLandscape) {
+        listHtml += `<div class="queue-item">Fin</div>`;
+      }
+      queueEl.innerHTML = listHtml;
+    }
+
+    bgWorker.onmessage = function() {
+      if (!isRunning) return;
+
+      const now = Date.now();
+      let remMs = intervalEndTime - now;
+
+      while (remMs <= 0 && currentIndex < activeTimeline.length) {
+        currentIndex++;
+        lastBeepSecond = -1;
+        if (currentIndex < activeTimeline.length) {
+          intervalEndTime += activeTimeline[currentIndex].duration * 1000;
+          remMs = intervalEndTime - now;
+          playBeep('change');
+        } else {
+          finishWorkout();
+          return;
+        }
+      }
+
+      const remSec = Math.ceil(remMs / 1000);
+      if (remSec <= 3 && remSec >= 1 && remSec !== lastBeepSecond) {
+        lastBeepSecond = remSec;
+        playBeep('countdown');
+      }
+
+      renderTimerUI();
+    };
+
+    function finishWorkout() {
+      isRunning = false;
+      bgWorker.postMessage('stop');
+      playBeep('finish');
+      releaseWakeLock();
+      stopBackgroundAudio();
+
+      document.getElementById('timer-header-label').textContent = 'Fin';
+      document.getElementById('timer-seconds').textContent = '0';
+      document.getElementById('timer-progress-bar').style.width = '100%';
+    }
+
+    document.getElementById('btn-start').addEventListener('click', startWorkout);
+
+    document.getElementById('btn-pause-resume').addEventListener('click', () => {
+      if (currentIndex >= activeTimeline.length) return;
+      if (isRunning) {
+        isRunning = false;
+        pausedRemainingMs = Math.max(0, intervalEndTime - Date.now());
+        document.getElementById('icon-pause').style.display = 'none';
+        document.getElementById('icon-play').style.display = 'block';
+      } else {
+        initAudio();
+        isRunning = true;
+        intervalEndTime = Date.now() + pausedRemainingMs;
+        document.getElementById('icon-pause').style.display = 'block';
+        document.getElementById('icon-play').style.display = 'none';
+      }
+    });
+
+    document.getElementById('btn-next-interval').addEventListener('click', () => {
+      if (currentIndex < activeTimeline.length - 1) {
+        currentIndex++;
+        lastBeepSecond = -1;
+        const durMs = activeTimeline[currentIndex].duration * 1000;
+        if (isRunning) intervalEndTime = Date.now() + durMs;
+        else pausedRemainingMs = durMs;
+        playBeep('change');
+        renderTimerUI();
+      } else {
+        finishWorkout();
+      }
+    });
+
+    document.getElementById('btn-prev-interval').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        lastBeepSecond = -1;
+        const durMs = activeTimeline[currentIndex].duration * 1000;
+        if (isRunning) intervalEndTime = Date.now() + durMs;
+        else pausedRemainingMs = durMs;
+        renderTimerUI();
+      }
+    });
+
+    document.getElementById('btn-exit-timer').addEventListener('click', () => {
+      isRunning = false;
+      bgWorker.postMessage('stop');
+      releaseWakeLock();
+      stopBackgroundAudio();
+      document.getElementById('screen-timer').style.display = 'none';
+      document.getElementById('screen-setup').style.display = 'flex';
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isRunning) {
+        requestWakeLock();
+        renderTimerUI();
+      }
+    });
+
+    /* ==========================================================================
+       7. AJUSTES & PWA OFFLINE + MANIFEST EMBEBIDO EN UN SOLO ARCHIVO
+       ========================================================================== */
+    const modalSettings = document.getElementById('modal-settings');
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      document.getElementById('set-ms-format').checked = settings.msFormat;
+      document.getElementById('set-skip-last-rest').checked = settings.skipLastRest;
+      document.getElementById('set-skip-set-rest').checked = settings.skipSetRest;
+      document.getElementById('set-bg-work').checked = settings.bgWork;
+      document.getElementById('set-wake-lock').checked = settings.wakeLock;
+      modalSettings.style.display = 'flex';
+    });
+
+    document.getElementById('btn-close-settings').addEventListener('click', () => {
+      settings.msFormat = document.getElementById('set-ms-format').checked;
+      settings.skipLastRest = document.getElementById('set-skip-last-rest').checked;
+      settings.skipSetRest = document.getElementById('set-skip-set-rest').checked;
+      settings.bgWork = document.getElementById('set-bg-work').checked;
+      settings.wakeLock = document.getElementById('set-wake-lock').checked;
+      localStorage.setItem('halo_tabata_settings', JSON.stringify(settings));
+      modalSettings.style.display = 'none';
+      updateSetupUI();
+    });
+
+    updateSetupUI();
+
+    // Generar icono SVG HALO y Manifest PWA dinámicamente para funcionar en un único index.html
+    (function setupSingleFilePWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#DCD8C8"/><text x="50%" y="43%" text-anchor="middle" fill="#65935A" font-family="Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="175" letter-spacing="-6">HA</text><text x="50%" y="78%" text-anchor="middle" fill="#65935A" font-family="Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="175" letter-spacing="-6">LO</text></svg>`;
+      const iconDataUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconDataUrl;
+      document.head.appendChild(appleIcon);
+
+      const manifestObj = {
+        name: "HALO — Tabata Timer",
+        short_name: "HALO Tabata",
+        start_url: "./",
+        display: "standalone",
+        orientation: "any",
+        background_color: "#DCD8C8",
+        theme_color: "#65935A",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      // Intentar registrar sw.js externo si existe, o cachear mediante blob si es posible
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
