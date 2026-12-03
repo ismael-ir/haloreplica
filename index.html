@@ -10,7 +10,6 @@
   <title>HALO — Tabata Timer</title>
   <style>
     :root {
-      /* Paleta exacta del concepto HALO */
       --halo-green: #639258;
       --halo-green-dark: #4B7242;
       --halo-green-deep: #36542F;
@@ -20,7 +19,6 @@
       --halo-ink: #273823;
       --halo-ink-soft: #4B6344;
 
-      /* Colores de números grandes por fase sobre fondo crema */
       --num-prepare: #639258;
       --num-work: #C93B2B;
       --num-rest: #2E6F8E;
@@ -43,11 +41,25 @@
       background-color: var(--halo-cream);
       color: var(--halo-ink);
       user-select: none;
+      touch-action: manipulation;
     }
 
-    /* SVG Logo HALO exacto (sin recuadro de icono móvil, trazo geométrico idéntico) */
+    /* Cabecera exclusiva para el Logo HALO vectorial grande arriba */
+    .brand-hero-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: 6px;
+      background-color: var(--halo-cream);
+      flex-shrink: 0;
+    }
+
     .halo-svg-logo {
       display: block;
+      width: 96px;
+      height: auto;
       flex-shrink: 0;
     }
 
@@ -63,7 +75,6 @@
     .top-bar {
       background-color: var(--halo-cream);
       color: var(--halo-green);
-      padding-top: max(10px, env(safe-area-inset-top));
       flex-shrink: 0;
       border-bottom: 1px solid rgba(99, 146, 88, 0.25);
     }
@@ -72,15 +83,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 14px;
-      height: 54px;
+      padding: 4px 16px 8px 16px;
+      height: 48px;
       gap: 6px;
-    }
-
-    .nav-left-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .icon-btn {
@@ -91,8 +96,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
-      border-radius: 8px;
+      padding: 8px;
+      border-radius: 10px;
+      touch-action: manipulation;
     }
     .icon-btn:active { opacity: 0.6; }
 
@@ -101,19 +107,20 @@
       background: rgba(99, 146, 88, 0.16);
       border-radius: 8px;
       padding: 2px;
-      width: 120px;
+      width: 130px;
     }
     .seg-btn {
       flex: 1;
       border: none;
       background: transparent;
       color: var(--halo-green-dark);
-      padding: 5px 0;
+      padding: 6px 0;
       border-radius: 6px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: manipulation;
     }
     .seg-btn.active {
       background: var(--halo-green);
@@ -137,12 +144,13 @@
       border-top: 1px solid rgba(99, 146, 88, 0.2);
     }
 
-    /* Lista de parámetros */
+    /* Lista de parámetros con scroll fluido acelerado por GPU */
     .params-list {
       flex: 1;
       overflow-y: auto;
       padding: 4px 16px 16px 12px;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       background-color: var(--halo-cream-light);
     }
 
@@ -203,8 +211,8 @@
     }
 
     .circle-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background-color: var(--halo-green);
       color: var(--halo-cream-light);
@@ -217,6 +225,7 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 2px 4px rgba(39, 56, 35, 0.18);
+      touch-action: manipulation;
     }
     .circle-btn:active {
       transform: scale(0.92);
@@ -255,6 +264,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
     .reset-btn:active { background: var(--halo-cream); }
 
@@ -270,6 +280,7 @@
       letter-spacing: 1.5px;
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(39, 56, 35, 0.22);
+      touch-action: manipulation;
     }
     .start-btn:active {
       background-color: var(--halo-green-dark);
@@ -281,18 +292,18 @@
       display: none;
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       padding: 16px;
       background: var(--halo-cream-light);
     }
     .saved-banner {
-      display: flex;
-      align-items: center;
-      gap: 14px;
       background: var(--halo-cream);
       padding: 12px 16px;
       border-radius: 12px;
       margin-bottom: 14px;
       border: 1px solid rgba(99, 146, 88, 0.25);
+      text-align: center;
     }
     .saved-banner-title {
       font-weight: 700;
@@ -348,16 +359,16 @@
       height: 100%;
       background: var(--halo-green);
       width: 0%;
-      transition: width 0.2s linear;
+      will-change: width;
     }
 
     .timer-layout {
       display: flex;
       flex-direction: column;
       width: 100%;
-      height: 100%;
-      padding-top: max(12px, env(safe-area-inset-top));
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      flex: 1;
+      min-height: 0;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
       padding-left: max(12px, env(safe-area-inset-left));
       padding-right: max(12px, env(safe-area-inset-right));
     }
@@ -366,6 +377,7 @@
       display: flex;
       flex-direction: column;
       flex: 1;
+      min-height: 0;
       justify-content: space-between;
     }
 
@@ -373,49 +385,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
-      min-height: 56px;
-      gap: 8px;
-    }
-
-    .timer-header-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
+      padding: 2px 6px;
+      min-height: 46px;
+      flex-shrink: 0;
     }
 
     .timer-phase-title {
-      font-size: clamp(28px, 7.5vw, 44px);
-      font-weight: 400;
+      font-size: clamp(26px, 7vw, 40px);
+      font-weight: 600;
       text-align: center;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
       color: var(--halo-ink);
     }
 
     .timer-center-display {
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 4px 0;
     }
 
-    /* El contador grande cambia de color según la fase sobre el fondo crema HALO */
     .timer-big-number {
-      font-size: clamp(135px, 40vw, 240px);
-      font-weight: 500;
-      line-height: 0.95;
+      font-size: clamp(120px, 34vw, 220px);
+      font-weight: 600;
+      line-height: 0.92;
       font-variant-numeric: tabular-nums;
       color: var(--num-prepare);
-      transition: color 0.2s ease;
+      will-change: contents;
     }
 
     .timer-desc-sub {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 500;
       color: var(--halo-ink-soft);
-      margin-top: 8px;
+      margin-top: 6px;
       text-align: center;
     }
 
@@ -423,40 +430,62 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      flex-shrink: 0;
     }
 
+    /* Listado fluido, grande y en MAYÚSCULAS con área táctil completa */
     .intervals-queue {
-      max-height: 230px;
+      max-height: 245px;
       overflow-y: auto;
-      margin: 0 4px 8px 4px;
-      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      margin: 4px 2px 8px 2px;
+      padding: 2px 4px;
+      transform: translateZ(0);
     }
-    .intervals-queue::-webkit-scrollbar { display: none; }
+    .intervals-queue::-webkit-scrollbar {
+      width: 4px;
+    }
+    .intervals-queue::-webkit-scrollbar-thumb {
+      background: rgba(99, 146, 88, 0.35);
+      border-radius: 4px;
+    }
 
     .queue-item {
-      text-align: center;
-      padding: 10px 12px;
-      font-size: 21px;
-      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 16px;
+      margin-bottom: 5px;
+      font-size: clamp(20px, 5.5vw, 25px);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
       color: var(--halo-ink);
-      border-bottom: 1px solid rgba(99, 146, 88, 0.28);
+      background-color: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(99, 146, 88, 0.25);
+      border-radius: 12px;
       cursor: pointer;
-      transition: background-color 0.15s;
+      touch-action: pan-y;
     }
     .queue-item:active {
-      background-color: rgba(99, 146, 88, 0.22);
+      background-color: rgba(99, 146, 88, 0.28);
     }
-    .queue-item:last-child { border-bottom: none; }
     .queue-item.active {
       background-color: var(--halo-green);
       color: var(--halo-cream-light);
-      border-radius: 10px;
-      font-weight: 600;
-      border-bottom-color: transparent;
+      border-color: var(--halo-green-dark);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(39, 56, 35, 0.2);
     }
     .queue-item.finish-row {
       cursor: default;
-      opacity: 0.75;
+      opacity: 0.7;
+      background-color: transparent;
+      border-style: dashed;
     }
 
     /* Pie con flechas y contador Ciclos • Series (ej: 1/2 • 1/1) */
@@ -464,13 +493,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 16px 6px 16px;
-      height: 60px;
+      padding: 2px 14px 4px 14px;
+      height: 56px;
+      flex-shrink: 0;
     }
 
     .cycle-counter {
-      font-size: clamp(30px, 7.5vw, 42px);
-      font-weight: 400;
+      font-size: clamp(28px, 7vw, 40px);
+      font-weight: 500;
       color: var(--halo-ink);
       font-variant-numeric: tabular-nums;
       display: flex;
@@ -487,45 +517,52 @@
 
     /* ================= MODO HORIZONTAL (DUPLICAR PANTALLA / LANDSCAPE) ================= */
     @media (orientation: landscape) {
+      #screen-timer .brand-hero-bar {
+        padding-top: max(6px, env(safe-area-inset-top));
+        padding-bottom: 2px;
+      }
+      #screen-timer .halo-svg-logo {
+        width: 72px;
+      }
+
       .timer-layout {
         flex-direction: row;
-        padding-top: max(10px, env(safe-area-inset-top));
-        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        padding-top: 4px;
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
       }
 
       .timer-left-pane {
-        width: 55%;
+        width: 52%;
         border-right: 1px solid rgba(99, 146, 88, 0.35);
         padding-right: 12px;
       }
 
       .timer-big-number {
-        font-size: clamp(115px, 36vh, 215px);
+        font-size: clamp(100px, 34vh, 195px);
       }
 
       .timer-right-pane {
-        width: 45%;
+        width: 48%;
         padding-left: 12px;
         justify-content: flex-start;
+        min-height: 0;
       }
 
       .intervals-queue {
         max-height: 100%;
         height: 100%;
         margin: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
       }
 
       .queue-item {
-        font-size: clamp(18px, 4.2vh, 25px);
-        padding: 11px 10px;
+        min-height: 48px;
+        font-size: clamp(18px, 4.5vh, 24px);
+        padding: 10px 12px;
       }
 
       .timer-footer-controls {
-        padding: 0 12px;
-        height: 52px;
+        padding: 0 10px;
+        height: 48px;
       }
     }
 
@@ -535,7 +572,6 @@
       position: fixed;
       inset: 0;
       background: rgba(39, 56, 35, 0.55);
-      backdrop-filter: blur(4px);
       z-index: 200;
       align-items: center;
       justify-content: center;
@@ -561,8 +597,8 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: #C93B2B;
       color: white;
@@ -577,6 +613,7 @@
 
     .preview-scroll {
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       text-align: center;
       padding-top: 6px;
       font-size: 18px;
@@ -612,10 +649,16 @@
       flex-direction: column;
       overflow: hidden;
     }
+    .settings-brand-hero {
+      display: flex;
+      justify-content: center;
+      padding: 14px 0 6px 0;
+      background: var(--halo-cream);
+    }
     .settings-nav {
       background: var(--halo-cream);
       color: var(--halo-ink);
-      padding: 12px 16px;
+      padding: 6px 16px 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -623,14 +666,10 @@
       font-weight: 600;
       border-bottom: 1px solid rgba(99, 146, 88, 0.25);
     }
-    .settings-nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
     .settings-body {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 16px;
     }
     .settings-section-title {
@@ -706,31 +745,36 @@
 </head>
 <body>
 
+  <!-- Definición vectorial única y exacta del logotipo HALO (sin recuadro, verde #639258, proporciones geométricas exactas) -->
+  <svg style="display:none;" aria-hidden="true">
+    <symbol id="halo-brand-mark" viewBox="0 0 220 175">
+      <g fill="#639258">
+        <!-- H: pilares verticales sólidos y barra transversal horizontal limpia -->
+        <path d="M 38,10 H 63 V 41 H 91 V 10 H 116 V 83 H 91 V 58 H 63 V 83 H 38 Z"/>
+        <!-- A: arco superior izquierdo redondeado, resto recto con hueco interior rectangular -->
+        <path fill-rule="evenodd" d="M 148,10 H 184 V 83 H 159 V 59 H 134 V 83 H 109 V 44 C 109,22 124,10 148,10 Z M 134,27 V 43 H 159 V 27 Z"/>
+        <!-- L: ángulo recto exacto con brazo inferior alineado -->
+        <path d="M 22,92 H 47 V 148 H 95 V 165 H 22 Z"/>
+        <!-- O: cápsula geométrica con las 4 esquinas redondeadas e interior idéntico -->
+        <path fill-rule="evenodd" d="M 136,92 H 170 C 190,92 201,103 201,122 V 135 C 201,154 190,165 170,165 H 136 C 116,165 105,154 105,135 V 122 C 105,103 116,92 136,92 Z M 138,109 C 132,109 129,112 129,118 V 139 C 129,145 132,148 138,148 H 168 C 174,148 177,145 177,139 V 118 C 177,112 174,109 168,109 Z"/>
+      </g>
+    </symbol>
+  </svg>
+
   <!-- ================= PANTALLA 1: CONFIGURADOR ================= -->
   <div id="screen-setup">
+    <!-- Logo HALO grande solo arriba -->
+    <div class="brand-hero-bar">
+      <svg class="halo-svg-logo" viewBox="0 0 220 175" aria-label="HALO"><use href="#halo-brand-mark"/></svg>
+    </div>
+
     <header class="top-bar">
       <div class="nav-row">
-        <div class="nav-left-group">
-          <!-- Logo HALO fiel al original: trazos geométricos inclinados en verde #639258 sobre fondo crema, sin recuadro -->
-          <svg class="halo-svg-logo" width="44" height="40" viewBox="0 0 200 185" aria-label="HALO">
-            <g fill="#639258">
-              <!-- H -->
-              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
-              <!-- A -->
-              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
-              <!-- L -->
-              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
-              <!-- O -->
-              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
-            </g>
+        <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
           </svg>
-
-          <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
-            </svg>
-          </button>
-        </div>
+        </button>
 
         <div class="segmented-control">
           <button class="seg-btn active" id="tab-editor" aria-label="Editor">
@@ -763,7 +807,6 @@
 
     <!-- Vista 1: Parámetros -->
     <main class="params-list" id="view-editor">
-      <!-- Preparación -->
       <div class="param-row">
         <div class="param-icons">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
@@ -780,7 +823,6 @@
         </div>
       </div>
 
-      <!-- Trabajo -->
       <div class="param-row">
         <div class="param-icons">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
@@ -801,7 +843,6 @@
         </div>
       </div>
 
-      <!-- Descanso -->
       <div class="param-row">
         <div class="param-icons">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
@@ -822,7 +863,6 @@
         </div>
       </div>
 
-      <!-- Ciclos -->
       <div class="param-row">
         <div class="param-icons">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
@@ -839,7 +879,6 @@
         </div>
       </div>
 
-      <!-- Series -->
       <div class="param-row">
         <div class="param-icons">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
@@ -856,7 +895,6 @@
         </div>
       </div>
 
-      <!-- Descanso entre series -->
       <div class="param-row">
         <div class="param-icons">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
@@ -873,7 +911,6 @@
         </div>
       </div>
 
-      <!-- Enfriamiento -->
       <div class="param-row">
         <div class="param-icons">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
@@ -911,6 +948,11 @@
       <div class="progress-fill" id="timer-progress-bar"></div>
     </div>
 
+    <!-- Logo HALO vectorial grande arriba solo -->
+    <div class="brand-hero-bar">
+      <svg class="halo-svg-logo" viewBox="0 0 220 175" aria-label="HALO"><use href="#halo-brand-mark"/></svg>
+    </div>
+
     <div class="timer-layout">
       <div class="timer-left-pane">
         <div class="timer-header">
@@ -920,17 +962,7 @@
             </svg>
           </button>
 
-          <div class="timer-header-center">
-            <svg class="halo-svg-logo" width="38" height="34" viewBox="0 0 200 185" aria-label="HALO">
-              <g fill="#639258">
-                <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
-                <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
-                <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
-                <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
-              </g>
-            </svg>
-            <div class="timer-phase-title" id="timer-header-label">Preparación</div>
-          </div>
+          <div class="timer-phase-title" id="timer-header-label">PREPARACIÓN</div>
 
           <button class="icon-btn" id="btn-pause-resume" aria-label="Pausar o continuar">
             <svg id="icon-pause" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
@@ -958,7 +990,6 @@
             </svg>
           </button>
 
-          <!-- Indicador exacto Ciclos • Series (ej: 1/2 • 1/1) -->
           <div class="cycle-counter" id="timer-cycle-indicator">
             <span>1/2</span><span class="cycle-dot"></span><span>1/1</span>
           </div>
@@ -989,18 +1020,11 @@
   <!-- ================= MODAL 2: AJUSTES ================= -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="settings-sheet">
+      <div class="settings-brand-hero">
+        <svg class="halo-svg-logo" viewBox="0 0 220 175" aria-label="HALO"><use href="#halo-brand-mark"/></svg>
+      </div>
       <div class="settings-nav">
-        <div class="settings-nav-brand">
-          <svg class="halo-svg-logo" width="38" height="34" viewBox="0 0 200 185" aria-label="HALO">
-            <g fill="#639258">
-              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
-              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
-              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
-              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
-            </g>
-          </svg>
-          <span>Ajustes</span>
-        </div>
+        <span>Ajustes</span>
         <button class="icon-btn" id="btn-close-settings" style="font-size:17px;font-weight:600;">Cerrar</button>
       </div>
       <div class="settings-body">
@@ -1080,41 +1104,41 @@
     ];
 
     /* ==========================================================================
-       2. MOTOR DE AUDIO WEB AUDIO API:
-          - 3 últimos segundos: pitido corto
-          - Inicio de Trabajo: SILBATO deportivo con modulador de trino
-          - Inicio de Descanso / Fin de ronda: CAMPANA DE BOXEO con reverb largo
-          - Fin de entrenamiento: TRES CAMPANAS DE BOXEO seguidas con reverb
+       2. MOTOR DE AUDIO SECOS (SIN ECO / SIN REVERB) + DESBLOQUEO GLOBAL EN iOS/ANDROID
+          - Pitido corto últimos 3 segundos
+          - Inicio de Trabajo: Silbato limpio directo
+          - Inicio de Descanso / Fin de ronda: Campana de boxeo limpia sin eco
+          - Fin de entrenamiento: Tres campanas seguidas sin eco
        ========================================================================== */
     let audioCtx = null;
     let silentOscillator = null;
-    let reverbConvolver = null;
 
-    function createReverbBuffer(ctx, duration = 2.6, decay = 2.2) {
-      const rate = ctx.sampleRate;
-      const length = Math.floor(rate * duration);
-      const impulse = ctx.createBuffer(2, length, rate);
-      for (let ch = 0; ch < 2; ch++) {
-        const data = impulse.getChannelData(ch);
-        for (let i = 0; i < length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+    function unlockAudioContext() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
         }
-      }
-      return impulse;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        // Buffer silencioso de 1 sample para desbloquear audio hardware en iOS Safari inmediatamente
+        const buffer = audioCtx.createBuffer(1, 1, 22050);
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(audioCtx.destination);
+        source.start(0);
+      } catch (e) {}
     }
 
+    // Desbloquea el audio en el primer toque o clic en cualquier lugar de la app
+    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+      document.addEventListener(evt, unlockAudioContext, { passive: true });
+    });
+
     function initAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-        reverbConvolver = audioCtx.createConvolver();
-        reverbConvolver.buffer = createReverbBuffer(audioCtx, 2.8, 2.0);
-        reverbConvolver.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      if (settings.bgWork && !silentOscillator) {
+      unlockAudioContext();
+      if (audioCtx && settings.bgWork && !silentOscillator) {
         try {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1135,7 +1159,7 @@
       }
     }
 
-    // Silbato realista para inicio de Trabajo
+    // Silbato deportivo limpio sin eco
     function playWhistle(startTime) {
       const osc = audioCtx.createOscillator();
       const lfo = audioCtx.createOscillator();
@@ -1145,9 +1169,8 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(2650, startTime);
       osc.frequency.exponentialRampToValueAtTime(2950, startTime + 0.08);
-      osc.frequency.setValueAtTime(2880, startTime + 0.55);
+      osc.frequency.setValueAtTime(2880, startTime + 0.52);
 
-      // Modulación rápida (guisante del silbato)
       lfo.type = 'sine';
       lfo.frequency.setValueAtTime(42, startTime);
       lfoGain.gain.setValueAtTime(110, startTime);
@@ -1156,46 +1179,32 @@
       lfoGain.connect(osc.frequency);
 
       gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(0.55, startTime + 0.04);
-      gain.gain.setValueAtTime(0.5, startTime + 0.45);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.62);
+      gain.gain.linearRampToValueAtTime(0.6, startTime + 0.03);
+      gain.gain.setValueAtTime(0.55, startTime + 0.44);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.58);
 
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      if (reverbConvolver) {
-        const wet = audioCtx.createGain();
-        wet.gain.value = 0.25;
-        gain.connect(wet);
-        wet.connect(reverbConvolver);
-      }
 
       osc.start(startTime);
       lfo.start(startTime);
-      osc.stop(startTime + 0.65);
-      lfo.stop(startTime + 0.65);
+      osc.stop(startTime + 0.6);
+      lfo.stop(startTime + 0.6);
     }
 
-    // Campana metálica de boxeo con armónicos inarmónicos y reverb profundo
+    // Campana metálica de boxeo seca (sin eco/reverb)
     function playBoxingBell(startTime) {
       const partials = [
-        { freq: 830, amp: 0.55, dur: 2.2 },
-        { freq: 1245, amp: 0.35, dur: 1.7 },
-        { freq: 1690, amp: 0.28, dur: 1.3 },
-        { freq: 2210, amp: 0.22, dur: 0.9 },
-        { freq: 3140, amp: 0.14, dur: 0.5 }
+        { freq: 830, amp: 0.6, dur: 1.45 },
+        { freq: 1245, amp: 0.38, dur: 1.1 },
+        { freq: 1690, amp: 0.28, dur: 0.85 },
+        { freq: 2210, amp: 0.22, dur: 0.6 },
+        { freq: 3140, amp: 0.14, dur: 0.35 }
       ];
 
       const masterBellGain = audioCtx.createGain();
-      masterBellGain.gain.setValueAtTime(0.85, startTime);
-
-      // Envío seco directo + envío húmedo con mucho reverb
+      masterBellGain.gain.setValueAtTime(0.9, startTime);
       masterBellGain.connect(audioCtx.destination);
-      if (reverbConvolver) {
-        const wetGain = audioCtx.createGain();
-        wetGain.gain.setValueAtTime(0.95, startTime);
-        masterBellGain.connect(wetGain);
-        wetGain.connect(reverbConvolver);
-      }
 
       partials.forEach(p => {
         const osc = audioCtx.createOscillator();
@@ -1203,45 +1212,52 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(p.freq, startTime);
         g.gain.setValueAtTime(0.001, startTime);
-        g.gain.linearRampToValueAtTime(p.amp, startTime + 0.008);
+        g.gain.linearRampToValueAtTime(p.amp, startTime + 0.006);
         g.gain.exponentialRampToValueAtTime(0.0008, startTime + p.dur);
         osc.connect(g);
         g.connect(masterBellGain);
         osc.start(startTime);
-        osc.stop(startTime + p.dur + 0.05);
+        osc.stop(startTime + p.dur + 0.03);
       });
     }
 
     function playSoundForPhase(phaseType) {
-      if (!audioCtx) initAudio();
+      initAudio();
       if (!audioCtx) return;
-      const now = audioCtx.currentTime;
 
-      if (phaseType === 'work') {
-        playWhistle(now);
-      } else if (phaseType === 'rest' || phaseType === 'restSets' || phaseType === 'cooldown') {
-        playBoxingBell(now);
-      } else if (phaseType === 'countdown') {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, now);
-        gain.gain.setValueAtTime(0.35, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.15);
-      } else if (phaseType === 'finish') {
-        // Tres campanas seguidas estilo boxeo con reverb
-        playBoxingBell(now);
-        playBoxingBell(now + 0.42);
-        playBoxingBell(now + 0.84);
+      const trigger = () => {
+        const now = audioCtx.currentTime;
+        if (phaseType === 'work') {
+          playWhistle(now);
+        } else if (phaseType === 'rest' || phaseType === 'restSets' || phaseType === 'cooldown') {
+          playBoxingBell(now);
+        } else if (phaseType === 'countdown') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.4, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (phaseType === 'finish') {
+          playBoxingBell(now);
+          playBoxingBell(now + 0.38);
+          playBoxingBell(now + 0.76);
+        }
+      };
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().then(trigger).catch(() => {});
+      } else {
+        trigger();
       }
     }
 
     /* ==========================================================================
-       3. GENERACIÓN DE SECUENCIA DE INTERVALOS (INCLUYENDO PREPARACIÓN EN EL TOTAL)
+       3. GENERACIÓN DE SECUENCIA DE INTERVALOS
        ========================================================================== */
     function buildTimeline(cfg) {
       const items = [];
@@ -1355,7 +1371,6 @@
       document.getElementById('desc-work').textContent = config.workDesc || 'Añadir descripción';
       document.getElementById('desc-rest').textContent = config.restDesc || 'Añadir descripción';
 
-      // El resumen suma explícitamente preparación + todos los intervalos activos
       const timeline = buildTimeline(config);
       const totalSec = timeline.reduce((acc, item) => acc + item.duration, 0);
       document.getElementById('top-summary').textContent = `${formatTime(totalSec)} seg • ${timeline.length} intervalos`;
@@ -1447,18 +1462,8 @@
     function renderSavedWorkouts() {
       viewSaved.innerHTML = `
         <div class="saved-banner">
-          <svg class="halo-svg-logo" width="44" height="40" viewBox="0 0 200 185" aria-label="HALO">
-            <g fill="#639258">
-              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
-              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
-              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
-              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
-            </g>
-          </svg>
-          <div>
-            <div class="saved-banner-title">Rutinas HALO Guardadas</div>
-            <div class="saved-banner-sub">Toca una rutina para cargarla en el temporizador</div>
-          </div>
+          <div class="saved-banner-title">Rutinas HALO Guardadas</div>
+          <div class="saved-banner-sub">Toca una rutina para cargarla en el temporizador</div>
         </div>
       `;
 
@@ -1517,14 +1522,7 @@
 
       let html = `
         <div class="pv-logo-top">
-          <svg class="halo-svg-logo" width="48" height="44" viewBox="0 0 200 185" aria-label="HALO">
-            <g fill="#639258">
-              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
-              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
-              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
-              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
-            </g>
-          </svg>
+          <svg class="halo-svg-logo" viewBox="0 0 220 175" aria-label="HALO"><use href="#halo-brand-mark"/></svg>
         </div>
         <div class="pv-header-stats">
           <div><strong>Total:</strong> ${totalSec} seg • ${tl.length} intervalos</div>
@@ -1545,11 +1543,11 @@
           lastKey = key;
         }
         const colorClass = item.type === 'work' ? 'pv-red' : (item.type === 'rest' || item.type === 'restSets' ? 'pv-blue' : 'pv-green');
-        html += `<div class="${colorClass}">${index + 1}. ${item.label}: ${item.duration} • ${formatMMSS(remaining)}</div>`;
+        html += `<div class="${colorClass}">${index + 1}. ${item.label.toUpperCase()}: ${item.duration} • ${formatMMSS(remaining)}</div>`;
         remaining -= item.duration;
       });
 
-      html += `<div class="pv-finish">Fin • 00:00</div>`;
+      html += `<div class="pv-finish">FIN • 00:00</div>`;
       html += `<div class="pv-hint">Si deseas configurar intervalos de forma individual, guarda tu rutina y ajusta los tiempos a tu medida.</div>`;
 
       document.getElementById('preview-content').innerHTML = html;
@@ -1561,7 +1559,7 @@
     });
 
     /* ==========================================================================
-       6. MOTOR DEL TEMPORIZADOR (SEGUNDO PLANO + VERTICAL / HORIZONTAL + CLIC EN LISTA)
+       6. MOTOR DEL TEMPORIZADOR OPTIMIZADO (CERO RE-CREACIÓN DE DOM EN CADA TICK)
        ========================================================================== */
     let activeTimeline = [];
     let currentIndex = 0;
@@ -1569,7 +1567,10 @@
     let intervalEndTime = 0;
     let pausedRemainingMs = 0;
     let lastBeepSecond = -1;
+    let lastRenderedSecond = -1;
+    let lastHighlightedIndex = -1;
     let wakeLockSentinel = null;
+    let rafId = null;
 
     const workerBlob = new Blob([`
       let timer = null;
@@ -1600,6 +1601,59 @@
       }
     }
 
+    // Construye los nodos del listado una sola vez por entrenamiento para scroll 100% fluido
+    function buildQueueDOM() {
+      const queueEl = document.getElementById('intervals-queue-list');
+      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
+      queueEl.innerHTML = '';
+
+      activeTimeline.forEach((it, idx) => {
+        const div = document.createElement('div');
+        div.className = 'queue-item';
+        div.dataset.idx = idx;
+        div.textContent = `${idx + 1}. ${it.label}: ${it.duration}`;
+        queueEl.appendChild(div);
+      });
+
+      if (isLandscape) {
+        const finDiv = document.createElement('div');
+        finDiv.className = 'queue-item finish-row';
+        finDiv.textContent = 'FIN';
+        queueEl.appendChild(finDiv);
+      }
+
+      lastHighlightedIndex = -1;
+      updateQueueHighlight(true);
+    }
+
+    // Delegación única de eventos sobre todo el cuadro de cada fila (sin interferir con el scroll táctil)
+    document.getElementById('intervals-queue-list').addEventListener('click', (e) => {
+      const row = e.target.closest('.queue-item');
+      if (!row || row.classList.contains('finish-row')) return;
+      const idx = parseInt(row.dataset.idx, 10);
+      if (!isNaN(idx)) {
+        jumpToInterval(idx, true);
+      }
+    });
+
+    function updateQueueHighlight(scrollIntoView = false) {
+      if (lastHighlightedIndex === currentIndex) return;
+      const queueEl = document.getElementById('intervals-queue-list');
+      const rows = queueEl.querySelectorAll('.queue-item[data-idx]');
+
+      rows.forEach((row, i) => {
+        if (i === currentIndex) {
+          row.classList.add('active');
+          if (scrollIntoView) {
+            row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+        } else {
+          row.classList.remove('active');
+        }
+      });
+      lastHighlightedIndex = currentIndex;
+    }
+
     function syncOrientationLayout() {
       const isLandscape = window.matchMedia("(orientation: landscape)").matches;
       const queueList = document.getElementById('intervals-queue-list');
@@ -1611,7 +1665,10 @@
       } else {
         portraitSlot.appendChild(queueList);
       }
-      renderTimerUI();
+      if (activeTimeline.length > 0) {
+        buildQueueDOM();
+        renderTimerUI(true);
+      }
     }
     window.addEventListener('resize', syncOrientationLayout);
 
@@ -1619,6 +1676,7 @@
       if (idx < 0 || idx >= activeTimeline.length) return;
       currentIndex = idx;
       lastBeepSecond = -1;
+      lastRenderedSecond = -1;
       const durMs = activeTimeline[currentIndex].duration * 1000;
       if (isRunning) {
         intervalEndTime = Date.now() + durMs;
@@ -1628,12 +1686,9 @@
       if (playPhaseSound) {
         playSoundForPhase(activeTimeline[currentIndex].type);
       }
-      renderTimerUI();
+      updateQueueHighlight(true);
+      renderTimerUI(true);
     }
-
-    window.selectIntervalFromList = function(idx) {
-      jumpToInterval(idx, true);
-    };
 
     function startWorkout() {
       activeTimeline = buildTimeline(config);
@@ -1645,6 +1700,7 @@
       currentIndex = 0;
       isRunning = true;
       lastBeepSecond = -1;
+      lastRenderedSecond = -1;
       intervalEndTime = Date.now() + activeTimeline[0].duration * 1000;
 
       document.getElementById('screen-setup').style.display = 'none';
@@ -1657,6 +1713,7 @@
         playSoundForPhase(activeTimeline[0].type);
       }
       bgWorker.postMessage('start');
+      startAnimationLoop();
     }
 
     function getRemainingWorkoutSeconds(currentIntervalRemSec) {
@@ -1671,28 +1728,35 @@
       return activeTimeline.reduce((a, b) => a + b.duration, 0);
     }
 
-    function renderTimerUI() {
+    const numColorMap = {
+      prepare: 'var(--num-prepare)',
+      work: 'var(--num-work)',
+      rest: 'var(--num-rest)',
+      restSets: 'var(--num-rest-sets)',
+      cooldown: 'var(--num-cooldown)'
+    };
+
+    function renderTimerUI(forceFullUpdate = false) {
       if (currentIndex >= activeTimeline.length) return;
       const item = activeTimeline[currentIndex];
-      const bigNumEl = document.getElementById('timer-seconds');
-
-      // Fondo crema HALO fijo; el color del contador grande cambia según fase
-      const numColorMap = {
-        prepare: 'var(--num-prepare)',
-        work: 'var(--num-work)',
-        rest: 'var(--num-rest)',
-        restSets: 'var(--num-rest-sets)',
-        cooldown: 'var(--num-cooldown)'
-      };
-      bigNumEl.style.color = numColorMap[item.type] || 'var(--num-prepare)';
-
       const remMs = isRunning ? Math.max(0, intervalEndTime - Date.now()) : pausedRemainingMs;
       const remSec = Math.ceil(remMs / 1000);
 
+      // Actualiza la barra de progreso suavemente
+      const totalDur = getTotalWorkoutDuration();
+      const elapsedTotal = totalDur - getRemainingWorkoutSeconds(remMs / 1000);
+      const pct = Math.min(100, Math.max(0, (elapsedTotal / totalDur) * 100));
+      document.getElementById('timer-progress-bar').style.width = `${pct.toFixed(2)}%`;
+
+      // Solo actualiza textos y colores cuando cambia el segundo o el intervalo (máxima fluidez)
+      if (!forceFullUpdate && remSec === lastRenderedSecond) return;
+      lastRenderedSecond = remSec;
+
+      const bigNumEl = document.getElementById('timer-seconds');
+      bigNumEl.style.color = numColorMap[item.type] || 'var(--num-prepare)';
       bigNumEl.textContent = formatTime(remSec);
       document.getElementById('timer-current-desc').textContent = item.desc || '';
 
-      // Indicador Ciclos • Series (ej: 1/2 • 1/1) igual que en tus capturas
       document.getElementById('timer-cycle-indicator').innerHTML =
         `<span>${item.cycle}/${item.totalCycles}</span><span class="cycle-dot"></span><span>${item.set}/${item.totalSets}</span>`;
 
@@ -1700,35 +1764,13 @@
       if (isLandscape) {
         document.getElementById('timer-header-label').textContent = formatMMSS(getRemainingWorkoutSeconds(remSec));
       } else {
-        document.getElementById('timer-header-label').textContent = item.label;
+        document.getElementById('timer-header-label').textContent = item.label.toUpperCase();
       }
 
-      const totalDur = getTotalWorkoutDuration();
-      const elapsedTotal = totalDur - getRemainingWorkoutSeconds(remMs / 1000);
-      const pct = Math.min(100, Math.max(0, (elapsedTotal / totalDur) * 100));
-      document.getElementById('timer-progress-bar').style.width = `${pct}%`;
-
-      // Renderizar listado completo para permitir navegar hacia adelante y atrás pinchando cada fila
-      const queueEl = document.getElementById('intervals-queue-list');
-      let listHtml = '';
-      for (let i = 0; i < activeTimeline.length; i++) {
-        const it = activeTimeline[i];
-        const activeCls = i === currentIndex ? 'active' : '';
-        listHtml += `<div class="queue-item ${activeCls}" onclick="selectIntervalFromList(${i})">${i + 1}. ${it.label}: ${it.duration}</div>`;
-      }
-      if (isLandscape) {
-        listHtml += `<div class="queue-item finish-row">Fin</div>`;
-      }
-      queueEl.innerHTML = listHtml;
-
-      // Desplazar suavemente para mantener visible el intervalo activo
-      const activeRow = queueEl.querySelector('.queue-item.active');
-      if (activeRow) {
-        activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
+      updateQueueHighlight(forceFullUpdate);
     }
 
-    bgWorker.onmessage = function() {
+    function processTimerTick() {
       if (!isRunning) return;
 
       const now = Date.now();
@@ -1737,10 +1779,12 @@
       while (remMs <= 0 && currentIndex < activeTimeline.length) {
         currentIndex++;
         lastBeepSecond = -1;
+        lastRenderedSecond = -1;
         if (currentIndex < activeTimeline.length) {
           intervalEndTime += activeTimeline[currentIndex].duration * 1000;
           remMs = intervalEndTime - now;
           playSoundForPhase(activeTimeline[currentIndex].type);
+          updateQueueHighlight(true);
         } else {
           finishWorkout();
           return;
@@ -1753,17 +1797,34 @@
         playSoundForPhase('countdown');
       }
 
-      renderTimerUI();
+      renderTimerUI(false);
+    }
+
+    function startAnimationLoop() {
+      if (rafId) cancelAnimationFrame(rafId);
+      const loop = () => {
+        if (!isRunning) return;
+        processTimerTick();
+        rafId = requestAnimationFrame(loop);
+      };
+      rafId = requestAnimationFrame(loop);
+    }
+
+    bgWorker.onmessage = function() {
+      if (document.hidden && isRunning) {
+        processTimerTick();
+      }
     };
 
     function finishWorkout() {
       isRunning = false;
       bgWorker.postMessage('stop');
+      if (rafId) cancelAnimationFrame(rafId);
       playSoundForPhase('finish');
       releaseWakeLock();
       stopBackgroundAudio();
 
-      document.getElementById('timer-header-label').textContent = 'Fin';
+      document.getElementById('timer-header-label').textContent = 'FIN';
       document.getElementById('timer-seconds').textContent = '0';
       document.getElementById('timer-seconds').style.color = 'var(--halo-green)';
       document.getElementById('timer-progress-bar').style.width = '100%';
@@ -1775,6 +1836,7 @@
       if (currentIndex >= activeTimeline.length) return;
       if (isRunning) {
         isRunning = false;
+        if (rafId) cancelAnimationFrame(rafId);
         pausedRemainingMs = Math.max(0, intervalEndTime - Date.now());
         document.getElementById('icon-pause').style.display = 'none';
         document.getElementById('icon-play').style.display = 'block';
@@ -1784,6 +1846,7 @@
         intervalEndTime = Date.now() + pausedRemainingMs;
         document.getElementById('icon-pause').style.display = 'block';
         document.getElementById('icon-play').style.display = 'none';
+        startAnimationLoop();
       }
     });
 
@@ -1806,6 +1869,7 @@
     document.getElementById('btn-exit-timer').addEventListener('click', () => {
       isRunning = false;
       bgWorker.postMessage('stop');
+      if (rafId) cancelAnimationFrame(rafId);
       releaseWakeLock();
       stopBackgroundAudio();
       document.getElementById('screen-timer').style.display = 'none';
@@ -1814,8 +1878,10 @@
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && isRunning) {
+        initAudio();
         requestWakeLock();
-        renderTimerUI();
+        renderTimerUI(true);
+        startAnimationLoop();
       }
     });
 
@@ -1846,7 +1912,7 @@
     updateSetupUI();
 
     (function setupSingleFilePWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185"><rect width="200" height="185" fill="#DCD8C8"/><g fill="#639258"><polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/><path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/><polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/><path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/></g></svg>`;
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 175"><rect width="220" height="175" fill="#DCD8C8"/><g fill="#639258"><path d="M 38,10 H 63 V 41 H 91 V 10 H 116 V 83 H 91 V 58 H 63 V 83 H 38 Z"/><path fill-rule="evenodd" d="M 148,10 H 184 V 83 H 159 V 59 H 134 V 83 H 109 V 44 C 109,22 124,10 148,10 Z M 134,27 V 43 H 159 V 27 Z"/><path d="M 22,92 H 47 V 148 H 95 V 165 H 22 Z"/><path fill-rule="evenodd" d="M 136,92 H 170 C 190,92 201,103 201,122 V 135 C 201,154 190,165 170,165 H 136 C 116,165 105,154 105,135 V 122 C 105,103 116,92 136,92 Z M 138,109 C 132,109 129,112 129,118 V 139 C 129,145 132,148 138,148 H 168 C 174,148 177,145 177,139 V 118 C 177,112 174,109 168,109 Z"/></g></svg>`;
       const iconDataUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
 
       const appleIcon = document.createElement('link');
