@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#65935A">
+  <meta name="theme-color" content="#DCD8C8">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="HALO Tabata">
   <title>HALO — Tabata Timer</title>
   <style>
     :root {
-      /* Paleta extraída del logo HALO */
-      --halo-green: #65935A;
-      --halo-green-dark: #4E7545;
-      --halo-green-deep: #385531;
+      /* Paleta exacta del concepto HALO */
+      --halo-green: #639258;
+      --halo-green-dark: #4B7242;
+      --halo-green-deep: #36542F;
       --halo-cream: #DCD8C8;
-      --halo-cream-light: #EFECE2;
-      --halo-cream-card: #E6E2D3;
+      --halo-cream-light: #EAE6D9;
+      --halo-cream-card: #E3DFD1;
       --halo-ink: #273823;
-      --halo-ink-soft: #4A6344;
+      --halo-ink-soft: #4B6344;
 
-      /* Colores de fases armonizados con la paleta HALO */
-      --color-prepare: #5B8A4E;
-      --color-work: #C84B31;
-      --color-rest: #4A7C7E;
-      --color-rest-sets: #3E6B7A;
-      --color-cooldown: #4E7545;
+      /* Colores de números grandes por fase sobre fondo crema */
+      --num-prepare: #639258;
+      --num-work: #C93B2B;
+      --num-rest: #2E6F8E;
+      --num-rest-sets: #3E6B7A;
+      --num-cooldown: #4B7242;
     }
 
     * {
@@ -45,43 +45,10 @@
       user-select: none;
     }
 
-    /* Logo HALO reutilizable */
-    .halo-logo-badge {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--halo-cream);
-      color: var(--halo-green);
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: -0.04em;
-      line-height: 0.86;
-      border-radius: 7px;
-      padding: 4px 6px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    /* SVG Logo HALO exacto (sin recuadro de icono móvil, trazo geométrico idéntico) */
+    .halo-svg-logo {
+      display: block;
       flex-shrink: 0;
-    }
-    .halo-logo-badge span {
-      display: flex;
-      gap: 2px;
-    }
-    .halo-logo-sm {
-      font-size: 11px;
-      width: 34px;
-      height: 30px;
-    }
-    .halo-logo-md {
-      font-size: 15px;
-      width: 46px;
-      height: 40px;
-      border-radius: 9px;
-    }
-    .halo-logo-timer {
-      font-size: 12px;
-      width: 38px;
-      height: 32px;
-      opacity: 0.92;
     }
 
     /* ================= PANTALLA PRINCIPAL (EDITOR) ================= */
@@ -94,10 +61,11 @@
     }
 
     .top-bar {
-      background-color: var(--halo-green);
-      color: var(--halo-cream-light);
+      background-color: var(--halo-cream);
+      color: var(--halo-green);
       padding-top: max(10px, env(safe-area-inset-top));
       flex-shrink: 0;
+      border-bottom: 1px solid rgba(99, 146, 88, 0.25);
     }
 
     .nav-row {
@@ -105,20 +73,20 @@
       align-items: center;
       justify-content: space-between;
       padding: 8px 14px;
-      height: 50px;
+      height: 54px;
       gap: 6px;
     }
 
     .nav-left-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
 
     .icon-btn {
       background: none;
       border: none;
-      color: var(--halo-cream-light);
+      color: var(--halo-green);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -126,20 +94,20 @@
       padding: 6px;
       border-radius: 8px;
     }
-    .icon-btn:active { opacity: 0.65; }
+    .icon-btn:active { opacity: 0.6; }
 
     .segmented-control {
       display: flex;
-      background: rgba(25, 42, 22, 0.28);
+      background: rgba(99, 146, 88, 0.16);
       border-radius: 8px;
       padding: 2px;
-      width: 124px;
+      width: 120px;
     }
     .seg-btn {
       flex: 1;
       border: none;
       background: transparent;
-      color: rgba(239, 236, 226, 0.75);
+      color: var(--halo-green-dark);
       padding: 5px 0;
       border-radius: 6px;
       cursor: pointer;
@@ -148,8 +116,8 @@
       justify-content: center;
     }
     .seg-btn.active {
-      background: var(--halo-cream);
-      color: var(--halo-green-dark);
+      background: var(--halo-green);
+      color: var(--halo-cream);
     }
 
     .nav-right {
@@ -159,14 +127,14 @@
     }
 
     .summary-strip {
-      background-color: var(--halo-green-dark);
-      color: var(--halo-cream-light);
+      background-color: var(--halo-cream-card);
+      color: var(--halo-ink);
       text-align: center;
-      padding: 6px 12px;
+      padding: 7px 12px;
       font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      border-top: 1px solid rgba(220, 216, 200, 0.2);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      border-top: 1px solid rgba(99, 146, 88, 0.2);
     }
 
     /* Lista de parámetros */
@@ -182,7 +150,7 @@
       display: flex;
       align-items: center;
       padding: 12px 0;
-      border-bottom: 1px solid rgba(101, 147, 90, 0.22);
+      border-bottom: 1px solid rgba(99, 146, 88, 0.22);
     }
     .param-row:last-child {
       border-bottom: none;
@@ -248,7 +216,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 2px 4px rgba(39, 56, 35, 0.22);
+      box-shadow: 0 2px 4px rgba(39, 56, 35, 0.18);
     }
     .circle-btn:active {
       transform: scale(0.92);
@@ -271,7 +239,7 @@
       gap: 14px;
       padding: 10px 16px max(12px, env(safe-area-inset-bottom));
       background: var(--halo-cream);
-      border-top: 1px solid rgba(101, 147, 90, 0.25);
+      border-top: 1px solid rgba(99, 146, 88, 0.25);
       flex-shrink: 0;
     }
 
@@ -301,7 +269,7 @@
       font-weight: 600;
       letter-spacing: 1.5px;
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(39, 56, 35, 0.28);
+      box-shadow: 0 3px 8px rgba(39, 56, 35, 0.22);
     }
     .start-btn:active {
       background-color: var(--halo-green-dark);
@@ -319,12 +287,12 @@
     .saved-banner {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       background: var(--halo-cream);
-      padding: 12px 14px;
+      padding: 12px 16px;
       border-radius: 12px;
       margin-bottom: 14px;
-      border: 1px solid rgba(101, 147, 90, 0.25);
+      border: 1px solid rgba(99, 146, 88, 0.25);
     }
     .saved-banner-title {
       font-weight: 700;
@@ -336,7 +304,7 @@
       color: var(--halo-ink-soft);
     }
     .workout-card {
-      background: white;
+      background: var(--halo-cream);
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
@@ -350,17 +318,21 @@
     .workout-card h3 { font-size: 17px; color: var(--halo-ink); margin-bottom: 4px; }
     .workout-card p { font-size: 14px; color: var(--halo-ink-soft); }
 
-    /* ================= PANTALLA DE EJECUCIÓN (TIMER) ================= */
+    /* ================= PANTALLA DE EJECUCIÓN (FONDO CREMA HALO) ================= */
     #screen-timer {
       display: none;
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      color: #F7F5EE;
+      background-color: var(--halo-cream);
+      color: var(--halo-ink);
       z-index: 100;
       flex-direction: column;
-      transition: background-color 0.25s ease;
+    }
+
+    #screen-timer .icon-btn {
+      color: var(--halo-green-dark);
     }
 
     .progress-track {
@@ -368,13 +340,13 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 5px;
-      background: rgba(247, 245, 238, 0.28);
+      height: 6px;
+      background: rgba(99, 146, 88, 0.22);
       z-index: 10;
     }
     .progress-fill {
       height: 100%;
-      background: var(--halo-cream);
+      background: var(--halo-green);
       width: 0%;
       transition: width 0.2s linear;
     }
@@ -401,7 +373,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
+      padding: 6px 10px;
       min-height: 56px;
       gap: 8px;
     }
@@ -410,14 +382,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .timer-phase-title {
-      font-size: clamp(28px, 7.5vw, 46px);
-      font-weight: 300;
+      font-size: clamp(28px, 7.5vw, 44px);
+      font-weight: 400;
       text-align: center;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      color: var(--halo-ink);
     }
 
     .timer-center-display {
@@ -428,17 +401,20 @@
       justify-content: center;
     }
 
+    /* El contador grande cambia de color según la fase sobre el fondo crema HALO */
     .timer-big-number {
-      font-size: clamp(130px, 38vw, 240px);
-      font-weight: 300;
+      font-size: clamp(135px, 40vw, 240px);
+      font-weight: 500;
       line-height: 0.95;
       font-variant-numeric: tabular-nums;
+      color: var(--num-prepare);
+      transition: color 0.2s ease;
     }
 
     .timer-desc-sub {
       font-size: 21px;
-      font-weight: 400;
-      opacity: 0.92;
+      font-weight: 500;
+      color: var(--halo-ink-soft);
       margin-top: 8px;
       text-align: center;
     }
@@ -462,19 +438,28 @@
       padding: 10px 12px;
       font-size: 21px;
       font-weight: 400;
-      border-bottom: 1px solid rgba(247, 245, 238, 0.45);
-      opacity: 0.92;
-      transition: all 0.2s;
+      color: var(--halo-ink);
+      border-bottom: 1px solid rgba(99, 146, 88, 0.28);
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .queue-item:active {
+      background-color: rgba(99, 146, 88, 0.22);
     }
     .queue-item:last-child { border-bottom: none; }
     .queue-item.active {
-      background-color: rgba(0, 0, 0, 0.26);
-      border-radius: 8px;
+      background-color: var(--halo-green);
+      color: var(--halo-cream-light);
+      border-radius: 10px;
       font-weight: 600;
-      opacity: 1;
       border-bottom-color: transparent;
     }
+    .queue-item.finish-row {
+      cursor: default;
+      opacity: 0.75;
+    }
 
+    /* Pie con flechas y contador Ciclos • Series (ej: 1/2 • 1/1) */
     .timer-footer-controls {
       display: flex;
       align-items: center;
@@ -484,9 +469,20 @@
     }
 
     .cycle-counter {
-      font-size: clamp(32px, 8vw, 44px);
-      font-weight: 300;
+      font-size: clamp(30px, 7.5vw, 42px);
+      font-weight: 400;
+      color: var(--halo-ink);
       font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cycle-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--halo-green);
     }
 
     /* ================= MODO HORIZONTAL (DUPLICAR PANTALLA / LANDSCAPE) ================= */
@@ -499,12 +495,12 @@
 
       .timer-left-pane {
         width: 55%;
-        border-right: 1px solid rgba(247, 245, 238, 0.72);
+        border-right: 1px solid rgba(99, 146, 88, 0.35);
         padding-right: 12px;
       }
 
       .timer-big-number {
-        font-size: clamp(110px, 34vh, 210px);
+        font-size: clamp(115px, 36vh, 215px);
       }
 
       .timer-right-pane {
@@ -538,7 +534,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(39, 56, 35, 0.68);
+      background: rgba(39, 56, 35, 0.55);
       backdrop-filter: blur(4px);
       z-index: 200;
       align-items: center;
@@ -547,7 +543,7 @@
     }
 
     .preview-card {
-      background: var(--halo-cream-light);
+      background: var(--halo-cream);
       width: 100%;
       max-width: 420px;
       max-height: 88vh;
@@ -557,7 +553,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
       border: 2px solid var(--halo-green);
     }
 
@@ -568,7 +564,7 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #C84B31;
+      background: #C93B2B;
       color: white;
       border: none;
       font-size: 17px;
@@ -591,15 +587,15 @@
     .pv-logo-top {
       display: flex;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .pv-header-stats { margin-bottom: 16px; }
     .pv-cycle { font-weight: 600; margin: 14px 0 8px 0; color: var(--halo-ink); }
-    .pv-green { color: #4E7545; font-weight: 500; }
-    .pv-red { color: #C84B31; font-weight: 500; }
-    .pv-blue { color: #3D6B6D; font-weight: 500; }
-    .pv-finish { margin: 14px 0; padding-bottom: 14px; border-bottom: 1px solid rgba(101, 147, 90, 0.3); font-weight: 600; }
+    .pv-green { color: #4B7242; font-weight: 500; }
+    .pv-red { color: #C93B2B; font-weight: 500; }
+    .pv-blue { color: #2E6F8E; font-weight: 500; }
+    .pv-finish { margin: 14px 0; padding-bottom: 14px; border-bottom: 1px solid rgba(99, 146, 88, 0.3); font-weight: 600; }
     .pv-hint { font-size: 15px; color: var(--halo-ink-soft); margin-top: 12px; line-height: 1.4; }
 
     /* Modal Ajustes */
@@ -617,19 +613,20 @@
       overflow: hidden;
     }
     .settings-nav {
-      background: var(--halo-green);
-      color: var(--halo-cream-light);
+      background: var(--halo-cream);
+      color: var(--halo-ink);
       padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 18px;
       font-weight: 600;
+      border-bottom: 1px solid rgba(99, 146, 88, 0.25);
     }
     .settings-nav-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .settings-body {
       flex: 1;
@@ -644,18 +641,18 @@
       margin: 12px 0 6px 12px;
     }
     .settings-group {
-      background: white;
+      background: var(--halo-cream);
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 16px;
-      border: 1px solid rgba(101, 147, 90, 0.2);
+      border: 1px solid rgba(99, 146, 88, 0.25);
     }
     .settings-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 14px;
-      border-bottom: 1px solid #ECEAE0;
+      border-bottom: 1px solid rgba(99, 146, 88, 0.18);
       color: var(--halo-ink);
       font-size: 16px;
       gap: 12px;
@@ -685,7 +682,7 @@
       width: 48px;
       height: 28px;
       appearance: none;
-      background: #D6D3C7;
+      background: #C7C2B2;
       border-radius: 14px;
       cursor: pointer;
       transition: 0.25s;
@@ -714,10 +711,20 @@
     <header class="top-bar">
       <div class="nav-row">
         <div class="nav-left-group">
-          <div class="halo-logo-badge halo-logo-sm" title="HALO">
-            <span>H A</span>
-            <span>L O</span>
-          </div>
+          <!-- Logo HALO fiel al original: trazos geométricos inclinados en verde #639258 sobre fondo crema, sin recuadro -->
+          <svg class="halo-svg-logo" width="44" height="40" viewBox="0 0 200 185" aria-label="HALO">
+            <g fill="#639258">
+              <!-- H -->
+              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
+              <!-- A -->
+              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
+              <!-- L -->
+              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
+              <!-- O -->
+              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
+            </g>
+          </svg>
+
           <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
@@ -898,7 +905,7 @@
     </footer>
   </div>
 
-  <!-- ================= PANTALLA 2: TEMPORIZADOR ACTIVO (VERTICAL Y HORIZONTAL) ================= -->
+  <!-- ================= PANTALLA 2: TEMPORIZADOR ACTIVO (FONDO CREMA HALO) ================= -->
   <div id="screen-timer">
     <div class="progress-track">
       <div class="progress-fill" id="timer-progress-bar"></div>
@@ -914,10 +921,14 @@
           </button>
 
           <div class="timer-header-center">
-            <div class="halo-logo-badge halo-logo-timer" title="HALO">
-              <span>H A</span>
-              <span>L O</span>
-            </div>
+            <svg class="halo-svg-logo" width="38" height="34" viewBox="0 0 200 185" aria-label="HALO">
+              <g fill="#639258">
+                <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
+                <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
+                <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
+                <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
+              </g>
+            </svg>
             <div class="timer-phase-title" id="timer-header-label">Preparación</div>
           </div>
 
@@ -947,7 +958,10 @@
             </svg>
           </button>
 
-          <div class="cycle-counter" id="timer-cycle-indicator">1/2</div>
+          <!-- Indicador exacto Ciclos • Series (ej: 1/2 • 1/1) -->
+          <div class="cycle-counter" id="timer-cycle-indicator">
+            <span>1/2</span><span class="cycle-dot"></span><span>1/1</span>
+          </div>
 
           <button class="icon-btn" id="btn-next-interval" aria-label="Siguiente intervalo">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
@@ -977,10 +991,14 @@
     <div class="settings-sheet">
       <div class="settings-nav">
         <div class="settings-nav-brand">
-          <div class="halo-logo-badge halo-logo-sm">
-            <span>H A</span>
-            <span>L O</span>
-          </div>
+          <svg class="halo-svg-logo" width="38" height="34" viewBox="0 0 200 185" aria-label="HALO">
+            <g fill="#639258">
+              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
+              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
+              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
+              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
+            </g>
+          </svg>
           <span>Ajustes</span>
         </div>
         <button class="icon-btn" id="btn-close-settings" style="font-size:17px;font-weight:600;">Cerrar</button>
@@ -990,21 +1008,21 @@
         <div class="settings-group">
           <div class="settings-item">
             <div class="settings-item-left">
-              <div class="badge-icon" style="background:#65935A;">M:S</div>
+              <div class="badge-icon" style="background:#639258;">M:S</div>
               <span>Mostrar tiempo en minutos y segundos</span>
             </div>
             <input type="checkbox" class="ios-switch" id="set-ms-format">
           </div>
           <div class="settings-item">
             <div class="settings-item-left">
-              <div class="badge-icon" style="background:#C84B31;">&gt;|</div>
+              <div class="badge-icon" style="background:#C93B2B;">&gt;|</div>
               <span>Omitir el último descanso antes de finalizar</span>
             </div>
             <input type="checkbox" class="ios-switch" id="set-skip-last-rest" checked>
           </div>
           <div class="settings-item">
             <div class="settings-item-left">
-              <div class="badge-icon" style="background:#4A7C7E;">&gt;|</div>
+              <div class="badge-icon" style="background:#2E6F8E;">&gt;|</div>
               <span>Omitir el último descanso de una serie antes del descanso entre series</span>
             </div>
             <input type="checkbox" class="ios-switch" id="set-skip-set-rest" checked>
@@ -1015,14 +1033,14 @@
         <div class="settings-group">
           <div class="settings-item">
             <div class="settings-item-left">
-              <div class="badge-icon" style="background:#4E7545;">🔒</div>
+              <div class="badge-icon" style="background:#4B7242;">🔒</div>
               <span>Funcionamiento en segundo plano (mantener audio activo)</span>
             </div>
             <input type="checkbox" class="ios-switch" id="set-bg-work" checked>
           </div>
           <div class="settings-item">
             <div class="settings-item-left">
-              <div class="badge-icon" style="background:#385531;">💡</div>
+              <div class="badge-icon" style="background:#36542F;">💡</div>
               <span>Mantener pantalla encendida</span>
             </div>
             <input type="checkbox" class="ios-switch" id="set-wake-lock" checked>
@@ -1062,15 +1080,36 @@
     ];
 
     /* ==========================================================================
-       2. MOTOR DE AUDIO WEB AUDIO API + KEEP-ALIVE PARA SEGUNDO PLANO
+       2. MOTOR DE AUDIO WEB AUDIO API:
+          - 3 últimos segundos: pitido corto
+          - Inicio de Trabajo: SILBATO deportivo con modulador de trino
+          - Inicio de Descanso / Fin de ronda: CAMPANA DE BOXEO con reverb largo
+          - Fin de entrenamiento: TRES CAMPANAS DE BOXEO seguidas con reverb
        ========================================================================== */
     let audioCtx = null;
     let silentOscillator = null;
+    let reverbConvolver = null;
+
+    function createReverbBuffer(ctx, duration = 2.6, decay = 2.2) {
+      const rate = ctx.sampleRate;
+      const length = Math.floor(rate * duration);
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+        }
+      }
+      return impulse;
+    }
 
     function initAudio() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContext();
+        reverbConvolver = audioCtx.createConvolver();
+        reverbConvolver.buffer = createReverbBuffer(audioCtx, 2.8, 2.0);
+        reverbConvolver.connect(audioCtx.destination);
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
@@ -1096,58 +1135,142 @@
       }
     }
 
-    function playBeep(type) {
-      if (!audioCtx) initAudio();
-      if (!audioCtx) return;
-
-      const now = audioCtx.currentTime;
+    // Silbato realista para inicio de Trabajo
+    function playWhistle(startTime) {
       const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
       const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(2650, startTime);
+      osc.frequency.exponentialRampToValueAtTime(2950, startTime + 0.08);
+      osc.frequency.setValueAtTime(2880, startTime + 0.55);
+
+      // Modulación rápida (guisante del silbato)
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(42, startTime);
+      lfoGain.gain.setValueAtTime(110, startTime);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(0.55, startTime + 0.04);
+      gain.gain.setValueAtTime(0.5, startTime + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.62);
+
       osc.connect(gain);
       gain.connect(audioCtx.destination);
+      if (reverbConvolver) {
+        const wet = audioCtx.createGain();
+        wet.gain.value = 0.25;
+        gain.connect(wet);
+        wet.connect(reverbConvolver);
+      }
 
-      if (type === 'countdown') {
+      osc.start(startTime);
+      lfo.start(startTime);
+      osc.stop(startTime + 0.65);
+      lfo.stop(startTime + 0.65);
+    }
+
+    // Campana metálica de boxeo con armónicos inarmónicos y reverb profundo
+    function playBoxingBell(startTime) {
+      const partials = [
+        { freq: 830, amp: 0.55, dur: 2.2 },
+        { freq: 1245, amp: 0.35, dur: 1.7 },
+        { freq: 1690, amp: 0.28, dur: 1.3 },
+        { freq: 2210, amp: 0.22, dur: 0.9 },
+        { freq: 3140, amp: 0.14, dur: 0.5 }
+      ];
+
+      const masterBellGain = audioCtx.createGain();
+      masterBellGain.gain.setValueAtTime(0.85, startTime);
+
+      // Envío seco directo + envío húmedo con mucho reverb
+      masterBellGain.connect(audioCtx.destination);
+      if (reverbConvolver) {
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.95, startTime);
+        masterBellGain.connect(wetGain);
+        wetGain.connect(reverbConvolver);
+      }
+
+      partials.forEach(p => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, startTime);
+        g.gain.setValueAtTime(0.001, startTime);
+        g.gain.linearRampToValueAtTime(p.amp, startTime + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0008, startTime + p.dur);
+        osc.connect(g);
+        g.connect(masterBellGain);
+        osc.start(startTime);
+        osc.stop(startTime + p.dur + 0.05);
+      });
+    }
+
+    function playSoundForPhase(phaseType) {
+      if (!audioCtx) initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      if (phaseType === 'work') {
+        playWhistle(now);
+      } else if (phaseType === 'rest' || phaseType === 'restSets' || phaseType === 'cooldown') {
+        playBoxingBell(now);
+      } else if (phaseType === 'countdown') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(880, now);
         gain.gain.setValueAtTime(0.35, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + 0.15);
-      } else if (type === 'change') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(1320, now);
-        gain.gain.setValueAtTime(0.5, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-        osc.start(now);
-        osc.stop(now + 0.46);
-      } else if (type === 'finish') {
-        [0, 0.2, 0.4].forEach((offset, i) => {
-          const o = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          o.connect(g);
-          g.connect(audioCtx.destination);
-          o.frequency.setValueAtTime(i === 2 ? 1567.98 : 1046.5, now + offset);
-          g.gain.setValueAtTime(0.45, now + offset);
-          g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
-          o.start(now + offset);
-          o.stop(now + offset + 0.19);
-        });
+      } else if (phaseType === 'finish') {
+        // Tres campanas seguidas estilo boxeo con reverb
+        playBoxingBell(now);
+        playBoxingBell(now + 0.42);
+        playBoxingBell(now + 0.84);
       }
     }
 
     /* ==========================================================================
-       3. GENERACIÓN DE SECUENCIA DE INTERVALOS EN ESPAÑOL
+       3. GENERACIÓN DE SECUENCIA DE INTERVALOS (INCLUYENDO PREPARACIÓN EN EL TOTAL)
        ========================================================================== */
     function buildTimeline(cfg) {
       const items = [];
       if (cfg.prepare > 0) {
-        items.push({ type: 'prepare', label: 'Preparación', duration: cfg.prepare, desc: '', cycle: 1, totalCycles: cfg.cycles });
+        items.push({
+          type: 'prepare',
+          label: 'Preparación',
+          duration: cfg.prepare,
+          desc: '',
+          cycle: 1,
+          totalCycles: cfg.cycles,
+          set: 1,
+          totalSets: cfg.sets
+        });
       }
 
       for (let s = 1; s <= cfg.sets; s++) {
         for (let c = 1; c <= cfg.cycles; c++) {
           if (cfg.work > 0) {
-            items.push({ type: 'work', label: 'Trabajo', duration: cfg.work, desc: cfg.workDesc, cycle: c, totalCycles: cfg.cycles, set: s });
+            items.push({
+              type: 'work',
+              label: 'Trabajo',
+              duration: cfg.work,
+              desc: cfg.workDesc,
+              cycle: c,
+              totalCycles: cfg.cycles,
+              set: s,
+              totalSets: cfg.sets
+            });
           }
 
           const isLastCycleInSet = (c === cfg.cycles);
@@ -1158,17 +1281,44 @@
           if (addRest && isLastCycleInSet && !isLastSet && settings.skipSetRest) addRest = false;
 
           if (addRest) {
-            items.push({ type: 'rest', label: 'Descanso', duration: cfg.rest, desc: cfg.restDesc, cycle: c, totalCycles: cfg.cycles, set: s });
+            items.push({
+              type: 'rest',
+              label: 'Descanso',
+              duration: cfg.rest,
+              desc: cfg.restDesc,
+              cycle: c,
+              totalCycles: cfg.cycles,
+              set: s,
+              totalSets: cfg.sets
+            });
           }
         }
 
         if (s < cfg.sets && cfg.restSets > 0) {
-          items.push({ type: 'restSets', label: 'Descanso entre series', duration: cfg.restSets, desc: '', cycle: cfg.cycles, totalCycles: cfg.cycles, set: s });
+          items.push({
+            type: 'restSets',
+            label: 'Descanso entre series',
+            duration: cfg.restSets,
+            desc: '',
+            cycle: cfg.cycles,
+            totalCycles: cfg.cycles,
+            set: s,
+            totalSets: cfg.sets
+          });
         }
       }
 
       if (cfg.cooldown > 0) {
-        items.push({ type: 'cooldown', label: 'Enfriamiento', duration: cfg.cooldown, desc: '', cycle: cfg.cycles, totalCycles: cfg.cycles });
+        items.push({
+          type: 'cooldown',
+          label: 'Enfriamiento',
+          duration: cfg.cooldown,
+          desc: '',
+          cycle: cfg.cycles,
+          totalCycles: cfg.cycles,
+          set: cfg.sets,
+          totalSets: cfg.sets
+        });
       }
 
       return items;
@@ -1205,6 +1355,7 @@
       document.getElementById('desc-work').textContent = config.workDesc || 'Añadir descripción';
       document.getElementById('desc-rest').textContent = config.restDesc || 'Añadir descripción';
 
+      // El resumen suma explícitamente preparación + todos los intervalos activos
       const timeline = buildTimeline(config);
       const totalSec = timeline.reduce((acc, item) => acc + item.duration, 0);
       document.getElementById('top-summary').textContent = `${formatTime(totalSec)} seg • ${timeline.length} intervalos`;
@@ -1296,10 +1447,14 @@
     function renderSavedWorkouts() {
       viewSaved.innerHTML = `
         <div class="saved-banner">
-          <div class="halo-logo-badge halo-logo-md">
-            <span>H A</span>
-            <span>L O</span>
-          </div>
+          <svg class="halo-svg-logo" width="44" height="40" viewBox="0 0 200 185" aria-label="HALO">
+            <g fill="#639258">
+              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
+              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
+              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
+              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
+            </g>
+          </svg>
           <div>
             <div class="saved-banner-title">Rutinas HALO Guardadas</div>
             <div class="saved-banner-sub">Toca una rutina para cargarla en el temporizador</div>
@@ -1315,9 +1470,9 @@
         card.innerHTML = `
           <div>
             <h3>${w.name}</h3>
-            <p>${formatMMSS(tot)} • ${tl.length} intervalos • ${w.config.cycles} ciclos</p>
+            <p>${formatMMSS(tot)} • ${tl.length} intervalos • ${w.config.cycles} ciclos • ${w.config.sets} series</p>
           </div>
-          <button class="icon-btn" style="color:#C84B31;" onclick="deleteWorkout(event, ${idx})">✕</button>
+          <button class="icon-btn" style="color:#C93B2B;" onclick="deleteWorkout(event, ${idx})">✕</button>
         `;
         card.addEventListener('click', () => {
           config = { ...w.config };
@@ -1345,7 +1500,7 @@
     });
 
     /* ==========================================================================
-       5. MODAL VISTA PREVIA (ICONO OJO) EN ESPAÑOL CON LOGO HALO
+       5. MODAL VISTA PREVIA (ICONO OJO)
        ========================================================================== */
     document.getElementById('btn-preview').addEventListener('click', () => {
       const tl = buildTimeline(config);
@@ -1362,10 +1517,14 @@
 
       let html = `
         <div class="pv-logo-top">
-          <div class="halo-logo-badge halo-logo-md">
-            <span>H A</span>
-            <span>L O</span>
-          </div>
+          <svg class="halo-svg-logo" width="48" height="44" viewBox="0 0 200 185" aria-label="HALO">
+            <g fill="#639258">
+              <polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/>
+              <path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/>
+              <polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/>
+              <path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/>
+            </g>
+          </svg>
         </div>
         <div class="pv-header-stats">
           <div><strong>Total:</strong> ${totalSec} seg • ${tl.length} intervalos</div>
@@ -1377,12 +1536,13 @@
       `;
 
       let remaining = totalSec;
-      let lastCycle = null;
+      let lastKey = '';
 
       tl.forEach((item, index) => {
-        if ((item.type === 'work' || item.type === 'rest') && item.cycle !== lastCycle) {
-          html += `<div class="pv-cycle">Ciclo: ${item.cycle}</div>`;
-          lastCycle = item.cycle;
+        const key = `${item.set}-${item.cycle}`;
+        if ((item.type === 'work' || item.type === 'rest') && key !== lastKey) {
+          html += `<div class="pv-cycle">${config.sets > 1 ? `Serie ${item.set} • ` : ''}Ciclo: ${item.cycle}</div>`;
+          lastKey = key;
         }
         const colorClass = item.type === 'work' ? 'pv-red' : (item.type === 'rest' || item.type === 'restSets' ? 'pv-blue' : 'pv-green');
         html += `<div class="${colorClass}">${index + 1}. ${item.label}: ${item.duration} • ${formatMMSS(remaining)}</div>`;
@@ -1401,7 +1561,7 @@
     });
 
     /* ==========================================================================
-       6. MOTOR DEL TEMPORIZADOR (SEGUNDO PLANO + VERTICAL / HORIZONTAL)
+       6. MOTOR DEL TEMPORIZADOR (SEGUNDO PLANO + VERTICAL / HORIZONTAL + CLIC EN LISTA)
        ========================================================================== */
     let activeTimeline = [];
     let currentIndex = 0;
@@ -1455,6 +1615,26 @@
     }
     window.addEventListener('resize', syncOrientationLayout);
 
+    function jumpToInterval(idx, playPhaseSound = true) {
+      if (idx < 0 || idx >= activeTimeline.length) return;
+      currentIndex = idx;
+      lastBeepSecond = -1;
+      const durMs = activeTimeline[currentIndex].duration * 1000;
+      if (isRunning) {
+        intervalEndTime = Date.now() + durMs;
+      } else {
+        pausedRemainingMs = durMs;
+      }
+      if (playPhaseSound) {
+        playSoundForPhase(activeTimeline[currentIndex].type);
+      }
+      renderTimerUI();
+    }
+
+    window.selectIntervalFromList = function(idx) {
+      jumpToInterval(idx, true);
+    };
+
     function startWorkout() {
       activeTimeline = buildTimeline(config);
       if (activeTimeline.length === 0) return;
@@ -1473,7 +1653,9 @@
       document.getElementById('icon-play').style.display = 'none';
 
       syncOrientationLayout();
-      playBeep('change');
+      if (activeTimeline[0].type !== 'prepare') {
+        playSoundForPhase(activeTimeline[0].type);
+      }
       bgWorker.postMessage('start');
     }
 
@@ -1492,23 +1674,27 @@
     function renderTimerUI() {
       if (currentIndex >= activeTimeline.length) return;
       const item = activeTimeline[currentIndex];
-      const screen = document.getElementById('screen-timer');
+      const bigNumEl = document.getElementById('timer-seconds');
 
-      const bgMap = {
-        prepare: 'var(--color-prepare)',
-        work: 'var(--color-work)',
-        rest: 'var(--color-rest)',
-        restSets: 'var(--color-rest-sets)',
-        cooldown: 'var(--color-cooldown)'
+      // Fondo crema HALO fijo; el color del contador grande cambia según fase
+      const numColorMap = {
+        prepare: 'var(--num-prepare)',
+        work: 'var(--num-work)',
+        rest: 'var(--num-rest)',
+        restSets: 'var(--num-rest-sets)',
+        cooldown: 'var(--num-cooldown)'
       };
-      screen.style.backgroundColor = bgMap[item.type] || 'var(--color-work)';
+      bigNumEl.style.color = numColorMap[item.type] || 'var(--num-prepare)';
 
       const remMs = isRunning ? Math.max(0, intervalEndTime - Date.now()) : pausedRemainingMs;
       const remSec = Math.ceil(remMs / 1000);
 
-      document.getElementById('timer-seconds').textContent = formatTime(remSec);
+      bigNumEl.textContent = formatTime(remSec);
       document.getElementById('timer-current-desc').textContent = item.desc || '';
-      document.getElementById('timer-cycle-indicator').textContent = `${item.cycle}/${item.totalCycles}`;
+
+      // Indicador Ciclos • Series (ej: 1/2 • 1/1) igual que en tus capturas
+      document.getElementById('timer-cycle-indicator').innerHTML =
+        `<span>${item.cycle}/${item.totalCycles}</span><span class="cycle-dot"></span><span>${item.set}/${item.totalSets}</span>`;
 
       const isLandscape = window.matchMedia("(orientation: landscape)").matches;
       if (isLandscape) {
@@ -1522,17 +1708,24 @@
       const pct = Math.min(100, Math.max(0, (elapsedTotal / totalDur) * 100));
       document.getElementById('timer-progress-bar').style.width = `${pct}%`;
 
+      // Renderizar listado completo para permitir navegar hacia adelante y atrás pinchando cada fila
       const queueEl = document.getElementById('intervals-queue-list');
       let listHtml = '';
-      for (let i = currentIndex; i < activeTimeline.length; i++) {
+      for (let i = 0; i < activeTimeline.length; i++) {
         const it = activeTimeline[i];
         const activeCls = i === currentIndex ? 'active' : '';
-        listHtml += `<div class="queue-item ${activeCls}">${i + 1}. ${it.label}: ${it.duration}</div>`;
+        listHtml += `<div class="queue-item ${activeCls}" onclick="selectIntervalFromList(${i})">${i + 1}. ${it.label}: ${it.duration}</div>`;
       }
       if (isLandscape) {
-        listHtml += `<div class="queue-item">Fin</div>`;
+        listHtml += `<div class="queue-item finish-row">Fin</div>`;
       }
       queueEl.innerHTML = listHtml;
+
+      // Desplazar suavemente para mantener visible el intervalo activo
+      const activeRow = queueEl.querySelector('.queue-item.active');
+      if (activeRow) {
+        activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
     }
 
     bgWorker.onmessage = function() {
@@ -1547,7 +1740,7 @@
         if (currentIndex < activeTimeline.length) {
           intervalEndTime += activeTimeline[currentIndex].duration * 1000;
           remMs = intervalEndTime - now;
-          playBeep('change');
+          playSoundForPhase(activeTimeline[currentIndex].type);
         } else {
           finishWorkout();
           return;
@@ -1557,7 +1750,7 @@
       const remSec = Math.ceil(remMs / 1000);
       if (remSec <= 3 && remSec >= 1 && remSec !== lastBeepSecond) {
         lastBeepSecond = remSec;
-        playBeep('countdown');
+        playSoundForPhase('countdown');
       }
 
       renderTimerUI();
@@ -1566,12 +1759,13 @@
     function finishWorkout() {
       isRunning = false;
       bgWorker.postMessage('stop');
-      playBeep('finish');
+      playSoundForPhase('finish');
       releaseWakeLock();
       stopBackgroundAudio();
 
       document.getElementById('timer-header-label').textContent = 'Fin';
       document.getElementById('timer-seconds').textContent = '0';
+      document.getElementById('timer-seconds').style.color = 'var(--halo-green)';
       document.getElementById('timer-progress-bar').style.width = '100%';
     }
 
@@ -1595,13 +1789,7 @@
 
     document.getElementById('btn-next-interval').addEventListener('click', () => {
       if (currentIndex < activeTimeline.length - 1) {
-        currentIndex++;
-        lastBeepSecond = -1;
-        const durMs = activeTimeline[currentIndex].duration * 1000;
-        if (isRunning) intervalEndTime = Date.now() + durMs;
-        else pausedRemainingMs = durMs;
-        playBeep('change');
-        renderTimerUI();
+        jumpToInterval(currentIndex + 1, true);
       } else {
         finishWorkout();
       }
@@ -1609,12 +1797,9 @@
 
     document.getElementById('btn-prev-interval').addEventListener('click', () => {
       if (currentIndex > 0) {
-        currentIndex--;
-        lastBeepSecond = -1;
-        const durMs = activeTimeline[currentIndex].duration * 1000;
-        if (isRunning) intervalEndTime = Date.now() + durMs;
-        else pausedRemainingMs = durMs;
-        renderTimerUI();
+        jumpToInterval(currentIndex - 1, true);
+      } else {
+        jumpToInterval(0, false);
       }
     });
 
@@ -1660,9 +1845,8 @@
 
     updateSetupUI();
 
-    // Generar icono SVG HALO y Manifest PWA dinámicamente para funcionar en un único index.html
     (function setupSingleFilePWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#DCD8C8"/><text x="50%" y="43%" text-anchor="middle" fill="#65935A" font-family="Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="175" letter-spacing="-6">HA</text><text x="50%" y="78%" text-anchor="middle" fill="#65935A" font-family="Arial Black, sans-serif" font-weight="900" font-style="italic" font-size="175" letter-spacing="-6">LO</text></svg>`;
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185"><rect width="200" height="185" fill="#DCD8C8"/><g fill="#639258"><polygon points="32,12 53,12 48,43 74,43 79,12 100,12 87,88 66,88 71,59 45,59 40,88 19,88"/><path d="M126,12 L162,12 C173,12 178,19 176,30 L166,88 L145,88 L149,64 L122,64 L118,88 L97,88 L107,30 C109,19 115,12 126,12 Z M128,28 L125,48 L152,48 L155,28 Z"/><polygon points="18,98 39,98 28,158 75,158 72,174 5,174"/><path d="M111,98 L148,98 C160,98 166,105 164,117 L157,155 C155,167 147,174 135,174 L98,174 C86,174 80,167 82,155 L89,117 C91,105 99,98 111,98 Z M110,115 L103,157 L136,157 L143,115 Z"/></g></svg>`;
       const iconDataUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
 
       const appleIcon = document.createElement('link');
@@ -1677,7 +1861,7 @@
         display: "standalone",
         orientation: "any",
         background_color: "#DCD8C8",
-        theme_color: "#65935A",
+        theme_color: "#DCD8C8",
         icons: [
           { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml" },
           { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml" }
@@ -1689,7 +1873,6 @@
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // Intentar registrar sw.js externo si existe, o cachear mediante blob si es posible
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
