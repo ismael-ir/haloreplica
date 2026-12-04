@@ -525,6 +525,13 @@
       flex-shrink: 0;
     }
 
+    #screen-timer .icon-btn {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+
     .timer-header-sub {
       font-size: clamp(16px, 4.2vw, 22px);
       font-weight: 700;
@@ -661,10 +668,7 @@
       box-shadow: 0 2px 6px rgba(39, 56, 35, 0.22);
     }
     .queue-item.finish-row {
-      cursor: default;
-      opacity: 0.72;
-      background-color: transparent;
-      border-style: dashed;
+      cursor: pointer;
     }
 
     .timer-footer-controls {
@@ -1043,12 +1047,10 @@
     }
 
     .timer-watermark-svg {
-      width: min(76vw, 350px);
+      width: min(72vw, 320px);
       height: auto;
-      opacity: 0.16;
+      opacity: 0.065;
       shape-rendering: geometricPrecision;
-      vector-effect: non-scaling-stroke;
-      filter: drop-shadow(0 0 0.5px rgba(99, 146, 88, 0.25));
     }
 
     .timer-header,
@@ -1062,8 +1064,8 @@
 
     @media (orientation: landscape) {
       .timer-watermark-svg {
-        width: min(72vh, 320px);
-        opacity: 0.17;
+        width: min(68vh, 290px);
+        opacity: 0.07;
       }
     }
   </style>
@@ -1249,13 +1251,7 @@
     <div class="timer-layout">
       <div class="timer-left-pane">
         <div class="timer-watermark-bg" aria-hidden="true">
-          <svg class="timer-watermark-svg" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="24" y="18" width="44" height="174" rx="10" fill="#639258"/>
-          <rect x="172" y="18" width="44" height="174" rx="10" fill="#639258"/>
-          <rect x="68" y="83" width="104" height="44" rx="10" fill="#639258"/>
-          <circle cx="120" cy="44" r="14" fill="#639258"/>
-          <circle cx="120" cy="166" r="14" fill="#639258"/>
-        </svg>
+          <svg class="timer-watermark-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
         </div>
         <div class="timer-header">
           <div class="timer-header-left">
@@ -2217,7 +2213,6 @@
 
     function buildQueueDOM() {
       const queueEl = document.getElementById('intervals-queue-list');
-      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
       queueEl.innerHTML = '';
 
       activeTimeline.forEach((it, idx) => {
@@ -2228,21 +2223,25 @@
         queueEl.appendChild(div);
       });
 
-      if (isLandscape) {
-        const finDiv = document.createElement('div');
-        finDiv.className = 'queue-item finish-row';
-        finDiv.textContent = 'FIN';
-        queueEl.appendChild(finDiv);
-      }
+      const finDiv = document.createElement('div');
+      finDiv.className = 'queue-item finish-row';
+      finDiv.dataset.finish = 'true';
+      finDiv.textContent = 'FIN';
+      queueEl.appendChild(finDiv);
 
-      lastHighlightedIndex = -1;
+      lastHighlightedIndex = null;
       updateQueueHighlight(true);
     }
 
     // Selección manual desde el listado: NO reproduce el silbato/campana de inicio de fase
     document.getElementById('intervals-queue-list').addEventListener('click', (e) => {
       const row = e.target.closest('.queue-item');
-      if (!row || row.classList.contains('finish-row')) return;
+      if (!row) return;
+      if (row.dataset.finish === 'true') {
+        finishWorkout();
+        updateQueueHighlight(true);
+        return;
+      }
       const idx = parseInt(row.dataset.idx, 10);
       if (!isNaN(idx)) {
         jumpToInterval(idx, false);
@@ -2250,12 +2249,16 @@
     });
 
     function updateQueueHighlight(scrollIntoView = false) {
-      if (lastHighlightedIndex === currentIndex) return;
+      const targetKey = currentIndex >= activeTimeline.length ? 'finish' : String(currentIndex);
+      if (lastHighlightedIndex === targetKey) return;
       const queueEl = document.getElementById('intervals-queue-list');
-      const rows = queueEl.querySelectorAll('.queue-item[data-idx]');
+      const rows = queueEl.querySelectorAll('.queue-item');
 
-      rows.forEach((row, i) => {
-        if (i === currentIndex) {
+      rows.forEach((row) => {
+        const isMatch =
+          (targetKey === 'finish' && row.dataset.finish === 'true') ||
+          (targetKey !== 'finish' && row.dataset.idx === targetKey);
+        if (isMatch) {
           row.classList.add('active');
           if (scrollIntoView && queueEl) {
             const rowTop = row.offsetTop - queueEl.offsetTop;
@@ -2270,26 +2273,40 @@
           row.classList.remove('active');
         }
       });
-      lastHighlightedIndex = currentIndex;
+      lastHighlightedIndex = targetKey;
     }
 
     let resizeDebounce = null;
-    let orientationSettleTimer = null;
+
+    function resetViewportScrollOffsets() {
+      if (window.scrollY !== 0 || window.scrollX !== 0) {
+        window.scrollTo(0, 0);
+      }
+      if (document.documentElement.scrollTop !== 0) {
+        document.documentElement.scrollTop = 0;
+      }
+      if (document.body.scrollTop !== 0) {
+        document.body.scrollTop = 0;
+      }
+      const setupScreen = document.getElementById('screen-setup');
+      if (setupScreen && setupScreen.scrollTop !== 0) {
+        setupScreen.scrollTop = 0;
+      }
+      const settingsSheet = document.querySelector('.settings-sheet');
+      if (settingsSheet && settingsSheet.scrollTop !== 0) {
+        settingsSheet.scrollTop = 0;
+      }
+    }
 
     function syncOrientationLayout() {
+      clearHoldTimers();
+      resetViewportScrollOffsets();
+
       const isLandscape = window.matchMedia("(orientation: landscape)").matches;
       const queueList = document.getElementById('intervals-queue-list');
       const portraitSlot = document.getElementById('portrait-queue-slot');
       const landscapeSlot = document.getElementById('landscape-queue-slot');
       const timerScreen = document.getElementById('screen-timer');
-
-      if (timerScreen && timerScreen.style.display !== 'none') {
-        timerScreen.style.pointerEvents = 'none';
-        clearTimeout(orientationSettleTimer);
-        orientationSettleTimer = setTimeout(() => {
-          timerScreen.style.pointerEvents = 'auto';
-        }, 320);
-      }
 
       if (isLandscape) {
         if (queueList.parentElement !== landscapeSlot) landscapeSlot.appendChild(queueList);
@@ -2298,6 +2315,7 @@
       }
 
       if (activeTimeline.length > 0 && timerScreen && timerScreen.style.display !== 'none') {
+        timerScreen.style.pointerEvents = 'auto';
         queueList.scrollTop = 0;
         buildQueueDOM();
         lastRenderedSecond = -1;
@@ -2306,13 +2324,15 @@
     }
 
     window.addEventListener('resize', () => {
+      resetViewportScrollOffsets();
       clearTimeout(resizeDebounce);
-      resizeDebounce = setTimeout(syncOrientationLayout, 140);
+      resizeDebounce = setTimeout(syncOrientationLayout, 120);
     });
 
     window.addEventListener('orientationchange', () => {
+      resetViewportScrollOffsets();
       clearTimeout(resizeDebounce);
-      resizeDebounce = setTimeout(syncOrientationLayout, 180);
+      resizeDebounce = setTimeout(syncOrientationLayout, 150);
     });
 
     function jumpToInterval(idx, playPhaseSound = false) {
