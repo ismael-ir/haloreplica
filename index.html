@@ -558,26 +558,30 @@
       overflow: hidden;
     }
 
-    /* Nombre limpio de la fase actual encima del reloj (sin número de orden ni cantidad), en verde más oscuro */
-    .timer-phase-above {
-      font-size: clamp(22px, 6.2vw, 34px);
+    /* Texto de fase o descripción entre la barra de progreso y el reloj principal, máximo tamaño sin solapar */
+    .timer-phase-between {
+      width: 100%;
+      max-width: 100%;
+      padding: 4px 14px 2px 14px;
+      min-height: 1.25em;
+      font-size: clamp(26px, 8.2vw, 54px);
       font-weight: 800;
       color: var(--halo-green-deep);
       text-transform: uppercase;
       letter-spacing: 0.8px;
       text-align: center;
-      line-height: 1.12;
-      margin-bottom: 4px;
-      max-width: 100%;
+      line-height: 1.08;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       flex-shrink: 0;
+      position: relative;
+      z-index: 2;
     }
 
     /* Reloj extra grande hasta 3 cifras (ej. 999 / 09:59) sin solaparse ni cortarse */
     .timer-big-number {
-      font-size: clamp(118px, 34vw, 235px);
+      font-size: clamp(112px, 32vw, 220px);
       font-weight: 700;
       line-height: 0.9;
       font-variant-numeric: tabular-nums;
@@ -586,21 +590,6 @@
       text-align: center;
       white-space: nowrap;
       will-change: contents;
-      flex-shrink: 0;
-    }
-
-    .timer-desc-sub {
-      font-size: clamp(19px, 5vw, 28px);
-      font-weight: 600;
-      color: var(--halo-ink);
-      margin-top: 6px;
-      padding: 0 10px;
-      text-align: center;
-      line-height: 1.15;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       flex-shrink: 0;
     }
 
@@ -715,16 +704,13 @@
         padding-right: 10px;
       }
 
-      .timer-phase-above {
-        font-size: clamp(18px, 4.4vh, 28px);
+      .timer-phase-between {
+        font-size: clamp(22px, 6.2vh, 42px);
+        padding: 2px 10px;
       }
 
       .timer-big-number {
-        font-size: clamp(96px, 31vh, 185px);
-      }
-
-      .timer-desc-sub {
-        font-size: clamp(16px, 4vh, 24px);
+        font-size: clamp(92px, 29vh, 175px);
       }
 
       .timer-right-pane {
@@ -1281,9 +1267,10 @@
           </div>
         </div>
 
+        <div class="timer-phase-between" id="timer-phase-label"></div>
+
         <div class="timer-center-display">
           <div class="timer-big-number" id="timer-seconds">0</div>
-          <div class="timer-desc-sub" id="timer-current-desc"></div>
         </div>
 
         <div id="portrait-queue-slot"></div>
@@ -1509,7 +1496,41 @@
       }
     }
 
+    let tvSafeMasterOut = null;
+    let tvSafeMasterCtx = null;
+
+    function getTvSafeOutput() {
+      if (!audioCtx) return null;
+      if (tvSafeMasterOut && tvSafeMasterCtx === audioCtx) {
+        return tvSafeMasterOut;
+      }
+      // Cadena anti-distorsión para TV/HDMI/Cast: evita saturación por picos > 0 dBFS y resonancias agudas
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 4200;
+      filter.Q.value = 0.7;
+
+      const compressor = audioCtx.createDynamicsCompressor();
+      compressor.threshold.value = -14;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 8;
+      compressor.attack.value = 0.003;
+      compressor.release.value = 0.15;
+
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.62;
+
+      filter.connect(compressor);
+      compressor.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      tvSafeMasterOut = filter;
+      tvSafeMasterCtx = audioCtx;
+      return tvSafeMasterOut;
+    }
+
     function playWhistle(startTime) {
+      const out = getTvSafeOutput();
       const osc = audioCtx.createOscillator();
       const lfo = audioCtx.createOscillator();
       const lfoGain = audioCtx.createGain();
@@ -1528,12 +1549,12 @@
       lfoGain.connect(osc.frequency);
 
       gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(0.6, startTime + 0.03);
-      gain.gain.setValueAtTime(0.55, startTime + 0.44);
+      gain.gain.linearRampToValueAtTime(0.45, startTime + 0.03);
+      gain.gain.setValueAtTime(0.42, startTime + 0.44);
       gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.58);
 
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(out);
 
       osc.start(startTime);
       lfo.start(startTime);
@@ -1542,17 +1563,18 @@
     }
 
     function playBoxingBell(startTime) {
+      const out = getTvSafeOutput();
       const partials = [
-        { freq: 830, amp: 0.6, dur: 1.45 },
-        { freq: 1245, amp: 0.38, dur: 1.1 },
-        { freq: 1690, amp: 0.28, dur: 0.85 },
-        { freq: 2210, amp: 0.22, dur: 0.6 },
-        { freq: 3140, amp: 0.14, dur: 0.35 }
+        { freq: 830, amp: 0.42, dur: 1.45 },
+        { freq: 1245, amp: 0.26, dur: 1.1 },
+        { freq: 1690, amp: 0.19, dur: 0.85 },
+        { freq: 2210, amp: 0.14, dur: 0.6 },
+        { freq: 3140, amp: 0.09, dur: 0.35 }
       ];
 
       const masterBellGain = audioCtx.createGain();
-      masterBellGain.gain.setValueAtTime(0.9, startTime);
-      masterBellGain.connect(audioCtx.destination);
+      masterBellGain.gain.setValueAtTime(0.68, startTime);
+      masterBellGain.connect(out);
 
       partials.forEach(p => {
         const osc = audioCtx.createOscillator();
@@ -1560,7 +1582,7 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(p.freq, startTime);
         g.gain.setValueAtTime(0.001, startTime);
-        g.gain.linearRampToValueAtTime(p.amp, startTime + 0.006);
+        g.gain.linearRampToValueAtTime(p.amp, startTime + 0.012);
         g.gain.exponentialRampToValueAtTime(0.0008, startTime + p.dur);
         osc.connect(g);
         g.connect(masterBellGain);
@@ -1576,6 +1598,7 @@
 
       const trigger = () => {
         if (!audioCtx) return;
+        const out = getTvSafeOutput();
         const now = audioCtx.currentTime;
         if (phaseType === 'work') {
           playWhistle(now);
@@ -1590,12 +1613,12 @@
           osc1.frequency.setValueAtTime(980, now);
           osc2.frequency.setValueAtTime(1960, now);
           gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.85, now + 0.008);
-          gain.gain.setValueAtTime(0.75, now + 0.11);
+          gain.gain.linearRampToValueAtTime(0.45, now + 0.012);
+          gain.gain.setValueAtTime(0.40, now + 0.11);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
           osc1.connect(gain);
           osc2.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(out);
           osc1.start(now);
           osc2.start(now);
           osc1.stop(now + 0.23);
@@ -2423,7 +2446,9 @@
       const isLastThreeSeconds = remSec <= 3 && remSec >= 1;
       bigNumEl.style.color = isLastThreeSeconds ? 'var(--num-countdown)' : 'var(--num-work)';
       bigNumEl.textContent = formatTime(remSec);
-      document.getElementById('timer-current-desc').textContent = item.desc || '';
+      const phaseLabelEl = document.getElementById('timer-phase-label');
+      const customDesc = (item.desc || '').trim();
+      phaseLabelEl.textContent = customDesc ? customDesc : (item.label || '');
 
       // Si series es 1, ocultar 1/1 y mostrar solo ciclos (x/y)
       const cycleIndEl = document.getElementById('timer-cycle-indicator');
@@ -2508,7 +2533,7 @@
       document.getElementById('timer-header-sub').textContent = isLandscape ? '00:00' : '';
       document.getElementById('timer-seconds').textContent = formatTime(0);
       document.getElementById('timer-seconds').style.color = 'var(--num-work)';
-      document.getElementById('timer-current-desc').textContent = '';
+      document.getElementById('timer-phase-label').textContent = '';
       document.getElementById('timer-progress-bar').style.width = '100%';
     }
 
