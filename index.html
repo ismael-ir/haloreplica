@@ -564,6 +564,12 @@
       text-overflow: ellipsis;
     }
 
+    @media (orientation: portrait) {
+      .timer-header-sub {
+        visibility: hidden;
+      }
+    }
+
     /* Zona central del reloj: máximo espacio sin solaparse con nada */
     .timer-center-display {
       flex: 1;
@@ -1393,203 +1399,93 @@
   <div class="modal-backdrop" id="modal-saved-actions">
     <div class="ios-action-sheet-wrap">
       <div class="ios-action-group">
-        <div class="ios-action-header" id="action-sheet-title">Entrenamiento</div>
-        <button type="button" class="ios-action-row" id="act-edit">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-          <span>Editar</span>
+        <div class="ios-action-header" id="action-sheet-header">Selecciona qué hacer</div>
+        <button class="ios-action-row" id="act-load">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Cargar</span>
         </button>
-        <button type="button" class="ios-action-row" id="act-preview">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          <span>Vista previa</span>
+        <button class="ios-action-row" id="act-rename">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Renombrar</span>
         </button>
-        <button type="button" class="ios-action-row" id="act-notes">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        <button class="ios-action-row" id="act-notes">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
           <span>Notas</span>
         </button>
-        <button type="button" class="ios-action-row" id="act-copy">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          <span>Copiar</span>
+        <button class="ios-action-row" id="act-duplicate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Duplicar</span>
         </button>
-        <button type="button" class="ios-action-row destructive" id="act-delete">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+        <button class="ios-action-row destructive" id="act-delete">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
           <span>Eliminar</span>
         </button>
       </div>
-      <button type="button" class="ios-action-cancel" id="act-cancel">Cancelar</button>
+      <button class="ios-action-cancel" id="act-cancel">Cancelar</button>
     </div>
   </div>
 
   <script>
     /* ==========================================================================
-       1. ESTADO INICIAL
+       1. ESTADO INICIAL A CERO Y PERSISTENCIA
        ========================================================================== */
-    const ZERO_CONFIG = {
+    const DEFAULT_STATE = {
       prepare: 0,
       work: 0,
       rest: 0,
-      cycles: 1,
-      sets: 1,
+      cycles: 0,
+      sets: 0,
       restSets: 0,
       cooldown: 0,
-      workDesc: "",
-      restDesc: ""
+      descWork: '',
+      descRest: ''
     };
 
-    let config = { ...ZERO_CONFIG };
-    let settings = JSON.parse(localStorage.getItem('halo_tabata_settings')) || {
+    const SETTINGS_KEY = 'halo_tabata_settings_v1';
+    const SAVED_KEY = 'halo_tabata_saved_v1';
+
+    let state = { ...DEFAULT_STATE };
+    let settings = {
       msFormat: false,
       skipLastRest: true,
       skipSetRest: true,
       bgWork: true,
       wakeLock: true
     };
-    let savedWorkouts = JSON.parse(localStorage.getItem('halo_tabata_saved_v2'));
-    if (!Array.isArray(savedWorkouts)) {
-      savedWorkouts = [];
+    let savedWorkouts = [];
+    let currentTab = 'editor';
+
+    const HALO_PREVIEW_SVG = `<svg class="halo-preview-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>`;
+
+    function loadStorage() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+        if (s) settings = { ...settings, ...s };
+        const w = JSON.parse(localStorage.getItem(SAVED_KEY));
+        if (Array.isArray(w)) savedWorkouts = w;
+      } catch (e) {}
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        localStorage.setItem(SAVED_KEY, JSON.stringify(savedWorkouts));
+      } catch (e) {}
     }
 
     /* ==========================================================================
-       2. MOTOR DE AUDIO ULTRA-BLINDADO (WEB AUDIO + FALLBACK HTML5 WAV + MEDIA SESSION)
+       2. MOTOR DE AUDIO EXCLUSIVO WEB AUDIO API (SIN HTML5 AUDIO NI MEDIA SESSION)
        ========================================================================== */
     let audioCtx = null;
-    let keepAliveAudioEl = null;
+    let keepAliveOsc = null;
+    let keepAliveGain = null;
     let audioHeartbeatTimer = null;
-    const htmlAudioClips = {};
-
-    // Generador de WAV PCM mono 22050Hz en memoria para fallback instantáneo si el navegador suspende WebAudio
-    function createWavDataUri(sampleRate, durationSec, renderFn) {
-      const numSamples = Math.max(1, Math.floor(sampleRate * durationSec));
-      const dataSize = numSamples * 2;
-      const buffer = new ArrayBuffer(44 + dataSize);
-      const view = new DataView(buffer);
-      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + dataSize, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, dataSize, true);
-      for (let i = 0; i < numSamples; i++) {
-        const t = i / sampleRate;
-        const s = Math.max(-1, Math.min(1, renderFn(t, durationSec)));
-        view.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-      }
-      let binary = '';
-      const bytes = new Uint8Array(buffer);
-      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
-      return 'data:audio/wav;base64,' + btoa(binary);
-    }
-
-    function initHtmlAudioClips() {
-      if (htmlAudioClips.ready) return;
-      htmlAudioClips.ready = true;
-      const sr = 22050;
-      try {
-        // Silencio real de 2 segundos (evita que iOS/Android descarten buffers de 1 muestra)
-        htmlAudioClips.silence = createWavDataUri(8000, 2.0, () => 0);
-
-        // Pitido cuenta atrás (3, 2, 1)
-        htmlAudioClips.countdown = createWavDataUri(sr, 0.23, (t, dur) => {
-          const env = t < 0.012 ? (t / 0.012) : Math.exp(-(t - 0.012) * 14);
-          return 0.42 * env * (0.65 * Math.sin(2 * Math.PI * 980 * t) + 0.35 * Math.sin(2 * Math.PI * 1960 * t));
-        });
-
-        // Silbato inicio trabajo
-        htmlAudioClips.work = createWavDataUri(sr, 0.60, (t) => {
-          const env = t < 0.03 ? (t / 0.03) : (t > 0.44 ? Math.max(0, 1 - (t - 0.44) / 0.16) : 1);
-          const baseFreq = t < 0.08 ? 2650 + (300 * (t / 0.08)) : 2880;
-          const vibrato = 110 * Math.sin(2 * Math.PI * 42 * t);
-          return 0.45 * env * Math.sin(2 * Math.PI * (baseFreq + vibrato) * t);
-        });
-
-        // Campana descanso / enfriamiento
-        const bellPartials = [
-          { f: 830, a: 0.42, d: 1.45 },
-          { f: 1245, a: 0.26, d: 1.1 },
-          { f: 1690, a: 0.19, d: 0.85 },
-          { f: 2210, a: 0.14, d: 0.6 },
-          { f: 3140, a: 0.09, d: 0.35 }
-        ];
-        const bellFn = (t) => {
-          if (t < 0) return 0;
-          let sum = 0;
-          for (let i = 0; i < bellPartials.length; i++) {
-            const p = bellPartials[i];
-            if (t <= p.d) {
-              const env = t < 0.012 ? (t / 0.012) : Math.exp(-(t - 0.012) * (5.5 / p.d));
-              sum += p.a * env * Math.sin(2 * Math.PI * p.f * t);
-            }
-          }
-          return 0.52 * sum;
-        };
-        htmlAudioClips.rest = createWavDataUri(sr, 1.48, bellFn);
-        htmlAudioClips.finish = createWavDataUri(sr, 2.25, (t) => {
-          return bellFn(t) + bellFn(t - 0.38) + bellFn(t - 0.76);
-        });
-      } catch (e) {}
-    }
-
-    function playHtmlFallback(phaseType) {
-      initHtmlAudioClips();
-      const key = (phaseType === 'restSets' || phaseType === 'cooldown') ? 'rest' : phaseType;
-      const uri = htmlAudioClips[key];
-      if (!uri) return;
-      try {
-        const el = new Audio(uri);
-        el.setAttribute('playsinline', '');
-        el.setAttribute('webkit-playsinline', '');
-        el.volume = 0.85;
-        el.play().catch(() => {});
-      } catch (e) {}
-    }
-
-    function getKeepAliveAudioEl() {
-      initHtmlAudioClips();
-      if (!keepAliveAudioEl) {
-        const el = document.createElement('audio');
-        el.src = htmlAudioClips.silence || "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
-        el.loop = true;
-        el.setAttribute('playsinline', '');
-        el.setAttribute('webkit-playsinline', '');
-        el.preload = 'auto';
-        keepAliveAudioEl = el;
-      }
-      return keepAliveAudioEl;
-    }
-
-    function setupMediaSessionKeepAlive() {
-      if (!('mediaSession' in navigator)) return;
-      try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: 'HALO Tabata',
-          artist: 'Temporizador activo',
-          album: 'Entrenamiento'
-        });
-        navigator.mediaSession.playbackState = isRunning ? 'playing' : 'paused';
-        navigator.mediaSession.setActionHandler('play', () => {
-          if (!isRunning && activeTimeline.length > 0 && currentIndex < activeTimeline.length) {
-            document.getElementById('btn-pause-resume').click();
-          }
-        });
-        navigator.mediaSession.setActionHandler('pause', () => {
-          if (isRunning) {
-            document.getElementById('btn-pause-resume').click();
-          }
-        });
-      } catch (e) {}
-    }
 
     let lastCtxCurrentTime = -1;
     let stalledCtxChecks = 0;
 
     function rebuildAudioContext() {
+      stopKeepAliveOscillator();
       try {
         if (audioCtx && audioCtx.state !== 'closed') {
           audioCtx.close().catch(() => {});
@@ -1602,7 +1498,7 @@
       stalledCtxChecks = 0;
       try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
+        audioCtx = new AudioContext({ latencyHint: 'interactive' });
         audioCtx.onstatechange = () => {
           if (isRunning && audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
             audioCtx.resume().catch(() => {});
@@ -1627,7 +1523,6 @@
         const w = window.innerWidth || 0;
         const h = window.innerHeight || 0;
         const ratio = h > 0 ? w / h : 1;
-        // Al duplicar pantalla a TV en iOS/móvil suele cambiar la proporción o activarse salida externa
         const tvAspect = ratio > 1.78 || ratio < 0.46;
         isMirroringRoute = extDisplay || tvAspect;
       } catch (e) {
@@ -1636,63 +1531,84 @@
       return isMirroringRoute;
     }
 
-    function ensureKeepAlivePlaying(forceRestart = false) {
-      if (!isRunning) return;
+    function startKeepAliveOscillator() {
+      if (!audioCtx || audioCtx.state === 'closed') return;
       try {
-        const el = getKeepAliveAudioEl();
-        el.muted = false;
-        el.volume = 0.02;
-        if (forceRestart) {
-          el.currentTime = 0;
-          el.play().catch(() => {});
-        } else if (el.paused) {
-          el.play().catch(() => {});
-        }
-      } catch (e) {}
+        if (keepAliveOsc && keepAliveGain) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.00001, audioCtx.currentTime);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        keepAliveOsc = osc;
+        keepAliveGain = gain;
+      } catch (e) {
+        keepAliveOsc = null;
+        keepAliveGain = null;
+      }
+    }
+
+    function stopKeepAliveOscillator() {
+      if (keepAliveOsc) {
+        try { keepAliveOsc.stop(); } catch (e) {}
+        try { keepAliveOsc.disconnect(); } catch (e) {}
+        keepAliveOsc = null;
+      }
+      if (keepAliveGain) {
+        try { keepAliveGain.disconnect(); } catch (e) {}
+        keepAliveGain = null;
+      }
     }
 
     function healAudioState(force = false) {
       const now = Date.now();
-      if (!force && now - lastAudioHealTs < 300) return;
+      if (!force && now - lastAudioHealTs < 250) return;
       lastAudioHealTs = now;
-      initHtmlAudioClips();
       detectScreenMirroring();
       try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx || audioCtx.state === 'closed') {
-          rebuildAudioContext();
+        if (!audioCtx || audioCtx.state === 'closed' || force) {
+          if (force && audioCtx && audioCtx.state !== 'running') {
+            rebuildAudioContext();
+          } else if (!audioCtx || audioCtx.state === 'closed') {
+            rebuildAudioContext();
+          }
         }
         if (audioCtx && audioCtx.state !== 'running') {
           audioCtx.resume().catch(() => {
             if (force) rebuildAudioContext();
           });
         }
+        if (audioCtx && audioCtx.state === 'running') {
+          startKeepAliveOscillator();
+        }
       } catch (e) {}
-      if (isRunning) {
-        ensureKeepAlivePlaying(force);
-        setupMediaSessionKeepAlive();
-      }
     }
 
     function ensureAudioReady() {
       try {
         detectScreenMirroring();
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!audioCtx || audioCtx.state === 'closed') {
           rebuildAudioContext();
         }
         if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
           audioCtx.resume().catch(() => {});
         }
-        // Detectar si iOS/Android congeló el reloj interno del AudioContext tras bloqueo o inactividad
         if (audioCtx && audioCtx.state === 'running') {
+          startKeepAliveOscillator();
           if (audioCtx.currentTime === lastCtxCurrentTime) {
             stalledCtxChecks++;
-            if (stalledCtxChecks >= 6) {
+            if (stalledCtxChecks >= 5) {
               stalledCtxChecks = 0;
               audioCtx.resume().catch(() => {});
               if (audioCtx.currentTime === lastCtxCurrentTime) {
                 rebuildAudioContext();
+                if (audioCtx) {
+                  audioCtx.resume().catch(() => {});
+                  startKeepAliveOscillator();
+                }
               }
             }
           } else {
@@ -1704,21 +1620,18 @@
     }
 
     function unlockAudioContext() {
-      initHtmlAudioClips();
       ensureAudioReady();
       if (audioCtx) {
         try {
+          if (audioCtx.state !== 'running') {
+            audioCtx.resume().catch(() => {});
+          }
           const buffer = audioCtx.createBuffer(1, 1, 22050);
           const source = audioCtx.createBufferSource();
           source.buffer = buffer;
           source.connect(audioCtx.destination);
           source.start(0);
-        } catch (e) {}
-      }
-      if (isRunning && settings.bgWork) {
-        try {
-          const el = getKeepAliveAudioEl();
-          if (el.paused) el.play().catch(() => {});
+          startKeepAliveOscillator();
         } catch (e) {}
       }
     }
@@ -1729,18 +1642,11 @@
 
     function startKeepAliveAudio() {
       unlockAudioContext();
-      setupMediaSessionKeepAlive();
-      if (settings.bgWork) {
-        ensureKeepAlivePlaying(false);
-      }
       if (audioHeartbeatTimer) clearInterval(audioHeartbeatTimer);
       audioHeartbeatTimer = setInterval(() => {
         if (!isRunning) return;
         ensureAudioReady();
-        if (settings.bgWork) {
-          ensureKeepAlivePlaying(false);
-        }
-      }, 1500);
+      }, 1000);
     }
 
     function stopKeepAliveAudio() {
@@ -1748,15 +1654,7 @@
         clearInterval(audioHeartbeatTimer);
         audioHeartbeatTimer = null;
       }
-      if ('mediaSession' in navigator) {
-        try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
-      }
-      if (keepAliveAudioEl) {
-        try {
-          keepAliveAudioEl.pause();
-          keepAliveAudioEl.currentTime = 0;
-        } catch (e) {}
-      }
+      stopKeepAliveOscillator();
     }
 
     let tvSafeMasterOut = null;
@@ -1764,122 +1662,139 @@
 
     function getTvSafeOutput() {
       if (!audioCtx) return null;
-      const mirroring = detectScreenMirroring();
-      if (tvSafeMasterOut && tvSafeMasterCtx === audioCtx && tvSafeMasterOut._mirroring === mirroring) {
+      if (tvSafeMasterOut && tvSafeMasterCtx === audioCtx) {
         return tvSafeMasterOut;
       }
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = mirroring ? 2400 : 4200;
-      filter.Q.value = mirroring ? 0.45 : 0.7;
+      try {
+        const highpass = audioCtx.createBiquadFilter();
+        highpass.type = 'highpass';
+        highpass.frequency.setValueAtTime(160, audioCtx.currentTime);
+        highpass.Q.setValueAtTime(0.7, audioCtx.currentTime);
 
-      const compressor = audioCtx.createDynamicsCompressor();
-      compressor.threshold.value = mirroring ? -24 : -14;
-      compressor.knee.value = mirroring ? 22 : 12;
-      compressor.ratio.value = mirroring ? 2.5 : 8;
-      compressor.attack.value = mirroring ? 0.02 : 0.003;
-      compressor.release.value = mirroring ? 0.3 : 0.15;
+        const tvPresence = audioCtx.createBiquadFilter();
+        tvPresence.type = 'peaking';
+        tvPresence.frequency.setValueAtTime(1850, audioCtx.currentTime);
+        tvPresence.Q.setValueAtTime(1.1, audioCtx.currentTime);
+        tvPresence.gain.setValueAtTime(4.5, audioCtx.currentTime);
 
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-16, audioCtx.currentTime);
+        compressor.knee.setValueAtTime(10, audioCtx.currentTime);
+        compressor.ratio.setValueAtTime(6, audioCtx.currentTime);
+        compressor.attack.setValueAtTime(0.002, audioCtx.currentTime);
+        compressor.release.setValueAtTime(0.12, audioCtx.currentTime);
+
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(1.18, audioCtx.currentTime);
+
+        highpass.connect(tvPresence);
+        tvPresence.connect(compressor);
+        compressor.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        tvSafeMasterOut = highpass;
+        tvSafeMasterCtx = audioCtx;
+        return tvSafeMasterOut;
+      } catch (e) {
+        return audioCtx.destination;
+      }
+    }
+
+    function playWhistle(now) {
+      if (!audioCtx) return;
+      const out = getTvSafeOutput();
+      const duration = 0.56;
+
+      const oscMain = audioCtx.createOscillator();
+      const oscHarm = audioCtx.createOscillator();
+      const peaLfo = audioCtx.createOscillator();
+      const peaDepth = audioCtx.createGain();
       const masterGain = audioCtx.createGain();
-      masterGain.gain.value = mirroring ? 0.38 : 0.62;
 
-      filter.connect(compressor);
-      compressor.connect(masterGain);
-      masterGain.connect(audioCtx.destination);
+      oscMain.type = 'sine';
+      oscHarm.type = 'triangle';
+      oscMain.frequency.setValueAtTime(2420, now);
+      oscMain.frequency.exponentialRampToValueAtTime(2780, now + 0.08);
+      oscMain.frequency.setValueAtTime(2740, now + duration - 0.07);
+      oscMain.frequency.exponentialRampToValueAtTime(2180, now + duration);
 
-      filter._mirroring = mirroring;
-      tvSafeMasterOut = filter;
-      tvSafeMasterCtx = audioCtx;
-      return tvSafeMasterOut;
+      oscHarm.frequency.setValueAtTime(3630, now);
+      oscHarm.frequency.exponentialRampToValueAtTime(4170, now + 0.08);
+
+      peaLfo.type = 'sine';
+      peaLfo.frequency.setValueAtTime(34, now);
+      peaDepth.gain.setValueAtTime(115, now);
+
+      peaLfo.connect(peaDepth);
+      peaDepth.connect(oscMain.frequency);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.setValueAtTime(0.14, now);
+
+      masterGain.gain.setValueAtTime(0.001, now);
+      masterGain.gain.linearRampToValueAtTime(0.42, now + 0.025);
+      masterGain.gain.setValueAtTime(0.40, now + duration - 0.07);
+      masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      oscMain.connect(masterGain);
+      oscHarm.connect(harmGain);
+      harmGain.connect(masterGain);
+      masterGain.connect(out);
+
+      oscMain.start(now);
+      oscHarm.start(now);
+      peaLfo.start(now);
+      oscMain.stop(now + duration + 0.02);
+      oscHarm.stop(now + duration + 0.02);
+      peaLfo.stop(now + duration + 0.02);
     }
 
-    function playWhistle(startTime) {
+    function playBoxingBell(now) {
+      if (!audioCtx) return;
       const out = getTvSafeOutput();
-      const mirroring = detectScreenMirroring();
-      const osc = audioCtx.createOscillator();
-      const lfo = audioCtx.createOscillator();
-      const lfoGain = audioCtx.createGain();
-      const gain = audioCtx.createGain();
+      const strikeOsc = audioCtx.createOscillator();
+      const strikeGain = audioCtx.createGain();
+      strikeOsc.type = 'triangle';
+      strikeOsc.frequency.setValueAtTime(1650, now);
+      strikeOsc.frequency.exponentialRampToValueAtTime(420, now + 0.035);
+      strikeGain.gain.setValueAtTime(0.55, now);
+      strikeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      strikeOsc.connect(strikeGain);
+      strikeGain.connect(out);
+      strikeOsc.start(now);
+      strikeOsc.stop(now + 0.045);
 
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(mirroring ? 1550 : 2650, startTime);
-      osc.frequency.exponentialRampToValueAtTime(mirroring ? 1760 : 2950, startTime + 0.08);
-      osc.frequency.setValueAtTime(mirroring ? 1700 : 2880, startTime + 0.52);
-
-      lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(mirroring ? 18 : 42, startTime);
-      lfoGain.gain.setValueAtTime(mirroring ? 35 : 110, startTime);
-
-      lfo.connect(lfoGain);
-      lfoGain.connect(osc.frequency);
-
-      const gPeak = mirroring ? 0.28 : 0.45;
-      gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.linearRampToValueAtTime(gPeak, startTime + 0.03);
-      gain.gain.setValueAtTime(gPeak * 0.92, startTime + 0.44);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.58);
-
-      osc.connect(gain);
-      gain.connect(out);
-
-      osc.start(startTime);
-      lfo.start(startTime);
-      osc.stop(startTime + 0.6);
-      lfo.stop(startTime + 0.6);
-    }
-
-    function playBoxingBell(startTime) {
-      const out = getTvSafeOutput();
-      const mirroring = detectScreenMirroring();
-      const partials = mirroring
-        ? [
-            { freq: 720, amp: 0.4, dur: 1.3 },
-            { freq: 1080, amp: 0.18, dur: 0.95 },
-            { freq: 1440, amp: 0.09, dur: 0.65 }
-          ]
-        : [
-            { freq: 830, amp: 0.42, dur: 1.45 },
-            { freq: 1245, amp: 0.26, dur: 1.1 },
-            { freq: 1690, amp: 0.19, dur: 0.85 },
-            { freq: 2210, amp: 0.14, dur: 0.6 },
-            { freq: 3140, amp: 0.09, dur: 0.35 }
-          ];
-
-      const masterBellGain = audioCtx.createGain();
-      masterBellGain.gain.setValueAtTime(0.68, startTime);
-      masterBellGain.connect(out);
+      const partials = [
+        { freq: 880,  amp: 0.44, decay: 0.78 },
+        { freq: 1320, amp: 0.24, decay: 0.56 },
+        { freq: 1765, amp: 0.28, decay: 0.48 },
+        { freq: 2410, amp: 0.16, decay: 0.30 },
+        { freq: 3190, amp: 0.10, decay: 0.20 }
+      ];
 
       partials.forEach(p => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(p.freq, startTime);
-        g.gain.setValueAtTime(0.001, startTime);
-        g.gain.linearRampToValueAtTime(p.amp, startTime + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0008, startTime + p.dur);
+        osc.frequency.setValueAtTime(p.freq, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(p.amp, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + p.decay);
         osc.connect(g);
-        g.connect(masterBellGain);
-        osc.start(startTime);
-        osc.stop(startTime + p.dur + 0.03);
+        g.connect(out);
+        osc.start(now);
+        osc.stop(now + p.decay + 0.02);
       });
     }
 
     function playSoundForPhase(phaseType) {
       if (phaseType === 'prepare') return;
       ensureAudioReady();
-      if (settings.bgWork) {
-        try {
-          const el = getKeepAliveAudioEl();
-          if (el.paused) el.play().catch(() => {});
-        } catch (e) {}
-      }
 
       const scheduleWebAudio = () => {
-        if (!audioCtx || audioCtx.state !== 'running') {
-          playHtmlFallback(phaseType);
-          return;
-        }
+        if (!audioCtx || audioCtx.state !== 'running') return;
         try {
+          startKeepAliveOscillator();
           const out = getTvSafeOutput();
           const now = audioCtx.currentTime;
           if (phaseType === 'work') {
@@ -1910,37 +1825,18 @@
             playBoxingBell(now + 0.38);
             playBoxingBell(now + 0.76);
           }
-        } catch (e) {
-          playHtmlFallback(phaseType);
-        }
+        } catch (e) {}
       };
 
-      if (!audioCtx) {
-        playHtmlFallback(phaseType);
-        return;
-      }
+      if (!audioCtx) return;
 
       if (audioCtx.state !== 'running') {
-        let settled = false;
-        // Si resume() tarda más de 90ms (típico tras desbloquear el móvil), disparar HTML5 WAV al instante
-        const fallbackTimer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
-            playHtmlFallback(phaseType);
-          }
-        }, 90);
         audioCtx.resume().then(() => {
-          if (!settled) {
-            settled = true;
-            clearTimeout(fallbackTimer);
-            scheduleWebAudio();
-          }
+          scheduleWebAudio();
         }).catch(() => {
-          if (!settled) {
-            settled = true;
-            clearTimeout(fallbackTimer);
-            rebuildAudioContext();
-            playHtmlFallback(phaseType);
+          rebuildAudioContext();
+          if (audioCtx) {
+            audioCtx.resume().then(() => scheduleWebAudio()).catch(() => {});
           }
         });
       } else {
@@ -1951,1048 +1847,941 @@
     /* ==========================================================================
        3. GENERACIÓN DE SECUENCIA DE INTERVALOS
        ========================================================================== */
-    function buildTimeline(cfg) {
-      const items = [];
-      const effCycles = Math.max(1, Number(cfg.cycles) || 1);
-      const effSets = Math.max(1, Number(cfg.sets) || 1);
+    function formatSeconds(sec) {
+      sec = Math.max(0, Math.round(sec));
+      if (!settings.msFormat) return `${sec}`;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function formatClockMMSS(sec) {
+      sec = Math.max(0, Math.round(sec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) {
+        return `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function formatHumanTotal(sec) {
+      sec = Math.max(0, Math.round(sec));
+      if (sec < 60) return `${sec} seg`;
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return s === 0 ? `${m} min` : `${m} min ${s} seg`;
+    }
+
+    function buildWorkoutSequence(cfg = state, opt = settings) {
+      const seq = [];
+      const setsCount = Math.max(0, cfg.sets);
+      const cyclesCount = Math.max(0, cfg.cycles);
 
       if (cfg.prepare > 0) {
-        items.push({
+        seq.push({
           type: 'prepare',
           label: 'Preparación',
           duration: cfg.prepare,
-          desc: '',
-          cycle: effCycles > 0 ? 1 : 0,
-          totalCycles: effCycles,
-          set: effSets > 0 ? 1 : 0,
-          totalSets: effSets
+          cycle: 1,
+          totalCycles: cyclesCount,
+          set: 1,
+          totalSets: setsCount
         });
       }
 
-      for (let s = 1; s <= effSets; s++) {
-        for (let c = 1; c <= effCycles; c++) {
+      for (let s = 1; s <= setsCount; s++) {
+        for (let c = 1; c <= cyclesCount; c++) {
           if (cfg.work > 0) {
-            items.push({
+            seq.push({
               type: 'work',
-              label: 'Trabajo',
+              label: cfg.descWork ? cfg.descWork : 'Trabajo',
               duration: cfg.work,
-              desc: cfg.workDesc,
               cycle: c,
-              totalCycles: effCycles,
+              totalCycles: cyclesCount,
               set: s,
-              totalSets: effSets
+              totalSets: setsCount
             });
           }
 
-          const isLastCycleInSet = (c === effCycles);
-          const isLastSet = (s === effSets);
-          const isSingleCycleSingleSet = (effCycles === 1 && effSets === 1);
+          const isLastCycleOfSet = (c === cyclesCount);
+          const isLastSetOverall = (s === setsCount);
+          let includeRest = cfg.rest > 0;
 
-          let addRest = cfg.rest > 0;
-          if (!isSingleCycleSingleSet) {
-            if (addRest && isLastCycleInSet && isLastSet && settings.skipLastRest) addRest = false;
-            if (addRest && isLastCycleInSet && !isLastSet && settings.skipSetRest && cfg.restSets > 0) addRest = false;
+          if (includeRest && isLastCycleOfSet) {
+            if (isLastSetOverall && opt.skipLastRest) includeRest = false;
+            if (!isLastSetOverall && opt.skipSetRest) includeRest = false;
           }
 
-          if (addRest) {
-            items.push({
+          if (includeRest) {
+            seq.push({
               type: 'rest',
-              label: 'Descanso',
+              label: cfg.descRest ? cfg.descRest : 'Descanso',
               duration: cfg.rest,
-              desc: cfg.restDesc,
               cycle: c,
-              totalCycles: effCycles,
+              totalCycles: cyclesCount,
               set: s,
-              totalSets: effSets
+              totalSets: setsCount
             });
           }
         }
 
-        if (s < effSets && cfg.restSets > 0) {
-          items.push({
+        if (s < setsCount && cfg.restSets > 0) {
+          seq.push({
             type: 'restSets',
             label: 'Descanso entre series',
             duration: cfg.restSets,
-            desc: '',
-            cycle: effCycles,
-            totalCycles: effCycles,
+            cycle: cyclesCount,
+            totalCycles: cyclesCount,
             set: s,
-            totalSets: effSets
+            totalSets: setsCount
           });
         }
       }
 
       if (cfg.cooldown > 0) {
-        items.push({
+        seq.push({
           type: 'cooldown',
           label: 'Enfriamiento',
           duration: cfg.cooldown,
-          desc: '',
-          cycle: effCycles,
-          totalCycles: effCycles,
-          set: effSets,
-          totalSets: effSets
+          cycle: cyclesCount,
+          totalCycles: cyclesCount,
+          set: setsCount,
+          totalSets: setsCount
         });
       }
 
-      return items;
+      return seq;
     }
 
-    function formatTime(sec, forceMS = false) {
-      const s = Math.max(0, Math.ceil(sec));
-      if (!forceMS && !settings.msFormat && s < 60) return `${s}`;
-      const mins = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-    }
-
-    function formatMMSS(sec) {
-      const s = Math.max(0, Math.ceil(sec));
-      const mins = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-    }
-
-    /* ==========================================================================
-       4. RENDERIZADO Y CONTROLES DE LA PANTALLA PRINCIPAL
-       ========================================================================== */
-    function updateSetupUI() {
-      ['prepare', 'work', 'rest', 'cycles', 'sets', 'restSets', 'cooldown'].forEach(key => {
-        const el = document.getElementById(`val-${key}`);
-        if (!el) return;
-        if (key === 'cycles' || key === 'sets') {
-          el.textContent = config[key];
-        } else {
-          el.textContent = formatTime(config[key]);
-        }
+    function updateEditorUI() {
+      ['prepare', 'work', 'rest', 'cycles', 'sets', 'restSets', 'cooldown'].forEach(k => {
+        const slot = document.querySelector(`.param-value-slot[data-key="${k}"]`);
+        if (!slot) return;
+        const isCounter = (k === 'cycles' || k === 'sets');
+        const txt = isCounter ? `${state[k]}` : formatSeconds(state[k]);
+        slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${k}">${txt}</button>`;
+        slot.querySelector('.param-value-btn').addEventListener('click', () => openInlineNumberEditor(k));
       });
 
-      document.getElementById('desc-work').textContent = config.workDesc || 'Añadir descripción';
-      document.getElementById('desc-rest').textContent = config.restDesc || 'Añadir descripción';
+      const dw = document.getElementById('desc-work');
+      dw.textContent = state.descWork || 'Añadir descripción';
+      dw.style.color = state.descWork ? 'var(--halo-ink)' : 'var(--halo-green-dark)';
 
-      const timeline = buildTimeline(config);
-      const totalSec = timeline.reduce((acc, item) => acc + item.duration, 0);
-      const effSets = Math.max(1, Number(config.sets) || 1);
-      const setsPart = effSets > 1 ? ` • ${effSets} series` : '';
-      document.getElementById('top-summary').textContent = `${formatMMSS(totalSec)} • ${timeline.length} intervalos${setsPart}`;
+      const dr = document.getElementById('desc-rest');
+      dr.textContent = state.descRest || 'Añadir descripción';
+      dr.style.color = state.descRest ? 'var(--halo-ink)' : 'var(--halo-green-dark)';
+
+      const seq = buildWorkoutSequence();
+      const totalSec = seq.reduce((acc, item) => acc + item.duration, 0);
+      document.getElementById('top-summary').textContent = `${formatHumanTotal(totalSec)} • ${seq.length} intervalos`;
     }
 
-    let holdTimeout = null;
-    let holdInterval = null;
-    function clearHoldTimers() {
-      if (holdTimeout) { clearTimeout(holdTimeout); holdTimeout = null; }
-      if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
-    }
+    function openInlineNumberEditor(key) {
+      const slot = document.querySelector(`.param-value-slot[data-key="${key}"]`);
+      if (!slot) return;
+      const isCounter = (key === 'cycles' || key === 'sets');
 
-    document.querySelectorAll('.circle-btn').forEach(btn => {
-      const applyStep = () => {
-        const key = btn.dataset.key;
-        const delta = parseInt(btn.dataset.delta, 10);
-        const minVal = (key === 'cycles' || key === 'sets') ? 1 : 0;
-        config[key] = Math.max(minVal, config[key] + delta);
-        updateSetupUI();
-      };
+      if (!isCounter && settings.msFormat) {
+        const total = Math.max(0, state[key]);
+        const curMin = Math.floor(total / 60);
+        const curSec = total % 60;
 
-      btn.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        clearHoldTimers();
-        applyStep();
-        holdTimeout = setTimeout(() => {
-          holdInterval = setInterval(applyStep, 90);
-        }, 400);
-      });
-      ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => {
-        btn.addEventListener(ev, clearHoldTimers);
-      });
-    });
-
-    document.querySelectorAll('.param-value-slot').forEach(slot => {
-      slot.addEventListener('click', () => {
-        if (slot.querySelector('input')) return;
-        const key = slot.dataset.key;
-        const btn = slot.querySelector('.param-value-btn');
-        const isCountField = (key === 'cycles' || key === 'sets');
-
-        if (isCountField) {
-          const input = document.createElement('input');
-          input.type = 'number';
-          input.inputMode = 'numeric';
-          input.pattern = '[0-9]*';
-          input.min = '1';
-          input.max = '999';
-          input.className = 'inline-num-input';
-          input.value = String(Math.max(1, config[key]));
-          input.placeholder = '1';
-
-          let committed = false;
-          const commit = () => {
-            if (committed) return;
-            committed = true;
-            const parsed = parseInt(input.value, 10);
-            config[key] = isNaN(parsed) || parsed < 1 ? 1 : parsed;
-            slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${key}">${config[key]}</button>`;
-            updateSetupUI();
-          };
-
-          input.addEventListener('blur', commit);
-          input.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter') {
-              ev.preventDefault();
-              input.blur();
-            }
-          });
-
-          btn.replaceWith(input);
-          input.focus();
-          input.select();
-        } else {
-          // Editor dual Minutos : Segundos para todos los tiempos
-          const totalSec = Math.max(0, Number(config[key]) || 0);
-          const initMins = Math.floor(totalSec / 60);
-          const initSecs = totalSec % 60;
-
-          const wrap = document.createElement('div');
-          wrap.className = 'dual-time-editor';
-
-          const minInput = document.createElement('input');
-          minInput.type = 'number';
-          minInput.inputMode = 'numeric';
-          minInput.pattern = '[0-9]*';
-          minInput.min = '0';
-          minInput.max = '99';
-          minInput.placeholder = '00';
-          minInput.ariaLabel = 'Minutos';
-          minInput.value = initMins > 0 ? String(initMins) : '';
-
-          const sep = document.createElement('span');
-          sep.textContent = ':';
-
-          const secInput = document.createElement('input');
-          secInput.type = 'number';
-          secInput.inputMode = 'numeric';
-          secInput.pattern = '[0-9]*';
-          secInput.min = '0';
-          secInput.max = '59';
-          secInput.placeholder = '00';
-          secInput.ariaLabel = 'Segundos';
-          secInput.value = initSecs > 0 ? String(initSecs).padStart(2, '0') : '';
-
-          wrap.appendChild(minInput);
-          wrap.appendChild(sep);
-          wrap.appendChild(secInput);
-
-          let committed = false;
-          const commitDual = () => {
-            if (committed) return;
-            committed = true;
-            const m = Math.max(0, parseInt(minInput.value, 10) || 0);
-            const s = Math.max(0, parseInt(secInput.value, 10) || 0);
-            config[key] = (m * 60) + s;
-            slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${key}">${formatTime(config[key])}</button>`;
-            updateSetupUI();
-          };
-
-          const handleBlur = () => {
-            setTimeout(() => {
-              if (!wrap.contains(document.activeElement)) {
-                commitDual();
-              }
-            }, 30);
-          };
-
-          minInput.addEventListener('blur', handleBlur);
-          secInput.addEventListener('blur', handleBlur);
-          minInput.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter' || ev.key === ':') {
-              ev.preventDefault();
-              secInput.focus();
-              secInput.select();
-            }
-          });
-          secInput.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter') {
-              ev.preventDefault();
-              secInput.blur();
-            }
-          });
-
-          btn.replaceWith(wrap);
-          secInput.focus();
-          secInput.select();
-        }
-      });
-    });
-
-    function editDesc(type) {
-      const current = type === 'work' ? config.workDesc : config.restDesc;
-      const text = prompt(`Descripción para ${type === 'work' ? 'Trabajo' : 'Descanso'}:`, current);
-      if (text !== null) {
-        if (type === 'work') config.workDesc = text.trim();
-        else config.restDesc = text.trim();
-        updateSetupUI();
-      }
-    }
-
-    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-      config = { ...ZERO_CONFIG };
-      updateSetupUI();
-    });
-
-    const tabEditor = document.getElementById('tab-editor');
-    const tabSaved = document.getElementById('tab-saved');
-    const viewEditor = document.getElementById('view-editor');
-    const viewSaved = document.getElementById('view-saved');
-    const fabAdd = document.getElementById('btn-fab-add');
-
-    tabEditor.addEventListener('click', () => {
-      tabEditor.classList.add('active');
-      tabSaved.classList.remove('active');
-      viewEditor.style.display = 'block';
-      viewSaved.style.display = 'none';
-      fabAdd.style.display = 'none';
-    });
-
-    tabSaved.addEventListener('click', () => {
-      tabSaved.classList.add('active');
-      tabEditor.classList.remove('active');
-      viewEditor.style.display = 'none';
-      viewSaved.style.display = 'block';
-      fabAdd.style.display = 'flex';
-      renderSavedWorkouts();
-    });
-
-    function renderSavedWorkouts() {
-      viewSaved.innerHTML = '';
-
-      if (savedWorkouts.length === 0) {
-        viewSaved.innerHTML = `
-          <div class="saved-empty-hint">
-            NO HAY ENTRENAMIENTOS GUARDADOS<br>PULSA + PARA GUARDAR UNO
+        slot.innerHTML = `
+          <div class="dual-time-editor">
+            <input type="number" inputmode="numeric" min="0" max="99" id="edit-min-${key}" value="${curMin}" aria-label="Minutos">
+            <span>:</span>
+            <input type="number" inputmode="numeric" min="0" max="59" id="edit-sec-${key}" value="${curSec < 10 ? '0' + curSec : curSec}" aria-label="Segundos">
           </div>
         `;
+        const minInp = document.getElementById(`edit-min-${key}`);
+        const secInp = document.getElementById(`edit-sec-${key}`);
+        minInp.focus();
+        minInp.select();
+
+        let committed = false;
+        const commitDual = () => {
+          if (committed) return;
+          committed = true;
+          const m = Math.max(0, Math.min(99, parseInt(minInp.value, 10) || 0));
+          const s = Math.max(0, Math.min(59, parseInt(secInp.value, 10) || 0));
+          state[key] = m * 60 + s;
+          updateEditorUI();
+        };
+
+        const handleBlur = () => {
+          setTimeout(() => {
+            if (document.activeElement !== minInp && document.activeElement !== secInp) {
+              commitDual();
+            }
+          }, 15);
+        };
+
+        minInp.addEventListener('blur', handleBlur);
+        secInp.addEventListener('blur', handleBlur);
+        minInp.addEventListener('keydown', (e) => {
+          if (e.key === ':' || e.key === 'Enter') {
+            e.preventDefault();
+            secInp.focus();
+            secInp.select();
+          }
+        });
+        secInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitDual();
+          }
+        });
         return;
       }
 
-      savedWorkouts.forEach((w, idx) => {
-        const c = w.config;
-        const tl = buildTimeline(c);
-        const tot = tl.reduce((a, b) => a + b.duration, 0);
+      const maxVal = isCounter ? 99 : 999;
+      slot.innerHTML = `<input type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="${maxVal}" class="inline-num-input" value="${state[key]}">`;
+      const input = slot.querySelector('input');
+      input.focus();
+      input.select();
 
-        const effCyc = Math.max(1, Number(c.cycles) || 1);
-        const effSet = Math.max(1, Number(c.sets) || 1);
-        const card = document.createElement('div');
-        card.className = 'saved-card';
-        card.innerHTML = `
-          <div class="saved-card-top">
-            <div class="saved-card-title">${escapeHtml(w.name)}</div>
-            <div class="saved-card-actions">
-              <button type="button" class="saved-play-btn" aria-label="Iniciar entrenamiento">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </svg>
-              </button>
-              <button type="button" class="saved-dots-btn" aria-label="Opciones">•••</button>
-            </div>
-          </div>
-          <div class="saved-card-lines">
-            <div>Preparación: ${formatTime(c.prepare)} seg</div>
-            <div>Trabajo: ${formatTime(c.work)} seg</div>
-            <div>Descanso: ${formatTime(c.rest)} seg</div>
-            <div>Ciclos: ${effCyc}</div>
-            <div>Series: ${effSet}</div>
-            ${c.restSets > 0 ? `<div>Descanso entre series: ${formatTime(c.restSets)} seg</div>` : ''}
-            ${c.cooldown > 0 ? `<div>Enfriamiento: ${formatTime(c.cooldown)} seg</div>` : ''}
-            <div class="saved-card-total">Total: ${formatMMSS(tot)} • ${tl.length} intervalos</div>
-            ${w.notes ? `<div class="saved-card-notes">${escapeHtml(w.notes)}</div>` : ''}
-          </div>
-        `;
+      const commit = () => {
+        let parsed = parseInt(input.value, 10);
+        if (isNaN(parsed) || parsed < 0) parsed = 0;
+        if (parsed > maxVal) parsed = maxVal;
+        state[key] = parsed;
+        updateEditorUI();
+      };
 
-        card.querySelector('.saved-play-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          config = { ...ZERO_CONFIG, ...c, cycles: effCyc, sets: effSet };
-          updateSetupUI();
-          startWorkout();
-        });
-
-        card.querySelector('.saved-dots-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          openSavedOptions(idx);
-        });
-
-        viewSaved.appendChild(card);
+      input.addEventListener('blur', commit);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') input.blur();
       });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function editDesc(which) {
+      const current = which === 'work' ? state.descWork : state.descRest;
+      const label = which === 'work' ? 'Trabajo' : 'Descanso';
+      const val = prompt(`Descripción para ${label}:`, current);
+      if (val !== null) {
+        if (which === 'work') state.descWork = val.trim();
+        else state.descRest = val.trim();
+        updateEditorUI();
+      }
     }
 
-    let selectedSavedIdx = -1;
-    const modalSavedActions = document.getElementById('modal-saved-actions');
-
-    function closeSavedActions() {
-      modalSavedActions.style.display = 'none';
-      selectedSavedIdx = -1;
+    function changeParamStep(key, delta) {
+      const isCounter = (key === 'cycles' || key === 'sets');
+      const maxVal = isCounter ? 99 : 999;
+      let next = state[key] + delta;
+      if (next < 0) next = 0;
+      if (next > maxVal) next = maxVal;
+      state[key] = next;
+      updateEditorUI();
     }
 
-    function openSavedOptions(idx) {
-      const item = savedWorkouts[idx];
-      if (!item) return;
-      selectedSavedIdx = idx;
-      document.getElementById('action-sheet-title').textContent = item.name;
-      modalSavedActions.style.display = 'flex';
-    }
+    document.querySelectorAll('.circle-btn').forEach(btn => {
+      const key = btn.dataset.key;
+      const delta = parseInt(btn.dataset.delta, 10);
+      let holdTimeout = null;
+      let holdInterval = null;
+      let didHold = false;
+      let suppressClickUntil = 0;
 
-    modalSavedActions.addEventListener('click', (e) => {
-      if (e.target === modalSavedActions) closeSavedActions();
-    });
-    document.getElementById('act-cancel').addEventListener('click', closeSavedActions);
-
-    document.getElementById('act-edit').addEventListener('click', () => {
-      const item = savedWorkouts[selectedSavedIdx];
-      closeSavedActions();
-      if (!item) return;
-      config = {
-        ...ZERO_CONFIG,
-        ...item.config,
-        cycles: Math.max(1, Number(item.config.cycles) || 1),
-        sets: Math.max(1, Number(item.config.sets) || 1)
+      const clearHoldTimers = () => {
+        if (holdTimeout) { clearTimeout(holdTimeout); holdTimeout = null; }
+        if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
       };
-      updateSetupUI();
-      tabEditor.click();
+
+      const startHold = () => {
+        clearHoldTimers();
+        didHold = false;
+        holdTimeout = setTimeout(() => {
+          didHold = true;
+          changeParamStep(key, delta);
+          holdInterval = setInterval(() => {
+            changeParamStep(key, delta);
+          }, 85);
+        }, 420);
+      };
+
+      const endHold = () => {
+        clearHoldTimers();
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        suppressClickUntil = Date.now() + 500;
+        startHold();
+      });
+
+      btn.addEventListener('pointerup', () => {
+        const wasHolding = didHold;
+        endHold();
+        if (!wasHolding) {
+          changeParamStep(key, delta);
+        }
+        didHold = false;
+      });
+
+      btn.addEventListener('pointercancel', () => {
+        endHold();
+        didHold = false;
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        endHold();
+      });
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (Date.now() < suppressClickUntil) return;
+        changeParamStep(key, delta);
+      });
     });
 
-    document.getElementById('act-preview').addEventListener('click', () => {
-      const item = savedWorkouts[selectedSavedIdx];
-      closeSavedActions();
+    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+      state = { ...DEFAULT_STATE };
+      updateEditorUI();
+    });
+
+    /* ==========================================================================
+       4. PESTAÑAS, GUARDADOS, VISTA PREVIA Y AJUSTES
+       ========================================================================== */
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tab-editor').classList.toggle('active', tab === 'editor');
+      document.getElementById('tab-saved').classList.toggle('active', tab === 'saved');
+      document.getElementById('view-editor').style.display = tab === 'editor' ? 'block' : 'none';
+      document.getElementById('view-saved').style.display = tab === 'saved' ? 'block' : 'none';
+      document.getElementById('btn-fab-add').style.display = tab === 'saved' ? 'flex' : 'none';
+      document.getElementById('top-summary').style.display = tab === 'editor' ? 'block' : 'none';
+      document.querySelector('.bottom-bar').style.display = tab === 'editor' ? 'flex' : 'none';
+      if (tab === 'saved') renderSavedList();
+    }
+
+    document.getElementById('tab-editor').addEventListener('click', () => switchTab('editor'));
+    document.getElementById('tab-saved').addEventListener('click', () => switchTab('saved'));
+
+    function saveCurrentWorkoutPrompt() {
+      const seq = buildWorkoutSequence();
+      if (seq.length === 0) {
+        alert('Configura al menos un tiempo mayor que 0 antes de guardar.');
+        return;
+      }
+      const name = prompt('Nombre de la rutina:', `Tabata ${savedWorkouts.length + 1}`);
+      if (!name) return;
+      savedWorkouts.unshift({
+        id: Date.now(),
+        name: name.trim(),
+        notes: '',
+        config: { ...state }
+      });
+      saveStorage();
+      if (currentTab === 'saved') renderSavedList();
+      else switchTab('saved');
+    }
+
+    document.getElementById('btn-save-workout').addEventListener('click', saveCurrentWorkoutPrompt);
+    document.getElementById('btn-fab-add').addEventListener('click', saveCurrentWorkoutPrompt);
+
+    let activeActionWorkoutId = null;
+
+    function openSavedActionSheet(id) {
+      const item = savedWorkouts.find(w => w.id === id);
       if (!item) return;
-      openPreviewModal(item.config);
+      activeActionWorkoutId = id;
+      document.getElementById('action-sheet-header').textContent = `Selecciona qué hacer • ${item.name}`;
+      document.getElementById('modal-saved-actions').style.display = 'flex';
+    }
+
+    function closeSavedActionSheet() {
+      document.getElementById('modal-saved-actions').style.display = 'none';
+      activeActionWorkoutId = null;
+    }
+
+    document.getElementById('act-cancel').addEventListener('click', closeSavedActionSheet);
+    document.getElementById('modal-saved-actions').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-saved-actions') closeSavedActionSheet();
+    });
+
+    document.getElementById('act-load').addEventListener('click', () => {
+      const item = savedWorkouts.find(w => w.id === activeActionWorkoutId);
+      closeSavedActionSheet();
+      if (!item) return;
+      state = { ...DEFAULT_STATE, ...item.config };
+      updateEditorUI();
+      switchTab('editor');
+    });
+
+    document.getElementById('act-rename').addEventListener('click', () => {
+      const item = savedWorkouts.find(w => w.id === activeActionWorkoutId);
+      closeSavedActionSheet();
+      if (!item) return;
+      const newName = prompt('Nuevo nombre del entrenamiento:', item.name);
+      if (newName && newName.trim()) {
+        item.name = newName.trim();
+        saveStorage();
+        renderSavedList();
+      }
     });
 
     document.getElementById('act-notes').addEventListener('click', () => {
-      const idx = selectedSavedIdx;
-      const item = savedWorkouts[idx];
-      closeSavedActions();
+      const item = savedWorkouts.find(w => w.id === activeActionWorkoutId);
+      closeSavedActionSheet();
       if (!item) return;
-      const noteText = prompt(`Notas para "${item.name}":`, item.notes || '');
-      if (noteText !== null) {
-        savedWorkouts[idx].notes = noteText.trim();
-        localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
-        renderSavedWorkouts();
+      const newNotes = prompt(`Notas para "${item.name}":`, item.notes || '');
+      if (newNotes !== null) {
+        item.notes = newNotes.trim();
+        saveStorage();
+        renderSavedList();
       }
     });
 
-    document.getElementById('act-copy').addEventListener('click', () => {
-      const item = savedWorkouts[selectedSavedIdx];
-      closeSavedActions();
-      if (!item) return;
-      const copyItem = {
-        name: `${item.name} (Copia)`,
-        config: { ...item.config },
-        notes: item.notes || ''
+    document.getElementById('act-duplicate').addEventListener('click', () => {
+      const idx = savedWorkouts.findIndex(w => w.id === activeActionWorkoutId);
+      closeSavedActionSheet();
+      if (idx === -1) return;
+      const orig = savedWorkouts[idx];
+      const copy = {
+        id: Date.now(),
+        name: `${orig.name} (copia)`,
+        notes: orig.notes || '',
+        config: { ...orig.config }
       };
-      savedWorkouts.unshift(copyItem);
-      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
-      renderSavedWorkouts();
+      savedWorkouts.splice(idx + 1, 0, copy);
+      saveStorage();
+      renderSavedList();
     });
 
     document.getElementById('act-delete').addEventListener('click', () => {
-      const idx = selectedSavedIdx;
-      closeSavedActions();
-      if (idx < 0 || idx >= savedWorkouts.length) return;
-      savedWorkouts.splice(idx, 1);
-      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
-      renderSavedWorkouts();
+      const idToDelete = activeActionWorkoutId;
+      closeSavedActionSheet();
+      if (!idToDelete) return;
+      savedWorkouts = savedWorkouts.filter(w => w.id !== idToDelete);
+      saveStorage();
+      renderSavedList();
     });
 
-    function triggerSaveCurrentWorkout() {
-      const rawName = prompt('Nombre del entrenamiento:', `Entrenamiento ${savedWorkouts.length + 1}`);
-      if (!rawName || !rawName.trim()) return;
-      const cleanName = rawName.trim();
-      const existingIdx = savedWorkouts.findIndex(w => w.name.toLowerCase() === cleanName.toLowerCase());
-
-      if (existingIdx !== -1) {
-        const overwrite = confirm(`Ya existe un entrenamiento llamado "${savedWorkouts[existingIdx].name}". ¿Deseas sobreescribirlo?`);
-        if (!overwrite) return;
-        savedWorkouts[existingIdx] = {
-          ...savedWorkouts[existingIdx],
-          name: cleanName,
-          config: { ...config }
-        };
-      } else {
-        savedWorkouts.unshift({ name: cleanName, config: { ...config }, notes: '' });
+    function renderSavedList() {
+      const container = document.getElementById('view-saved');
+      if (savedWorkouts.length === 0) {
+        container.innerHTML = `<div class="saved-empty-hint">SIN ENTRENAMIENTOS GUARDADOS<br>PULSA + PARA GUARDAR EL ACTUAL</div>`;
+        return;
       }
 
-      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
-      if (viewSaved.style.display === 'block') {
-        renderSavedWorkouts();
-      } else {
-        alert('¡Entrenamiento guardado!');
-      }
+      container.innerHTML = savedWorkouts.map(w => {
+        const cfg = { ...DEFAULT_STATE, ...w.config };
+        const seq = buildWorkoutSequence(cfg, settings);
+        const total = seq.reduce((a, b) => a + b.duration, 0);
+
+        const lines = [];
+        if (cfg.prepare > 0) lines.push(`Preparación: ${formatSeconds(cfg.prepare)} seg`);
+        if (cfg.work > 0) {
+          const wDesc = cfg.descWork ? ` (${cfg.descWork})` : '';
+          lines.push(`Trabajo${wDesc}: ${formatSeconds(cfg.work)} seg`);
+        }
+        if (cfg.rest > 0) {
+          const rDesc = cfg.descRest ? ` (${cfg.descRest})` : '';
+          lines.push(`Descanso${rDesc}: ${formatSeconds(cfg.rest)} seg`);
+        }
+        if (cfg.cycles > 0) lines.push(`Ciclos: ${cfg.cycles}`);
+        if (cfg.sets > 0) lines.push(`Series: ${cfg.sets}`);
+        if (cfg.restSets > 0 && cfg.sets > 1) lines.push(`Descanso entre series: ${formatSeconds(cfg.restSets)} seg`);
+        if (cfg.cooldown > 0) lines.push(`Enfriamiento: ${formatSeconds(cfg.cooldown)} seg`);
+        lines.push(`<div class="saved-card-total">Total: ${formatHumanTotal(total)}</div>`);
+        if (w.notes) {
+          const safeNotes = w.notes.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          lines.push(`<div class="saved-card-notes">${safeNotes}</div>`);
+        }
+
+        const safeName = w.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div class="saved-card">
+            <div class="saved-card-top">
+              <div class="saved-card-title">${safeName}</div>
+              <div class="saved-card-actions">
+                <button class="saved-play-btn" onclick="startSavedWorkout(${w.id})" aria-label="Iniciar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                </button>
+                <button class="saved-dots-btn" onclick="openSavedActionSheet(${w.id})" aria-label="Opciones">•••</button>
+              </div>
+            </div>
+            <div class="saved-card-lines">${lines.join('<br>')}</div>
+          </div>
+        `;
+      }).join('');
     }
 
-    document.getElementById('btn-save-workout').addEventListener('click', triggerSaveCurrentWorkout);
-    fabAdd.addEventListener('click', triggerSaveCurrentWorkout);
-
-    /* ==========================================================================
-       5. MODAL VISTA PREVIA
-       ========================================================================== */
-    function openPreviewModal(targetCfg) {
-      const tl = buildTimeline(targetCfg);
-      const totalSec = tl.reduce((a, b) => a + b.duration, 0);
-
-      const prepSec = tl.filter(i => i.type === 'prepare').reduce((a, b) => a + b.duration, 0);
-      const prepCnt = tl.filter(i => i.type === 'prepare').length;
-      const workSec = tl.filter(i => i.type === 'work').reduce((a, b) => a + b.duration, 0);
-      const workCnt = tl.filter(i => i.type === 'work').length;
-      const restSec = tl.filter(i => i.type === 'rest').reduce((a, b) => a + b.duration, 0);
-      const restCnt = tl.filter(i => i.type === 'rest').length;
-      const coolSec = tl.filter(i => i.type === 'cooldown').reduce((a, b) => a + b.duration, 0);
-      const coolCnt = tl.filter(i => i.type === 'cooldown').length;
-
-      let html = `
-        <svg class="halo-preview-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
-        <div class="pv-header-stats">
-          <div><strong>Total:</strong> ${totalSec} seg • ${tl.length} intervalos</div>
-          ${prepCnt ? `<div>Preparación: ${prepSec} seg • ${prepCnt} intervalo</div>` : ''}
-          ${workCnt ? `<div>Trabajo: ${workSec} seg • ${workCnt} intervalos</div>` : ''}
-          ${restCnt ? `<div>Descanso: ${restSec} seg • ${restCnt} intervalo${restCnt > 1 ? 's' : ''}</div>` : ''}
-          ${coolCnt ? `<div>Enfriamiento: ${coolSec} seg • ${coolCnt} intervalo</div>` : ''}
-        </div>
-      `;
-
-      let remaining = totalSec;
-      let lastKey = '';
-
-      tl.forEach((item, index) => {
-        const key = `${item.set}-${item.cycle}`;
-        if ((item.type === 'work' || item.type === 'rest') && key !== lastKey) {
-          html += `<div class="pv-cycle">${config.sets > 1 ? `Serie ${item.set} • ` : ''}Ciclo: ${item.cycle}</div>`;
-          lastKey = key;
-        }
-        const colorClass =
-          item.type === 'prepare' ? 'pv-orange' :
-          item.type === 'work' ? 'pv-green' : 'pv-blue';
-        html += `<div class="${colorClass}">${index + 1}. ${item.label.toUpperCase()}: ${item.duration} • ${formatMMSS(remaining)}</div>`;
-        remaining -= item.duration;
-      });
-
-      html += `<div class="pv-finish">FIN • 00:00</div>`;
-      html += `<div class="pv-hint">Si deseas configurar intervalos de forma individual, guarda tu rutina y ajusta los tiempos a tu medida.</div>`;
-
-      document.getElementById('preview-content').innerHTML = html;
-      document.getElementById('modal-preview').style.display = 'flex';
+    function startSavedWorkout(id) {
+      const item = savedWorkouts.find(w => w.id === id);
+      if (!item) return;
+      state = { ...DEFAULT_STATE, ...item.config };
+      updateEditorUI();
+      startWorkout();
     }
 
     document.getElementById('btn-preview').addEventListener('click', () => {
-      openPreviewModal(config);
+      const seq = buildWorkoutSequence();
+      const total = seq.reduce((a, b) => a + b.duration, 0);
+      let html = `
+        ${HALO_PREVIEW_SVG}
+        <div class="pv-header-stats">
+          <div>Número de intervalos: ${seq.length}</div>
+          <div>Duración total: ${formatHumanTotal(total)}</div>
+        </div>
+      `;
+
+      let currentSet = 0;
+      let currentCycle = 0;
+      seq.forEach(item => {
+        if (item.type === 'prepare') {
+          html += `<div class="pv-green">Preparación: ${formatSeconds(item.duration)} seg</div>`;
+        } else if (item.type === 'work' || item.type === 'rest') {
+          if (item.set !== currentSet || item.cycle !== currentCycle) {
+            currentSet = item.set;
+            currentCycle = item.cycle;
+            html += `<div class="pv-cycle">Serie ${currentSet}/${item.totalSets} • Ciclo ${currentCycle}/${item.totalCycles}</div>`;
+          }
+          const cls = item.type === 'work' ? 'pv-orange' : 'pv-green';
+          html += `<div class="${cls}">${item.label}: ${formatSeconds(item.duration)} seg</div>`;
+        } else if (item.type === 'restSets') {
+          html += `<div class="pv-blue">Descanso entre series: ${formatSeconds(item.duration)} seg</div>`;
+        } else if (item.type === 'cooldown') {
+          html += `<div class="pv-blue">Enfriamiento: ${formatSeconds(item.duration)} seg</div>`;
+        }
+      });
+
+      html += `
+        <div class="pv-finish">¡FINALIZAR!</div>
+        <div class="pv-hint">Pulsa sobre cualquier intervalo en la pantalla del reloj para saltar directamente a él.</div>
+      `;
+
+      document.getElementById('preview-content').innerHTML = html;
+      document.getElementById('modal-preview').style.display = 'flex';
     });
 
     document.getElementById('btn-close-preview').addEventListener('click', () => {
       document.getElementById('modal-preview').style.display = 'none';
     });
 
-    /* ==========================================================================
-       6. MOTOR DEL TEMPORIZADOR (SIN BLOQUEOS + AUDIO EN SEGUNDO PLANO)
-       ========================================================================== */
-    let activeTimeline = [];
-    let currentIndex = 0;
-    let isRunning = false;
-    let intervalEndTime = 0;
-    let pausedRemainingMs = 0;
-    let lastBeepSecond = -1;
-    let lastRenderedSecond = -1;
-    let lastHighlightedIndex = -1;
-    let wakeLockSentinel = null;
-    let rafId = null;
-
-    const workerBlob = new Blob([`
-      let timer = null;
-      self.onmessage = function(e) {
-        if (e.data === 'start') {
-          if (timer) clearInterval(timer);
-          timer = setInterval(() => self.postMessage('tick'), 150);
-        } else if (e.data === 'stop') {
-          if (timer) { clearInterval(timer); timer = null; }
-        }
-      };
-    `], { type: 'application/javascript' });
-    const bgWorker = new Worker(URL.createObjectURL(workerBlob));
-
-    async function requestWakeLock() {
-      if (settings.wakeLock && 'wakeLock' in navigator && !wakeLockSentinel) {
-        try {
-          wakeLockSentinel = await navigator.wakeLock.request('screen');
-          wakeLockSentinel.addEventListener('release', () => {
-            wakeLockSentinel = null;
-          });
-        } catch (e) {}
-      }
-    }
-
-    function releaseWakeLock() {
-      if (wakeLockSentinel) {
-        try { wakeLockSentinel.release(); } catch (e) {}
-        wakeLockSentinel = null;
-      }
-    }
-
-    function buildQueueDOM() {
-      const queueEl = document.getElementById('intervals-queue-list');
-      queueEl.innerHTML = '';
-
-      activeTimeline.forEach((it, idx) => {
-        const div = document.createElement('div');
-        div.className = 'queue-item';
-        div.dataset.idx = idx;
-        div.textContent = `${idx + 1}. ${it.label}: ${it.duration}`;
-        queueEl.appendChild(div);
-      });
-
-      const finDiv = document.createElement('div');
-      finDiv.className = 'queue-item finish-row';
-      finDiv.dataset.finish = 'true';
-      finDiv.textContent = 'FIN';
-      queueEl.appendChild(finDiv);
-
-      lastHighlightedIndex = null;
-      updateQueueHighlight(true);
-    }
-
-    // Selección manual desde el listado: NO reproduce el silbato/campana de inicio de fase
-    document.getElementById('intervals-queue-list').addEventListener('click', (e) => {
-      const row = e.target.closest('.queue-item');
-      if (!row) return;
-      if (row.dataset.finish === 'true') {
-        finishWorkout();
-        updateQueueHighlight(true);
-        return;
-      }
-      const idx = parseInt(row.dataset.idx, 10);
-      if (!isNaN(idx)) {
-        jumpToInterval(idx, false);
-      }
-    });
-
-    function updateQueueHighlight(scrollIntoView = false) {
-      const targetKey = currentIndex >= activeTimeline.length ? 'finish' : String(currentIndex);
-      if (lastHighlightedIndex === targetKey) return;
-      const queueEl = document.getElementById('intervals-queue-list');
-      const rows = queueEl.querySelectorAll('.queue-item');
-
-      rows.forEach((row) => {
-        const isMatch =
-          (targetKey === 'finish' && row.dataset.finish === 'true') ||
-          (targetKey !== 'finish' && row.dataset.idx === targetKey);
-        if (isMatch) {
-          row.classList.add('active');
-          if (scrollIntoView && queueEl) {
-            const rowTop = row.offsetTop - queueEl.offsetTop;
-            const rowBottom = rowTop + row.offsetHeight;
-            if (rowTop < queueEl.scrollTop) {
-              queueEl.scrollTop = rowTop;
-            } else if (rowBottom > queueEl.scrollTop + queueEl.clientHeight) {
-              queueEl.scrollTop = rowBottom - queueEl.clientHeight;
-            }
-          }
-        } else {
-          row.classList.remove('active');
-        }
-      });
-      lastHighlightedIndex = targetKey;
-    }
-
-    let resizeDebounce = null;
-
-    function resetViewportScrollOffsets() {
-      if (window.scrollY !== 0 || window.scrollX !== 0) {
-        window.scrollTo(0, 0);
-      }
-      if (document.documentElement.scrollTop !== 0) {
-        document.documentElement.scrollTop = 0;
-      }
-      if (document.body.scrollTop !== 0) {
-        document.body.scrollTop = 0;
-      }
-      const setupScreen = document.getElementById('screen-setup');
-      if (setupScreen && setupScreen.scrollTop !== 0) {
-        setupScreen.scrollTop = 0;
-      }
-      const settingsSheet = document.querySelector('.settings-sheet');
-      if (settingsSheet && settingsSheet.scrollTop !== 0) {
-        settingsSheet.scrollTop = 0;
-      }
-    }
-
-    function syncOrientationLayout() {
-      clearHoldTimers();
-      resetViewportScrollOffsets();
-
-      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
-      const queueList = document.getElementById('intervals-queue-list');
-      const portraitSlot = document.getElementById('portrait-queue-slot');
-      const landscapeSlot = document.getElementById('landscape-queue-slot');
-      const timerScreen = document.getElementById('screen-timer');
-
-      if (isLandscape) {
-        if (queueList.parentElement !== landscapeSlot) landscapeSlot.appendChild(queueList);
-      } else {
-        if (queueList.parentElement !== portraitSlot) portraitSlot.appendChild(queueList);
-      }
-
-      if (activeTimeline.length > 0 && timerScreen && timerScreen.style.display !== 'none') {
-        timerScreen.style.pointerEvents = 'auto';
-        queueList.scrollTop = 0;
-        buildQueueDOM();
-        lastRenderedSecond = -1;
-        renderTimerUI(true);
-      }
-    }
-
-    window.addEventListener('resize', () => {
-      resetViewportScrollOffsets();
-      clearTimeout(resizeDebounce);
-      resizeDebounce = setTimeout(syncOrientationLayout, 120);
-    });
-
-    window.addEventListener('orientationchange', () => {
-      resetViewportScrollOffsets();
-      clearTimeout(resizeDebounce);
-      resizeDebounce = setTimeout(syncOrientationLayout, 150);
-    });
-
-    function jumpToInterval(idx, playPhaseSound = false) {
-      if (!activeTimeline || activeTimeline.length === 0) return;
-      if (idx < 0) idx = 0;
-      if (idx >= activeTimeline.length) idx = activeTimeline.length - 1;
-
-      currentIndex = idx;
-      lastBeepSecond = -1;
-      lastRenderedSecond = -1;
-      lastHighlightedIndex = -1;
-      const durMs = activeTimeline[currentIndex].duration * 1000;
-
-      if (isRunning) {
-        intervalEndTime = Date.now() + durMs;
-        if (!rafId && !document.hidden) {
-          startAnimationLoop();
-        }
-      } else {
-        pausedRemainingMs = durMs;
-        document.getElementById('icon-pause').style.display = 'none';
-        document.getElementById('icon-play').style.display = 'block';
-      }
-
-      if (playPhaseSound) {
-        playSoundForPhase(activeTimeline[currentIndex].type);
-      }
-      updateQueueHighlight(true);
-      renderTimerUI(true);
-    }
-
-    function startWorkout() {
-      activeTimeline = buildTimeline(config);
-      if (activeTimeline.length === 0) return;
-
-      startKeepAliveAudio();
-      requestWakeLock();
-
-      currentIndex = 0;
-      isRunning = true;
-      lastBeepSecond = -1;
-      lastRenderedSecond = -1;
-      intervalEndTime = Date.now() + activeTimeline[0].duration * 1000;
-
-      document.getElementById('screen-setup').style.display = 'none';
-      document.getElementById('screen-timer').style.display = 'flex';
-      document.getElementById('icon-pause').style.display = 'block';
-      document.getElementById('icon-play').style.display = 'none';
-
-      syncOrientationLayout();
-      if (activeTimeline[0].type !== 'prepare') {
-        playSoundForPhase(activeTimeline[0].type);
-      }
-      bgWorker.postMessage('start');
-      startAnimationLoop();
-    }
-
-    function getRemainingWorkoutSeconds(currentIntervalRemSec) {
-      let total = currentIntervalRemSec;
-      for (let i = currentIndex + 1; i < activeTimeline.length; i++) {
-        total += activeTimeline[i].duration;
-      }
-      return total;
-    }
-
-    function getTotalWorkoutDuration() {
-      return activeTimeline.reduce((a, b) => a + b.duration, 0);
-    }
-
-    function renderTimerUI(forceFullUpdate = false) {
-      if (currentIndex >= activeTimeline.length) return;
-      const item = activeTimeline[currentIndex];
-      const remMs = isRunning ? Math.max(0, intervalEndTime - Date.now()) : pausedRemainingMs;
-      const remSec = Math.ceil(remMs / 1000);
-
-      const totalDur = getTotalWorkoutDuration();
-      const elapsedTotal = Math.max(0, totalDur - getRemainingWorkoutSeconds(remMs / 1000));
-      const pct = totalDur > 0 ? Math.min(100, Math.max(0, (elapsedTotal / totalDur) * 100)) : 0;
-      document.getElementById('timer-progress-bar').style.width = `${pct.toFixed(2)}%`;
-
-      if (!forceFullUpdate && remSec === lastRenderedSecond) return;
-      lastRenderedSecond = remSec;
-
-      // Verde de fase "trabajo" en todas las fases, excepto últimos 3 segundos (3, 2, 1) en rojo
-      const bigNumEl = document.getElementById('timer-seconds');
-      const isLastThreeSeconds = remSec <= 3 && remSec >= 1;
-      bigNumEl.style.color = isLastThreeSeconds ? 'var(--num-countdown)' : 'var(--num-work)';
-      bigNumEl.textContent = formatTime(remSec);
-      const phaseLabelEl = document.getElementById('timer-phase-label');
-      const customDesc = (item.desc || '').trim();
-      phaseLabelEl.textContent = customDesc ? customDesc : (item.label || '');
-
-      // Si series es 1, ocultar 1/1 y mostrar solo ciclos (x/y)
-      const cycleIndEl = document.getElementById('timer-cycle-indicator');
-      if (item.totalSets <= 1) {
-        cycleIndEl.innerHTML = `<span>${item.cycle}/${item.totalCycles}</span>`;
-      } else {
-        cycleIndEl.innerHTML = `<span>${item.set}/${item.totalSets}</span><span class="cycle-dot"></span><span>${item.cycle}/${item.totalCycles}</span>`;
-      }
-
-      const remTotalText = formatMMSS(getRemainingWorkoutSeconds(remSec));
-      document.getElementById('timer-header-sub').textContent = remTotalText;
-      const aboveProgEl = document.getElementById('timer-above-progress-clock');
-      if (aboveProgEl) aboveProgEl.textContent = remTotalText;
-
-      updateQueueHighlight(forceFullUpdate);
-    }
-
-    function processTimerTick() {
-      if (!isRunning) return;
-      ensureAudioReady();
-
-      const now = Date.now();
-      let remMs = intervalEndTime - now;
-
-      // Avance automático por agotarse el tiempo: reproduce sonido de la nueva fase automáticamente
-      while (remMs <= 0 && currentIndex < activeTimeline.length) {
-        currentIndex++;
-        lastBeepSecond = -1;
-        lastRenderedSecond = -1;
-        if (currentIndex < activeTimeline.length) {
-          intervalEndTime += activeTimeline[currentIndex].duration * 1000;
-          remMs = intervalEndTime - now;
-          playSoundForPhase(activeTimeline[currentIndex].type);
-          updateQueueHighlight(true);
-        } else {
-          finishWorkout();
-          return;
-        }
-      }
-
-      const remSec = Math.ceil(remMs / 1000);
-      if (remSec <= 3 && remSec >= 1 && remSec !== lastBeepSecond) {
-        lastBeepSecond = remSec;
-        playSoundForPhase('countdown');
-      }
-
-      if (!document.hidden) {
-        renderTimerUI(false);
-      }
-    }
-
-    function startAnimationLoop() {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      const loop = () => {
-        if (!isRunning || document.hidden) {
-          rafId = null;
-          return;
-        }
-        processTimerTick();
-        rafId = requestAnimationFrame(loop);
-      };
-      rafId = requestAnimationFrame(loop);
-    }
-
-    // Worker ejecuta los ticks de audio y cambio automático incluso cuando la app está en segundo plano
-    bgWorker.onmessage = function() {
-      if (isRunning) {
-        processTimerTick();
-      }
-    };
-
-    function finishWorkout() {
-      isRunning = false;
-      currentIndex = activeTimeline.length;
-      lastRenderedSecond = 0;
-      lastHighlightedIndex = null;
-      bgWorker.postMessage('stop');
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      playSoundForPhase('finish');
-      releaseWakeLock();
-      stopKeepAliveAudio();
-
-      document.getElementById('timer-header-sub').textContent = '00:00';
-      const aboveProgFin = document.getElementById('timer-above-progress-clock');
-      if (aboveProgFin) aboveProgFin.textContent = '00:00';
-      document.getElementById('timer-seconds').textContent = formatTime(0);
-      document.getElementById('timer-seconds').style.color = 'var(--num-work)';
-      document.getElementById('timer-phase-label').textContent = '';
-      document.getElementById('timer-progress-bar').style.width = '100%';
-    }
-
-    document.getElementById('btn-start').addEventListener('click', startWorkout);
-
-    document.getElementById('btn-pause-resume').addEventListener('click', () => {
-      if (currentIndex >= activeTimeline.length) return;
-      if (isRunning) {
-        isRunning = false;
-        bgWorker.postMessage('stop');
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        pausedRemainingMs = Math.max(0, intervalEndTime - Date.now());
-        document.getElementById('icon-pause').style.display = 'none';
-        document.getElementById('icon-play').style.display = 'block';
-      } else {
-        startKeepAliveAudio();
-        isRunning = true;
-        intervalEndTime = Date.now() + pausedRemainingMs;
-        document.getElementById('icon-pause').style.display = 'block';
-        document.getElementById('icon-play').style.display = 'none';
-        bgWorker.postMessage('start');
-        startAnimationLoop();
-      }
-    });
-
-    document.getElementById('btn-next-interval').addEventListener('click', () => {
-      if (activeTimeline.length === 0) return;
-      if (currentIndex < activeTimeline.length - 1) {
-        jumpToInterval(currentIndex + 1, false);
-      } else {
-        finishWorkout();
-        updateQueueHighlight(true);
-      }
-    });
-
-    document.getElementById('btn-prev-interval').addEventListener('click', () => {
-      if (activeTimeline.length === 0) return;
-      if (currentIndex >= activeTimeline.length) {
-        jumpToInterval(activeTimeline.length - 1, false);
-      } else if (currentIndex > 0) {
-        jumpToInterval(currentIndex - 1, false);
-      } else {
-        jumpToInterval(0, false);
-      }
-    });
-
-    document.getElementById('btn-exit-timer').addEventListener('click', () => {
-      isRunning = false;
-      bgWorker.postMessage('stop');
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      releaseWakeLock();
-      stopKeepAliveAudio();
-      document.getElementById('screen-timer').style.display = 'none';
-      document.getElementById('screen-setup').style.display = 'flex';
-    });
-
-    function recoverActiveSessionAfterUnlock() {
-      if (!isRunning) return;
-      healAudioState(true);
-      startKeepAliveAudio();
-      requestWakeLock();
-      processTimerTick();
-      if (isRunning) {
-        renderTimerUI(true);
-        startAnimationLoop();
-      }
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && isRunning) {
-        recoverActiveSessionAfterUnlock();
-        setTimeout(() => {
-          if (isRunning) healAudioState(true);
-        }, 180);
-      } else if (document.hidden && isRunning) {
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        healAudioState(false);
-      }
-    });
-
-    window.addEventListener('pageshow', recoverActiveSessionAfterUnlock);
-    window.addEventListener('focus', recoverActiveSessionAfterUnlock);
-    window.addEventListener('resize', () => {
-      detectScreenMirroring();
-      if (isRunning) ensureAudioReady();
-    });
-
-    /* ==========================================================================
-       7. AJUSTES & PWA
-       ========================================================================== */
-    const modalSettings = document.getElementById('modal-settings');
     document.getElementById('btn-open-settings').addEventListener('click', () => {
       document.getElementById('set-ms-format').checked = settings.msFormat;
       document.getElementById('set-skip-last-rest').checked = settings.skipLastRest;
       document.getElementById('set-skip-set-rest').checked = settings.skipSetRest;
       document.getElementById('set-bg-work').checked = settings.bgWork;
       document.getElementById('set-wake-lock').checked = settings.wakeLock;
-      modalSettings.style.display = 'flex';
+      document.getElementById('modal-settings').style.display = 'flex';
     });
 
     document.getElementById('btn-close-settings').addEventListener('click', () => {
-      settings.msFormat = document.getElementById('set-ms-format').checked;
-      settings.skipLastRest = document.getElementById('set-skip-last-rest').checked;
-      settings.skipSetRest = document.getElementById('set-skip-set-rest').checked;
-      settings.bgWork = document.getElementById('set-bg-work').checked;
-      settings.wakeLock = document.getElementById('set-wake-lock').checked;
-      localStorage.setItem('halo_tabata_settings', JSON.stringify(settings));
-      if (isRunning) {
-        if (settings.bgWork) startKeepAliveAudio();
-        else stopKeepAliveAudio();
-        if (settings.wakeLock) requestWakeLock();
-        else releaseWakeLock();
-      }
-      modalSettings.style.display = 'none';
-      updateSetupUI();
+      document.getElementById('modal-settings').style.display = 'none';
     });
 
-    updateSetupUI();
+    ['set-ms-format', 'set-skip-last-rest', 'set-skip-set-rest', 'set-bg-work', 'set-wake-lock'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        settings.msFormat = document.getElementById('set-ms-format').checked;
+        settings.skipLastRest = document.getElementById('set-skip-last-rest').checked;
+        settings.skipSetRest = document.getElementById('set-skip-set-rest').checked;
+        settings.bgWork = document.getElementById('set-bg-work').checked;
+        settings.wakeLock = document.getElementById('set-wake-lock').checked;
+        saveStorage();
+        updateEditorUI();
+        if (currentTab === 'saved') renderSavedList();
+      });
+    });
 
-    (function setupSingleFilePWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 75 280 250"><rect x="50" y="75" width="280" height="250" fill="#DCD8C8"/><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>`;
-      const iconDataUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+    /* ==========================================================================
+       5. ADAPTACIÓN DINÁMICA VERTICAL / HORIZONTAL (DUPLICAR PANTALLA)
+       ========================================================================== */
+    function syncQueuePlacement() {
+      const queueEl = document.getElementById('intervals-queue-list');
+      const portraitSlot = document.getElementById('portrait-queue-slot');
+      const landscapeSlot = document.getElementById('landscape-queue-slot');
+      if (!queueEl || !portraitSlot || !landscapeSlot) return;
 
-      const appleIcon = document.createElement('link');
-      appleIcon.rel = 'apple-touch-icon';
-      appleIcon.href = iconDataUrl;
-      document.head.appendChild(appleIcon);
-
-      const manifestObj = {
-        name: "HALO — Tabata Timer",
-        short_name: "HALO Tabata",
-        start_url: "./",
-        display: "standalone",
-        orientation: "any",
-        background_color: "#DCD8C8",
-        theme_color: "#DCD8C8",
-        icons: [
-          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml" },
-          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml" }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const isLandscape = window.matchMedia('(orientation: landscape)').matches;
+      if (isLandscape) {
+        if (queueEl.parentElement !== landscapeSlot) {
+          landscapeSlot.appendChild(queueEl);
+        }
+        landscapeSlot.style.display = 'flex';
+      } else {
+        if (queueEl.parentElement !== portraitSlot) {
+          portraitSlot.appendChild(queueEl);
+        }
+        landscapeSlot.style.display = 'none';
       }
+      if (document.getElementById('screen-timer').style.display === 'flex') {
+        scrollActiveQueueItemIntoView(true);
+      }
+    }
+
+    function scrollActiveQueueItemIntoView(instant = false) {
+      const queueContainer = document.getElementById('intervals-queue-list');
+      if (!queueContainer) return;
+      const activeItem = queueContainer.querySelector('.queue-item.active');
+      if (!activeItem) return;
+
+      const containerHeight = queueContainer.clientHeight;
+      const itemOffsetTop = activeItem.offsetTop;
+      const itemHeight = activeItem.offsetHeight;
+      const targetScrollTop = Math.max(0, itemOffsetTop - (containerHeight - itemHeight) / 2);
+
+      queueContainer.scrollTo({
+        top: targetScrollTop,
+        behavior: instant ? 'auto' : 'smooth'
+      });
+    }
+
+    window.addEventListener('resize', syncQueuePlacement);
+    window.addEventListener('orientationchange', () => setTimeout(syncQueuePlacement, 80));
+
+    /* ==========================================================================
+       6. MOTOR DE TEMPORIZADOR DE PRECISIÓN Y WAKE LOCK
+       ========================================================================== */
+    let workoutSeq = [];
+    let currentIdx = 0;
+    let isRunning = false;
+    let isFinished = false;
+    let phaseEndTime = 0;
+    let remainingMsWhenPaused = 0;
+    let lastBeepSecond = -1;
+    let timerLoopId = null;
+    let wakeLockObj = null;
+
+    async function requestWakeLock() {
+      if (!settings.wakeLock || !('wakeLock' in navigator)) return;
+      try {
+        wakeLockObj = await navigator.wakeLock.request('screen');
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      if (wakeLockObj) {
+        wakeLockObj.release().catch(() => {});
+        wakeLockObj = null;
+      }
+    }
+
+    function startWorkout() {
+      workoutSeq = buildWorkoutSequence();
+      if (workoutSeq.length === 0) {
+        alert('Configura al menos un intervalo mayor que 0 para empezar.');
+        return;
+      }
+
+      unlockAudioContext();
+      if (settings.bgWork) startKeepAliveAudio();
+      requestWakeLock();
+
+      document.getElementById('screen-timer').style.display = 'flex';
+      syncQueuePlacement();
+      isFinished = false;
+      isRunning = true;
+      updatePausePlayIcons();
+
+      loadInterval(0, true);
+      startLoop();
+    }
+
+    function loadInterval(index, autoPlay = true) {
+      if (index < 0) index = 0;
+      if (index >= workoutSeq.length) {
+        finishWorkout();
+        return;
+      }
+
+      currentIdx = index;
+      isFinished = false;
+      const item = workoutSeq[currentIdx];
+      lastBeepSecond = -1;
+
+      const durMs = item.duration * 1000;
+      if (autoPlay) {
+        phaseEndTime = performance.now() + durMs;
+        playSoundForPhase(item.type);
+      } else {
+        remainingMsWhenPaused = durMs;
+      }
+
+      renderTimerScreen(item.duration);
+      scrollActiveQueueItemIntoView(false);
+    }
+
+    function finishWorkout() {
+      isFinished = true;
+      isRunning = false;
+      stopLoop();
+      stopKeepAliveAudio();
+      releaseWakeLock();
+      updatePausePlayIcons();
+      playSoundForPhase('finish');
+
+      document.getElementById('timer-header-sub').textContent = '00:00';
+      document.getElementById('timer-above-progress-clock').textContent = '00:00';
+      document.getElementById('timer-progress-bar').style.width = '100%';
+      document.getElementById('timer-phase-label').textContent = '¡FINALIZADO!';
+      const secEl = document.getElementById('timer-seconds');
+      secEl.textContent = '0';
+      secEl.style.color = 'var(--num-work)';
+      renderQueue(true);
+      scrollActiveQueueItemIntoView(false);
+    }
+
+    function startLoop() {
+      stopLoop();
+      const tick = () => {
+        if (!isRunning || isFinished) return;
+        const now = performance.now();
+        let remMs = phaseEndTime - now;
+
+        if (remMs <= 0) {
+          loadInterval(currentIdx + 1, true);
+        } else {
+          const remSec = Math.ceil(remMs / 1000);
+          if (remSec <= 3 && remSec >= 1 && remSec !== lastBeepSecond) {
+            lastBeepSecond = remSec;
+            playSoundForPhase('countdown');
+          }
+          renderTimerScreen(remSec);
+        }
+      };
+      timerLoopId = setInterval(tick, 100);
+    }
+
+    function stopLoop() {
+      if (timerLoopId) {
+        clearInterval(timerLoopId);
+        timerLoopId = null;
+      }
+    }
+
+    function renderTimerScreen(remSec) {
+      const item = workoutSeq[currentIdx];
+      if (!item) return;
+
+      const totalWorkoutSec = workoutSeq.reduce((a, b) => a + b.duration, 0);
+      let futureSec = remSec;
+      for (let i = currentIdx + 1; i < workoutSeq.length; i++) {
+        futureSec += workoutSeq[i].duration;
+      }
+      const elapsedSec = Math.max(0, totalWorkoutSec - futureSec);
+      const pct = totalWorkoutSec > 0 ? Math.min(100, (elapsedSec / totalWorkoutSec) * 100) : 0;
+
+      const totalFormatted = formatClockMMSS(futureSec);
+      document.getElementById('timer-header-sub').textContent = totalFormatted;
+      document.getElementById('timer-above-progress-clock').textContent = totalFormatted;
+      document.getElementById('timer-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('timer-phase-label').textContent = item.label;
+      const secEl = document.getElementById('timer-seconds');
+      secEl.textContent = formatSeconds(remSec);
+
+      if (remSec <= 3 && remSec >= 1) {
+        secEl.style.color = 'var(--num-countdown)';
+      } else {
+        secEl.style.color = 'var(--num-work)';
+      }
+
+      document.getElementById('timer-cycle-indicator').innerHTML = `
+        <span>${item.cycle}/${item.totalCycles}</span>
+        <span class="cycle-dot"></span>
+        <span>${item.set}/${item.totalSets}</span>
+      `;
+
+      renderQueue(false);
+    }
+
+    let lastQueueRenderKey = '';
+
+    function renderQueue(finishedFlag) {
+      const renderKey = `${currentIdx}|${finishedFlag ? 1 : 0}|${workoutSeq.length}|${settings.msFormat ? 1 : 0}`;
+      if (renderKey === lastQueueRenderKey) return;
+      lastQueueRenderKey = renderKey;
+
+      const listEl = document.getElementById('intervals-queue-list');
+      let html = '';
+
+      for (let i = 0; i < workoutSeq.length; i++) {
+        const it = workoutSeq[i];
+        const isActive = (!finishedFlag && i === currentIdx);
+        html += `
+          <div class="queue-item ${isActive ? 'active' : ''}" data-jump-idx="${i}">
+            <span>${it.label} · ${formatSeconds(it.duration)}</span>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="queue-item finish-row ${finishedFlag ? 'active' : ''}" data-jump-finish="1">
+          <span>¡FINALIZAR!</span>
+        </div>
+      `;
+
+      listEl.innerHTML = html;
+    }
+
+    (function bindQueueDelegation() {
+      const listEl = document.getElementById('intervals-queue-list');
+      if (!listEl) return;
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchMoved = false;
+      let lastTouchJumpTs = 0;
+
+      const executeJumpFromTarget = (target) => {
+        const row = target.closest('.queue-item');
+        if (!row) return;
+        unlockAudioContext();
+        if (row.dataset.jumpFinish === '1') {
+          finishWorkout();
+          return;
+        }
+        if (row.dataset.jumpIdx !== undefined) {
+          const idx = parseInt(row.dataset.jumpIdx, 10);
+          if (!isNaN(idx)) {
+            jumpToInterval(idx);
+          }
+        }
+      };
+
+      listEl.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          touchMoved = false;
+        }
+      }, { passive: true });
+
+      listEl.addEventListener('touchmove', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const dx = Math.abs(e.touches[0].clientX - touchStartX);
+        const dy = Math.abs(e.touches[0].clientY - touchStartY);
+        if (dx > 12 || dy > 12) {
+          touchMoved = true;
+        }
+      }, { passive: true });
+
+      listEl.addEventListener('touchend', (e) => {
+        if (touchMoved) return;
+        lastTouchJumpTs = Date.now();
+        executeJumpFromTarget(e.target);
+      }, { passive: true });
+
+      listEl.addEventListener('click', (e) => {
+        if (Date.now() - lastTouchJumpTs < 450) return;
+        executeJumpFromTarget(e.target);
+      });
     })();
+
+    function jumpToInterval(idx) {
+      lastQueueRenderKey = '';
+      loadInterval(idx, isRunning);
+    }
+
+    function updatePausePlayIcons() {
+      document.getElementById('icon-pause').style.display = isRunning ? 'block' : 'none';
+      document.getElementById('icon-play').style.display = isRunning ? 'none' : 'block';
+    }
+
+    document.getElementById('btn-start').addEventListener('click', startWorkout);
+
+    document.getElementById('btn-pause-resume').addEventListener('click', () => {
+      unlockAudioContext();
+      if (isFinished) {
+        isRunning = true;
+        updatePausePlayIcons();
+        if (settings.bgWork) startKeepAliveAudio();
+        requestWakeLock();
+        loadInterval(0, true);
+        startLoop();
+        return;
+      }
+
+      if (isRunning) {
+        isRunning = false;
+        remainingMsWhenPaused = Math.max(0, phaseEndTime - performance.now());
+        stopLoop();
+        stopKeepAliveAudio();
+        releaseWakeLock();
+      } else {
+        isRunning = true;
+        phaseEndTime = performance.now() + remainingMsWhenPaused;
+        if (settings.bgWork) startKeepAliveAudio();
+        requestWakeLock();
+        startLoop();
+      }
+      updatePausePlayIcons();
+    });
+
+    document.getElementById('btn-prev-interval').addEventListener('click', () => {
+      unlockAudioContext();
+      if (isFinished) {
+        loadInterval(workoutSeq.length - 1, isRunning);
+        return;
+      }
+      const item = workoutSeq[currentIdx];
+      const remMs = isRunning ? (phaseEndTime - performance.now()) : remainingMsWhenPaused;
+      const elapsedInPhase = (item.duration * 1000) - remMs;
+      if (elapsedInPhase > 2000 && currentIdx > 0) {
+        loadInterval(currentIdx, isRunning);
+      } else {
+        loadInterval(Math.max(0, currentIdx - 1), isRunning);
+      }
+    });
+
+    document.getElementById('btn-next-interval').addEventListener('click', () => {
+      unlockAudioContext();
+      if (!isFinished) loadInterval(currentIdx + 1, isRunning);
+    });
+
+    document.getElementById('btn-exit-timer').addEventListener('click', (e) => {
+      e.stopPropagation();
+      isRunning = false;
+      isFinished = false;
+      lastQueueRenderKey = '';
+      stopLoop();
+      stopKeepAliveAudio();
+      releaseWakeLock();
+      document.getElementById('screen-timer').style.display = 'none';
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        healAudioState(true);
+        if (isRunning && !isFinished) {
+          requestWakeLock();
+          if (settings.bgWork) startKeepAliveAudio();
+        }
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      healAudioState(true);
+      if (isRunning && !isFinished && settings.bgWork) {
+        startKeepAliveAudio();
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      healAudioState(false);
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        healAudioState(false);
+      });
+    }
+
+    if (window.screen && 'onchange' in window.screen) {
+      try {
+        window.screen.addEventListener('change', () => {
+          healAudioState(true);
+        });
+      } catch (e) {}
+    }
+
+    loadStorage();
+    updateEditorUI();
   </script>
 </body>
 </html>
