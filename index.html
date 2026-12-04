@@ -18,6 +18,7 @@
       --halo-cream-card: #E3DFD1;
       --halo-ink: #273823;
       --halo-ink-soft: #4B6344;
+
       --num-work: #639258;
       --num-countdown: #C93B2B;
     }
@@ -50,10 +51,28 @@
       line-height: 0;
     }
 
-    .halo-top-svg { display: block; width: 124px; height: auto; flex-shrink: 0; }
-    .halo-preview-svg { display: block; width: 72px; height: 64px; margin: 0 auto 10px auto; }
+    .halo-top-svg {
+      display: block;
+      width: 124px;
+      height: auto;
+      flex-shrink: 0;
+    }
 
-    #screen-setup { display: flex; flex-direction: column; height: 100%; width: 100%; background: var(--halo-cream); }
+    .halo-preview-svg {
+      display: block;
+      width: 72px;
+      height: 64px;
+      margin: 0 auto 10px auto;
+    }
+
+    /* ================= PANTALLA PRINCIPAL (EDITOR) ================= */
+    #screen-setup {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      background: var(--halo-cream);
+    }
 
     .top-bar {
       background-color: var(--halo-cream);
@@ -72,7 +91,13 @@
       gap: 8px;
     }
 
-    .nav-left { display: flex; align-items: center; justify-content: flex-start; gap: 4px; flex-shrink: 0; }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 4px;
+      flex-shrink: 0;
+    }
 
     .icon-btn {
       background: none;
@@ -97,7 +122,6 @@
       justify-self: center;
       flex-shrink: 0;
     }
-
     .seg-btn {
       flex: 1;
       border: none;
@@ -111,9 +135,18 @@
       justify-content: center;
       touch-action: manipulation;
     }
-    .seg-btn.active { background: var(--halo-green); color: var(--halo-cream); }
+    .seg-btn.active {
+      background: var(--halo-green);
+      color: var(--halo-cream);
+    }
 
-    .nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-shrink: 0; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
 
     .summary-strip {
       background-color: var(--halo-cream-card);
@@ -142,8 +175,11 @@
       gap: 8px;
       border-bottom: 1px solid rgba(99, 146, 88, 0.22);
     }
-    .param-row:last-child { border-bottom: none; }
+    .param-row:last-child {
+      border-bottom: none;
+    }
 
+    /* Iconos originales en verde HALO (#639258) ampliados */
     .param-icons {
       width: 66px;
       display: flex;
@@ -154,10 +190,28 @@
       color: var(--halo-green);
       flex-shrink: 0;
     }
-    .param-icons svg { width: 42px; height: 42px; }
+    .param-icons svg {
+      width: 42px;
+      height: 42px;
+    }
 
-    .param-content { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; min-width: 0; }
-    .param-title { font-size: 21px; font-weight: 600; color: var(--halo-ink); margin-bottom: 6px; text-align: center; line-height: 1.2; }
+    .param-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      min-width: 0;
+    }
+
+    .param-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--halo-ink);
+      margin-bottom: 6px;
+      text-align: center;
+      line-height: 1.2;
+    }
 
     .param-desc {
       font-size: 17px;
@@ -198,8 +252,14 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
-    .circle-btn svg { pointer-events: none; display: block; }
-    .circle-btn:active { transform: scale(0.92); background-color: var(--halo-green-dark); }
+    .circle-btn svg {
+      pointer-events: none;
+      display: block;
+    }
+    .circle-btn:active {
+      transform: scale(0.92);
+      background-color: var(--halo-green-dark);
+    }
 
     .param-value-btn {
       font-size: 26px;
@@ -213,7 +273,9 @@
       border-radius: 8px;
       padding: 4px 8px;
     }
-    .param-value-btn:active { background: var(--halo-cream); }
+    .param-value-btn:active {
+      background: var(--halo-cream);
+    }
 
     .inline-num-input {
       width: 78px;
@@ -268,8 +330,12 @@
       box-shadow: 0 3px 8px rgba(39, 56, 35, 0.22);
       touch-action: manipulation;
     }
-    .start-btn:active { background-color: var(--halo-green-dark); transform: scale(0.99); }
+    .start-btn:active {
+      background-color: var(--halo-green-dark);
+      transform: scale(0.99);
+    }
 
+    /* ================= VISTA GUARDADOS ================= */
     #view-saved {
       display: none;
       flex: 1;
@@ -291,9 +357,28 @@
       position: relative;
     }
 
-    .saved-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; }
-    .saved-card-title { font-size: 22px; font-weight: 600; color: var(--halo-cream-light); line-height: 1.2; word-break: break-word; }
-    .saved-card-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .saved-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .saved-card-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--halo-cream-light);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .saved-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
     .saved-play-btn, .saved-dots-btn {
       width: 38px;
@@ -307,11 +392,26 @@
       justify-content: center;
       cursor: pointer;
     }
-    .saved-play-btn:active, .saved-dots-btn:active { background: rgba(255, 255, 255, 0.18); }
-    .saved-dots-btn { font-size: 18px; font-weight: bold; letter-spacing: 1px; }
+    .saved-play-btn:active, .saved-dots-btn:active {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .saved-dots-btn {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
 
-    .saved-card-lines { font-size: 16px; line-height: 1.42; color: var(--halo-cream-light); font-weight: 400; }
-    .saved-card-total { margin-top: 2px; font-weight: 600; }
+    .saved-card-lines {
+      font-size: 16px;
+      line-height: 1.42;
+      color: var(--halo-cream-light);
+      font-weight: 400;
+    }
+
+    .saved-card-total {
+      margin-top: 2px;
+      font-weight: 600;
+    }
 
     .saved-empty-hint {
       text-align: center;
@@ -343,54 +443,33 @@
       cursor: pointer;
       z-index: 40;
     }
-    .saved-fab-add:active { transform: scale(0.94); }
+    .saved-fab-add:active {
+      transform: scale(0.94);
+    }
 
+    /* ================= PANTALLA DE EJECUCIÓN ================= */
     #screen-timer {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
-      height: 100dvh;
-      overflow: hidden;
       background-color: var(--halo-cream);
       color: var(--halo-ink);
       z-index: 100;
       flex-direction: column;
-      padding-top: max(6px, env(safe-area-inset-top));
-      touch-action: manipulation;
+      padding-top: 0;
     }
 
     #screen-timer .icon-btn {
       color: var(--halo-green-dark);
-      position: relative;
-      z-index: 20;
-      min-width: 46px;
-      min-height: 46px;
-      pointer-events: auto;
-      touch-action: manipulation;
     }
-    #screen-timer .icon-btn svg { pointer-events: none; }
 
-    .progress-track-wrap { width: 100%; padding: 2px 16px 2px 16px; flex-shrink: 0; }
-
-    .timer-above-progress-clock {
-      display: block;
+    .progress-track-wrap {
       width: 100%;
-      text-align: center;
-      font-size: clamp(20px, 5.4vw, 28px);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.6px;
-      color: var(--halo-green-deep);
-      line-height: 1.1;
-      margin-bottom: 4px;
+      padding: 4px 16px 2px 16px;
+      flex-shrink: 0;
     }
-
-    @media (orientation: landscape) { .timer-above-progress-clock { display: none; } }
 
     .progress-track {
       width: 100%;
@@ -401,7 +480,14 @@
       overflow: hidden;
     }
 
-    .progress-fill { height: 100%; background: var(--halo-green); border-radius: 999px; width: 0%; transition: width 0.12s linear; }
+    .progress-fill {
+      height: 100%;
+      background: var(--halo-green);
+      border-radius: 999px;
+      width: 0%;
+      will-change: width;
+      transition: width 0.12s linear;
+    }
 
     .timer-layout {
       display: flex;
@@ -420,8 +506,6 @@
       flex: 1;
       min-height: 0;
       justify-content: space-between;
-      position: relative;
-      z-index: 1;
     }
 
     .timer-header {
@@ -429,15 +513,24 @@
       align-items: center;
       justify-content: space-between;
       padding: 2px 4px;
-      min-height: 46px;
+      min-height: 40px;
       gap: 6px;
       flex-shrink: 0;
-      position: relative;
-      z-index: 15;
-      transform: translate3d(0, 0, 0);
     }
 
-    .timer-header-left { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .timer-header-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    #screen-timer .icon-btn {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
 
     .timer-header-sub {
       font-size: clamp(16px, 4.2vw, 22px);
@@ -452,8 +545,7 @@
       text-overflow: ellipsis;
     }
 
-    @media (orientation: portrait) { .timer-header-sub { visibility: hidden; } }
-
+    /* Zona central del reloj: máximo espacio sin solaparse con nada */
     .timer-center-display {
       flex: 1;
       min-height: 0;
@@ -466,13 +558,14 @@
       overflow: hidden;
     }
 
+    /* Texto de fase o descripción entre la barra de progreso y el reloj principal, bajado un poco y con mayor tamaño */
     .timer-phase-between {
       width: 100%;
       max-width: 100%;
-      padding: 24px 12px 2px 12px;
-      margin-top: 10px;
-      min-height: 1.24em;
-      font-size: clamp(38px, 11.6vw, 78px);
+      padding: 14px 12px 0px 12px;
+      margin-top: 4px;
+      min-height: 1.22em;
+      font-size: clamp(32px, 10vw, 66px);
       font-weight: 800;
       color: var(--halo-green-deep);
       text-transform: uppercase;
@@ -487,20 +580,28 @@
       z-index: 2;
     }
 
+    /* Reloj extra grande hasta 3 cifras (ej. 999 / 09:59) lo más grande posible sin solaparse */
     .timer-big-number {
-      font-size: clamp(154px, 44vw, 310px);
+      font-size: clamp(132px, 38vw, 260px);
       font-weight: 700;
-      line-height: 0.86;
+      line-height: 0.88;
       font-variant-numeric: tabular-nums;
       color: var(--num-work);
       max-width: 100%;
       text-align: center;
       white-space: nowrap;
+      will-change: contents;
       flex-shrink: 0;
     }
 
-    .timer-right-pane { display: flex; flex-direction: column; justify-content: stretch; flex-shrink: 0; }
+    .timer-right-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      flex-shrink: 0;
+    }
 
+    /* Cuadrado crema clarito (#EAE6D9) para el listado de fases con scroll interno */
     .intervals-queue {
       background-color: var(--halo-cream-light);
       border: 1.5px solid rgba(99, 146, 88, 0.35);
@@ -510,13 +611,19 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       touch-action: pan-y;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
       margin: 4px 2px 6px 2px;
       padding: 8px 8px;
+      transform: translateZ(0);
     }
-    .intervals-queue::-webkit-scrollbar { display: none; width: 0px; height: 0px; }
+    .intervals-queue::-webkit-scrollbar {
+      width: 5px;
+    }
+    .intervals-queue::-webkit-scrollbar-thumb {
+      background: rgba(75, 114, 66, 0.45);
+      border-radius: 4px;
+    }
 
+    /* Texto grande y fijo en tamaño (nunca se reduce): si hay muchas fases, crece el scroll vertical */
     .queue-item {
       display: flex;
       align-items: center;
@@ -537,8 +644,12 @@
       cursor: pointer;
       touch-action: pan-y;
     }
-    .queue-item:last-child { margin-bottom: 0; }
-    .queue-item:active { background-color: rgba(99, 146, 88, 0.28); }
+    .queue-item:last-child {
+      margin-bottom: 0;
+    }
+    .queue-item:active {
+      background-color: rgba(99, 146, 88, 0.28);
+    }
     .queue-item.active {
       background-color: var(--halo-green);
       color: var(--halo-cream-light);
@@ -546,7 +657,9 @@
       font-weight: 800;
       box-shadow: 0 2px 6px rgba(39, 56, 35, 0.22);
     }
-    .queue-item.finish-row { cursor: pointer; }
+    .queue-item.finish-row {
+      cursor: pointer;
+    }
 
     .timer-footer-controls {
       display: flex;
@@ -555,9 +668,6 @@
       padding: 2px 12px 2px 12px;
       height: 50px;
       flex-shrink: 0;
-      position: relative;
-      z-index: 15;
-      transform: translate3d(0, 0, 0);
     }
 
     .cycle-counter {
@@ -569,7 +679,6 @@
       align-items: center;
       gap: 12px;
     }
-
     .cycle-dot {
       display: inline-block;
       width: 11px;
@@ -578,18 +687,60 @@
       background-color: var(--halo-green);
     }
 
+    /* ================= MODO HORIZONTAL (DUPLICAR PANTALLA / LANDSCAPE) ================= */
     @media (orientation: landscape) {
-      .progress-track-wrap { padding: 3px 16px 2px 16px; }
-      .timer-layout { flex-direction: row; padding-top: 2px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
-      .timer-left-pane { width: 50%; border-right: 1px solid rgba(99, 146, 88, 0.35); padding-right: 10px; }
-      .timer-phase-between { font-size: clamp(26px, 7.6vh, 52px); padding: 8px 10px 0 10px; margin-top: 2px; }
-      .timer-big-number { font-size: clamp(108px, 34vh, 210px); }
-      .timer-right-pane { width: 50%; padding-left: 10px; min-height: 0; height: 100%; }
-      .intervals-queue { max-height: 100%; height: 100%; margin: 0; }
-      .queue-item { min-height: 54px; font-size: 22px; padding: 11px 14px; }
-      .timer-footer-controls { padding: 0 8px; height: 44px; }
+      .progress-track-wrap {
+        padding: 3px 16px 2px 16px;
+      }
+
+      .timer-layout {
+        flex-direction: row;
+        padding-top: 2px;
+        padding-bottom: max(6px, env(safe-area-inset-bottom));
+      }
+
+      .timer-left-pane {
+        width: 50%;
+        border-right: 1px solid rgba(99, 146, 88, 0.35);
+        padding-right: 10px;
+      }
+
+      .timer-phase-between {
+        font-size: clamp(26px, 7.6vh, 52px);
+        padding: 8px 10px 0 10px;
+        margin-top: 2px;
+      }
+
+      .timer-big-number {
+        font-size: clamp(108px, 34vh, 210px);
+      }
+
+      .timer-right-pane {
+        width: 50%;
+        padding-left: 10px;
+        min-height: 0;
+        height: 100%;
+      }
+
+      .intervals-queue {
+        max-height: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      .queue-item {
+        min-height: 54px;
+        font-size: 22px;
+        padding: 11px 14px;
+      }
+
+      .timer-footer-controls {
+        padding: 0 8px;
+        height: 44px;
+      }
     }
 
+    /* ================= MODALES ================= */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -634,7 +785,16 @@
       cursor: pointer;
     }
 
-    .preview-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: center; padding-top: 6px; font-size: 18px; line-height: 1.55; color: var(--halo-ink); }
+    .preview-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
+      padding-top: 6px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--halo-ink);
+    }
+
     .pv-header-stats { margin-bottom: 16px; }
     .pv-cycle { font-weight: 600; margin: 14px 0 8px 0; color: var(--halo-ink); }
     .pv-orange { color: #E07A1F; font-weight: 600; }
@@ -643,8 +803,19 @@
     .pv-finish { margin: 14px 0; padding-bottom: 14px; border-bottom: 1px solid rgba(99, 146, 88, 0.3); font-weight: 600; }
     .pv-hint { font-size: 15px; color: var(--halo-ink-soft); margin-top: 12px; line-height: 1.4; }
 
-    #modal-settings { padding: 0; align-items: flex-end; }
-    .settings-sheet { background: var(--halo-cream-light); width: 100%; height: 92vh; border-radius: 16px 16px 0 0; display: flex; flex-direction: column; overflow: hidden; }
+    #modal-settings {
+      padding: 0;
+      align-items: flex-end;
+    }
+    .settings-sheet {
+      background: var(--halo-cream-light);
+      width: 100%;
+      height: 92vh;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
     .settings-nav {
       background: var(--halo-cream);
       color: var(--halo-ink);
@@ -656,16 +827,71 @@
       font-weight: 600;
       border-bottom: 1px solid rgba(99, 146, 88, 0.25);
     }
-    .settings-nav-left { display: flex; align-items: center; gap: 10px; }
-    .settings-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; }
-    .settings-section-title { font-size: 13px; font-weight: 600; color: var(--halo-ink-soft); text-transform: uppercase; margin: 12px 0 6px 12px; }
-    .settings-group { background: var(--halo-cream); border-radius: 12px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(99, 146, 88, 0.25); }
-    .settings-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid rgba(99, 146, 88, 0.18); color: var(--halo-ink); font-size: 16px; gap: 12px; }
+    .settings-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .settings-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+    .settings-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--halo-ink-soft);
+      text-transform: uppercase;
+      margin: 12px 0 6px 12px;
+    }
+    .settings-group {
+      background: var(--halo-cream);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(99, 146, 88, 0.25);
+    }
+    .settings-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(99, 146, 88, 0.18);
+      color: var(--halo-ink);
+      font-size: 16px;
+      gap: 12px;
+    }
     .settings-item:last-child { border-bottom: none; }
-    .settings-item-left { display: flex; align-items: center; gap: 12px; }
-    .badge-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold; flex-shrink: 0; }
+    .settings-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
 
-    .ios-switch { position: relative; width: 48px; height: 28px; appearance: none; background: #C7C2B2; border-radius: 14px; cursor: pointer; transition: 0.25s; flex-shrink: 0; }
+    .ios-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      appearance: none;
+      background: #C7C2B2;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.25s;
+      flex-shrink: 0;
+    }
     .ios-switch:checked { background: var(--halo-green); }
     .ios-switch::after {
       content: "";
@@ -681,30 +907,160 @@
     }
     .ios-switch:checked::after { left: 22px; }
 
-    .dual-time-editor { display: inline-flex; align-items: center; justify-content: center; gap: 3px; background: #FFFFFF; border: 2px solid var(--halo-green); border-radius: 10px; padding: 2px 6px; }
-    .dual-time-editor input { width: 40px; font-size: 20px; font-weight: 700; text-align: center; color: var(--halo-ink); background: transparent; border: none; outline: none; padding: 2px 0; }
-    .dual-time-editor span { font-size: 20px; font-weight: 700; color: var(--halo-green-dark); }
+    .dual-time-editor {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: #FFFFFF;
+      border: 2px solid var(--halo-green);
+      border-radius: 10px;
+      padding: 2px 6px;
+    }
+    .dual-time-editor input {
+      width: 40px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--halo-ink);
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 2px 0;
+    }
+    .dual-time-editor span {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--halo-green-dark);
+    }
 
-    .saved-card-notes { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 14px; font-style: italic; color: rgba(255, 255, 255, 0.92); white-space: pre-wrap; }
+    .saved-card-notes {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 14px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: pre-wrap;
+    }
 
-    #modal-saved-actions { padding: 12px; align-items: flex-end; z-index: 250; }
-    .ios-action-sheet-wrap { width: 100%; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
-    .ios-action-group { background: rgba(248, 248, 248, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 14px; overflow: hidden; }
-    .ios-action-header { padding: 13px 16px; text-align: center; font-size: 14px; font-weight: 500; color: #6E6E73; border-bottom: 1px solid rgba(60, 60, 67, 0.16); }
-    .ios-action-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 15px 18px; background: transparent; border: none; border-bottom: 1px solid rgba(60, 60, 67, 0.16); color: #007AFF; font-size: 19px; font-weight: 400; cursor: pointer; text-align: left; }
-    .ios-action-row:last-child { border-bottom: none; }
-    .ios-action-row:active { background: rgba(0, 0, 0, 0.06); }
-    .ios-action-row.destructive { color: #FF3B30; }
-    .ios-action-cancel { width: 100%; padding: 15px 18px; background: #FFFFFF; border: none; border-radius: 14px; color: #007AFF; font-size: 19px; font-weight: 600; text-align: center; cursor: pointer; }
-    .ios-action-cancel:active { background: #EFEFF4; }
+    /* iOS Action Sheet para opciones de entrenamiento guardado */
+    #modal-saved-actions {
+      padding: 12px;
+      align-items: flex-end;
+      z-index: 250;
+    }
+    .ios-action-sheet-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+    .ios-action-group {
+      background: rgba(248, 248, 248, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .ios-action-header {
+      padding: 13px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: #6E6E73;
+      border-bottom: 1px solid rgba(60, 60, 67, 0.16);
+    }
+    .ios-action-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(60, 60, 67, 0.16);
+      color: #007AFF;
+      font-size: 19px;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ios-action-row:last-child {
+      border-bottom: none;
+    }
+    .ios-action-row:active {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .ios-action-row.destructive {
+      color: #FF3B30;
+    }
+    .ios-action-cancel {
+      width: 100%;
+      padding: 15px 18px;
+      background: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      color: #007AFF;
+      font-size: 19px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+    .ios-action-cancel:active {
+      background: #EFEFF4;
+    }
 
-    .timer-watermark-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 0; overflow: hidden; }
-    .timer-watermark-svg { width: min(72vw, 320px); height: auto; opacity: 0.125; shape-rendering: geometricPrecision; }
-    .progress-track-wrap, .timer-center-display, #portrait-queue-slot { position: relative; z-index: 2; }
-    @media (orientation: landscape) { .timer-watermark-svg { width: min(68vh, 290px); opacity: 0.135; } }
+    #screen-timer {
+      padding-top: max(6px, env(safe-area-inset-top));
+    }
+
+    .timer-left-pane {
+      position: relative;
+      z-index: 1;
+    }
+
+    .timer-watermark-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .timer-watermark-svg {
+      width: min(72vw, 320px);
+      height: auto;
+      opacity: 0.125;
+      shape-rendering: geometricPrecision;
+    }
+
+    .timer-header,
+    .progress-track-wrap,
+    .timer-center-display,
+    #portrait-queue-slot,
+    .timer-footer-controls {
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (orientation: landscape) {
+      .timer-watermark-svg {
+        width: min(68vh, 290px);
+        opacity: 0.135;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- ================= PANTALLA 1: CONFIGURADOR ================= -->
   <div id="screen-setup">
     <header class="top-bar">
       <div class="brand-top-center" aria-label="HALO">
@@ -713,32 +1069,49 @@
       <div class="nav-row">
         <div class="nav-left">
           <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
           </button>
         </div>
+
         <div class="segmented-control">
           <button class="seg-btn active" id="tab-editor" aria-label="Editor">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+            </svg>
           </button>
           <button class="seg-btn" id="tab-saved" aria-label="Guardados">
-            <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
           </button>
         </div>
+
         <div class="nav-right">
           <button class="icon-btn" id="btn-preview" aria-label="Vista previa">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
           </button>
           <button class="icon-btn" id="btn-save-workout" aria-label="Guardar rutina">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
           </button>
         </div>
       </div>
       <div class="summary-strip" id="top-summary">0 seg • 0 intervalos</div>
     </header>
 
+    <!-- Vista 1: Parámetros (iconos originales en verde HALO) -->
     <main class="params-list" id="view-editor">
       <div class="param-row">
-        <div class="param-icons"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+        </div>
         <div class="param-content">
           <div class="param-title">Preparación</div>
           <div class="stepper-row">
@@ -750,7 +1123,11 @@
       </div>
 
       <div class="param-row">
-        <div class="param-icons"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+        </div>
         <div class="param-content">
           <div class="param-title">Trabajo</div>
           <div class="param-desc" id="desc-work" onclick="editDesc('work')">Añadir descripción</div>
@@ -763,7 +1140,11 @@
       </div>
 
       <div class="param-row">
-        <div class="param-icons"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+        </div>
         <div class="param-content">
           <div class="param-title">Descanso</div>
           <div class="param-desc" id="desc-rest" onclick="editDesc('rest')">Añadir descripción</div>
@@ -776,31 +1157,43 @@
       </div>
 
       <div class="param-row">
-        <div class="param-icons"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></div>
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+          </svg>
+        </div>
         <div class="param-content">
           <div class="param-title">Ciclos (trabajo y descanso)</div>
           <div class="stepper-row">
             <button class="circle-btn" data-key="cycles" data-delta="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-            <div class="param-value-slot" data-key="cycles"><button type="button" class="param-value-btn" id="val-cycles">1</button></div>
+            <div class="param-value-slot" data-key="cycles"><button type="button" class="param-value-btn" id="val-cycles">0</button></div>
             <button class="circle-btn" data-key="cycles" data-delta="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
         </div>
       </div>
 
       <div class="param-row">
-        <div class="param-icons"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></div>
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+          </svg>
+        </div>
         <div class="param-content">
           <div class="param-title">Series (repetir todo)</div>
           <div class="stepper-row">
             <button class="circle-btn" data-key="sets" data-delta="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-            <div class="param-value-slot" data-key="sets"><button type="button" class="param-value-btn" id="val-sets">1</button></div>
+            <div class="param-value-slot" data-key="sets"><button type="button" class="param-value-btn" id="val-sets">0</button></div>
             <button class="circle-btn" data-key="sets" data-delta="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
         </div>
       </div>
 
       <div class="param-row">
-        <div class="param-icons"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+        </div>
         <div class="param-content">
           <div class="param-title">Descanso entre series</div>
           <div class="stepper-row">
@@ -812,7 +1205,11 @@
       </div>
 
       <div class="param-row">
-        <div class="param-icons"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+        <div class="param-icons">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+        </div>
         <div class="param-content">
           <div class="param-title">Enfriamiento</div>
           <div class="stepper-row">
@@ -828,13 +1225,16 @@
     <button class="saved-fab-add" id="btn-fab-add" style="display:none;" aria-label="Guardar entrenamiento"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
 
     <footer class="bottom-bar">
-      <button class="reset-btn" id="btn-reset-defaults" aria-label="Restablecer a valores mínimos">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+      <button class="reset-btn" id="btn-reset-defaults" aria-label="Restablecer a 0">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+        </svg>
       </button>
       <button class="start-btn" id="btn-start">EMPEZAR</button>
     </footer>
   </div>
 
+  <!-- ================= PANTALLA 2: TEMPORIZADOR ACTIVO ================= -->
   <div id="screen-timer">
     <div class="timer-layout">
       <div class="timer-left-pane">
@@ -843,35 +1243,76 @@
         </div>
         <div class="timer-header">
           <div class="timer-header-left">
-            <button type="button" class="icon-btn" id="btn-exit-timer" aria-label="Volver"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+            <button class="icon-btn" id="btn-exit-timer" aria-label="Volver">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
           </div>
+
           <div class="timer-header-sub" id="timer-header-sub"></div>
-          <button type="button" class="icon-btn" id="btn-pause-resume" aria-label="Pausar o continuar">
-            <svg id="icon-pause" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"></rect><rect x="14" y="4" width="4" height="16" rx="1.5"></rect></svg>
-            <svg id="icon-play" style="display:none;" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+
+          <button class="icon-btn" id="btn-pause-resume" aria-label="Pausar o continuar">
+            <svg id="icon-pause" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1.5"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1.5"></rect>
+            </svg>
+            <svg id="icon-play" style="display:none;" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
           </button>
         </div>
+
         <div class="progress-track-wrap">
-          <div class="timer-above-progress-clock" id="timer-above-progress-clock">00:00</div>
-          <div class="progress-track"><div class="progress-fill" id="timer-progress-bar"></div></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="timer-progress-bar"></div>
+          </div>
         </div>
+
         <div class="timer-phase-between" id="timer-phase-label"></div>
-        <div class="timer-center-display"><div class="timer-big-number" id="timer-seconds">0</div></div>
+
+        <div class="timer-center-display">
+          <div class="timer-big-number" id="timer-seconds">0</div>
+        </div>
+
         <div id="portrait-queue-slot"></div>
+
         <div class="timer-footer-controls">
-          <button type="button" class="icon-btn" id="btn-prev-interval" aria-label="Intervalo anterior"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="3"></line></svg></button>
-          <div class="cycle-counter" id="timer-cycle-indicator"><span>1/1</span></div>
-          <button type="button" class="icon-btn" id="btn-next-interval" aria-label="Siguiente intervalo"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="3"></line></svg></button>
+          <button class="icon-btn" id="btn-prev-interval" aria-label="Intervalo anterior">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="3"></line>
+            </svg>
+          </button>
+
+          <div class="cycle-counter" id="timer-cycle-indicator">
+            <span>0/0</span><span class="cycle-dot"></span><span>0/0</span>
+          </div>
+
+          <button class="icon-btn" id="btn-next-interval" aria-label="Siguiente intervalo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="3"></line>
+            </svg>
+          </button>
         </div>
       </div>
-      <div class="timer-right-pane" id="landscape-queue-slot"><div class="intervals-queue" id="intervals-queue-list"></div></div>
+
+      <div class="timer-right-pane" id="landscape-queue-slot">
+        <div class="intervals-queue" id="intervals-queue-list"></div>
+      </div>
     </div>
   </div>
 
+  <!-- ================= MODAL 1: VISTA PREVIA ================= -->
   <div class="modal-backdrop" id="modal-preview">
-    <div class="preview-card"><button class="close-red-btn" id="btn-close-preview">✕</button><div class="preview-scroll" id="preview-content"></div></div>
+    <div class="preview-card">
+      <button class="close-red-btn" id="btn-close-preview">✕</button>
+      <div class="preview-scroll" id="preview-content"></div>
+    </div>
   </div>
 
+  <!-- ================= MODAL 2: AJUSTES ================= -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="settings-sheet">
       <div class="settings-nav">
@@ -882,727 +1323,1574 @@
         <button class="icon-btn" id="btn-close-settings" style="font-size:17px;font-weight:600;">Cerrar</button>
       </div>
       <div class="settings-body">
-        <div class="settings-section-title">Comportamiento de temporizador</div>
+        <div class="settings-section-title">TEMPORIZADOR</div>
         <div class="settings-group">
-          <div class="settings-item"><div class="settings-item-left"><div class="badge-icon" style="background:var(--halo-green);">⏱</div><span>Inicio automático</span></div><input type="checkbox" class="ios-switch" id="opt-autostart" checked></div>
-          <div class="settings-item"><div class="settings-item-left"><div class="badge-icon" style="background:var(--halo-green-dark);">⏭</div><span>Omitir el último descanso</span></div><input type="checkbox" class="ios-switch" id="opt-skip-last-rest" checked></div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#639258;">M:S</div>
+              <span>Mostrar tiempo en minutos y segundos</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-ms-format">
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#C93B2B;">&gt;|</div>
+              <span>Omitir el último descanso antes de finalizar</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-skip-last-rest" checked>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#2E6F8E;">&gt;|</div>
+              <span>Omitir el último descanso de una serie antes del descanso entre series</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-skip-set-rest" checked>
+          </div>
         </div>
-        <div class="settings-section-title">Sonidos</div>
+
+        <div class="settings-section-title">SEGUNDO PLANO Y PANTALLA</div>
         <div class="settings-group">
-          <div class="settings-item"><div class="settings-item-left"><div class="badge-icon" style="background:var(--halo-green);">🔊</div><span>Pitidos de cuenta atrás (3, 2, 1)</span></div><input type="checkbox" class="ios-switch" id="opt-sound-beep" checked></div>
-          <div class="settings-item"><div class="settings-item-left"><div class="badge-icon" style="background:#D97724;">📣</div><span>Alerta cambio de fase / Fin</span></div><input type="checkbox" class="ios-switch" id="opt-sound-horn" checked></div>
-          <div class="settings-item"><div class="settings-item-left"><div class="badge-icon" style="background:#3B7A8C;">⏱</div><span>Aviso mitad de intervalo</span></div><input type="checkbox" class="ios-switch" id="opt-sound-half" checked></div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#4B7242;">🔒</div>
+              <span>Funcionamiento en segundo plano (mantener audio activo)</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-bg-work" checked>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="badge-icon" style="background:#36542F;">💡</div>
+              <span>Mantener pantalla encendida</span>
+            </div>
+            <input type="checkbox" class="ios-switch" id="set-wake-lock" checked>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="modal-save">
-    <div class="preview-card" style="max-width:360px;">
-      <button class="close-red-btn" id="btn-close-save">✕</button>
-      <h3 style="text-align:center;margin-bottom:14px;font-size:20px;">Guardar entrenamiento</h3>
-      <input type="text" id="save-name-input" placeholder="Nombre (ej. Tabata 20/10)" style="width:100%;padding:12px;border-radius:10px;border:1px solid #639258;font-size:17px;margin-bottom:14px;background:#fff;">
-      <button class="start-btn" id="btn-confirm-save" style="width:100%;height:48px;font-size:16px;">GUARDAR</button>
-    </div>
-  </div>
-
+  <!-- ================= MODAL 3: ACTION SHEET GUARDADOS (SIN SHARE) ================= -->
   <div class="modal-backdrop" id="modal-saved-actions">
     <div class="ios-action-sheet-wrap">
       <div class="ios-action-group">
-        <div class="ios-action-header">Selecciona una acción</div>
-        <button type="button" class="ios-action-row" id="act-saved-start"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon></svg><span>Empezar</span></button>
-        <button type="button" class="ios-action-row" id="act-saved-notes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="14" y2="17"></line></svg><span>Añadir/Editar notas</span></button>
-        <button type="button" class="ios-action-row" id="act-saved-edit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg><span>Editar</span></button>
-        <button type="button" class="ios-action-row" id="act-saved-rename"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg><span>Renombrar</span></button>
-        <button type="button" class="ios-action-row" id="act-saved-duplicate"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Duplicar</span></button>
-        <button type="button" class="ios-action-row destructive" id="act-saved-delete"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg><span>Eliminar</span></button>
+        <div class="ios-action-header" id="action-sheet-title">Entrenamiento</div>
+        <button type="button" class="ios-action-row" id="act-edit">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          <span>Editar</span>
+        </button>
+        <button type="button" class="ios-action-row" id="act-preview">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          <span>Vista previa</span>
+        </button>
+        <button type="button" class="ios-action-row" id="act-notes">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          <span>Notas</span>
+        </button>
+        <button type="button" class="ios-action-row" id="act-copy">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>Copiar</span>
+        </button>
+        <button type="button" class="ios-action-row destructive" id="act-delete">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          <span>Eliminar</span>
+        </button>
       </div>
-      <button type="button" class="ios-action-cancel" id="act-saved-cancel">Cancelar</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modal-saved-notes">
-    <div class="preview-card" style="max-width:380px;">
-      <button class="close-red-btn" id="btn-close-notes">✕</button>
-      <h3 style="text-align:center;margin-bottom:12px;font-size:20px;">Notas del entrenamiento</h3>
-      <div id="notes-workout-title" style="text-align:center;font-size:15px;color:var(--halo-ink-soft);margin-bottom:10px;font-weight:600;"></div>
-      <textarea id="saved-notes-textarea" rows="5" placeholder="Escribe notas o recordatorios para este entrenamiento..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #639258;font-size:16px;margin-bottom:14px;background:#fff;resize:vertical;font-family:inherit;color:var(--halo-ink);"></textarea>
-      <button class="start-btn" id="btn-save-notes" style="width:100%;height:48px;font-size:16px;">GUARDAR NOTAS</button>
+      <button type="button" class="ios-action-cancel" id="act-cancel">Cancelar</button>
     </div>
   </div>
 
   <script>
-    const MIN_VALS = { prepare: 0, work: 0, rest: 0, cycles: 1, sets: 1, restSets: 0, cooldown: 0 };
-    const DEFAULTS = { prepare: 0, work: 0, rest: 0, cycles: 1, sets: 1, restSets: 0, cooldown: 0, descWork: '', descRest: '' };
-    const TIME_KEYS = new Set(['prepare', 'work', 'rest', 'restSets', 'cooldown']);
-    const COUNT_KEYS = new Set(['cycles', 'sets']);
+    /* ==========================================================================
+       1. ESTADO INICIAL
+       ========================================================================== */
+    const ZERO_CONFIG = {
+      prepare: 0,
+      work: 0,
+      rest: 0,
+      cycles: 1,
+      sets: 1,
+      restSets: 0,
+      cooldown: 0,
+      workDesc: "",
+      restDesc: ""
+    };
 
-    let state = { ...DEFAULTS };
-    let settings = { autoStart: true, skipLastRest: true, soundBeep: true, soundHorn: true, soundHalf: true };
-    let savedWorkouts = [];
-    let editingWorkoutId = null;
-
-    function clampParam(key, val) {
-      const min = MIN_VALS[key] ?? 0;
-      const n = Number.isFinite(Number(val)) ? Math.floor(Number(val)) : min;
-      return Math.max(min, n);
+    let config = { ...ZERO_CONFIG };
+    let settings = JSON.parse(localStorage.getItem('halo_tabata_settings')) || {
+      msFormat: false,
+      skipLastRest: true,
+      skipSetRest: true,
+      bgWork: true,
+      wakeLock: true
+    };
+    let savedWorkouts = JSON.parse(localStorage.getItem('halo_tabata_saved_v2'));
+    if (!Array.isArray(savedWorkouts)) {
+      savedWorkouts = [];
     }
 
-    function sanitizeState(raw) {
-      const s = { ...DEFAULTS, ...(raw || {}) };
-      for (const k of Object.keys(MIN_VALS)) s[k] = clampParam(k, s[k]);
-      s.descWork = typeof s.descWork === 'string' ? s.descWork : '';
-      s.descRest = typeof s.descRest === 'string' ? s.descRest : '';
-      return s;
+    /* ==========================================================================
+       2. MOTOR DE AUDIO ULTRA-BLINDADO (WEB AUDIO + FALLBACK HTML5 WAV + MEDIA SESSION)
+       ========================================================================== */
+    let audioCtx = null;
+    let keepAliveAudioEl = null;
+    let audioHeartbeatTimer = null;
+    const htmlAudioClips = {};
+
+    // Generador de WAV PCM mono 22050Hz en memoria para fallback instantáneo si el navegador suspende WebAudio
+    function createWavDataUri(sampleRate, durationSec, renderFn) {
+      const numSamples = Math.max(1, Math.floor(sampleRate * durationSec));
+      const dataSize = numSamples * 2;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const s = Math.max(-1, Math.min(1, renderFn(t, durationSec)));
+        view.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      let binary = '';
+      const bytes = new Uint8Array(buffer);
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(binary);
     }
 
-    function loadData() {
+    function initHtmlAudioClips() {
+      if (htmlAudioClips.ready) return;
+      htmlAudioClips.ready = true;
+      const sr = 22050;
       try {
-        const s = localStorage.getItem('halo_tabata_state');
-        if (s) state = sanitizeState(JSON.parse(s));
-        const st = localStorage.getItem('halo_tabata_settings');
-        if (st) settings = { ...settings, ...JSON.parse(st) };
-        const sw = localStorage.getItem('halo_tabata_saved');
-        if (sw) {
-          savedWorkouts = JSON.parse(sw).map(w => ({
-            ...w,
-            cycles: clampParam('cycles', w.cycles),
-            sets: clampParam('sets', w.sets)
-          }));
+        // Silencio real de 2 segundos (evita que iOS/Android descarten buffers de 1 muestra)
+        htmlAudioClips.silence = createWavDataUri(8000, 2.0, () => 0);
+
+        // Pitido cuenta atrás (3, 2, 1)
+        htmlAudioClips.countdown = createWavDataUri(sr, 0.23, (t, dur) => {
+          const env = t < 0.012 ? (t / 0.012) : Math.exp(-(t - 0.012) * 14);
+          return 0.42 * env * (0.65 * Math.sin(2 * Math.PI * 980 * t) + 0.35 * Math.sin(2 * Math.PI * 1960 * t));
+        });
+
+        // Silbato inicio trabajo
+        htmlAudioClips.work = createWavDataUri(sr, 0.60, (t) => {
+          const env = t < 0.03 ? (t / 0.03) : (t > 0.44 ? Math.max(0, 1 - (t - 0.44) / 0.16) : 1);
+          const baseFreq = t < 0.08 ? 2650 + (300 * (t / 0.08)) : 2880;
+          const vibrato = 110 * Math.sin(2 * Math.PI * 42 * t);
+          return 0.45 * env * Math.sin(2 * Math.PI * (baseFreq + vibrato) * t);
+        });
+
+        // Campana descanso / enfriamiento
+        const bellPartials = [
+          { f: 830, a: 0.42, d: 1.45 },
+          { f: 1245, a: 0.26, d: 1.1 },
+          { f: 1690, a: 0.19, d: 0.85 },
+          { f: 2210, a: 0.14, d: 0.6 },
+          { f: 3140, a: 0.09, d: 0.35 }
+        ];
+        const bellFn = (t) => {
+          if (t < 0) return 0;
+          let sum = 0;
+          for (let i = 0; i < bellPartials.length; i++) {
+            const p = bellPartials[i];
+            if (t <= p.d) {
+              const env = t < 0.012 ? (t / 0.012) : Math.exp(-(t - 0.012) * (5.5 / p.d));
+              sum += p.a * env * Math.sin(2 * Math.PI * p.f * t);
+            }
+          }
+          return 0.52 * sum;
+        };
+        htmlAudioClips.rest = createWavDataUri(sr, 1.48, bellFn);
+        htmlAudioClips.finish = createWavDataUri(sr, 2.25, (t) => {
+          return bellFn(t) + bellFn(t - 0.38) + bellFn(t - 0.76);
+        });
+      } catch (e) {}
+    }
+
+    function playHtmlFallback(phaseType) {
+      initHtmlAudioClips();
+      const key = (phaseType === 'restSets' || phaseType === 'cooldown') ? 'rest' : phaseType;
+      const uri = htmlAudioClips[key];
+      if (!uri) return;
+      try {
+        const el = new Audio(uri);
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.volume = 0.85;
+        el.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function getKeepAliveAudioEl() {
+      initHtmlAudioClips();
+      if (!keepAliveAudioEl) {
+        const el = document.createElement('audio');
+        el.src = htmlAudioClips.silence || "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        el.loop = true;
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.preload = 'auto';
+        keepAliveAudioEl = el;
+      }
+      return keepAliveAudioEl;
+    }
+
+    function setupMediaSessionKeepAlive() {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'HALO Tabata',
+          artist: 'Temporizador activo',
+          album: 'Entrenamiento'
+        });
+        navigator.mediaSession.playbackState = isRunning ? 'playing' : 'paused';
+        navigator.mediaSession.setActionHandler('play', () => {
+          if (!isRunning && activeTimeline.length > 0 && currentIndex < activeTimeline.length) {
+            document.getElementById('btn-pause-resume').click();
+          }
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          if (isRunning) {
+            document.getElementById('btn-pause-resume').click();
+          }
+        });
+      } catch (e) {}
+    }
+
+    let lastCtxCurrentTime = -1;
+    let stalledCtxChecks = 0;
+
+    function rebuildAudioContext() {
+      try {
+        if (audioCtx && audioCtx.state !== 'closed') {
+          audioCtx.close().catch(() => {});
+        }
+      } catch (e) {}
+      audioCtx = null;
+      tvSafeMasterOut = null;
+      tvSafeMasterCtx = null;
+      lastCtxCurrentTime = -1;
+      stalledCtxChecks = 0;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        audioCtx.onstatechange = () => {
+          if (isRunning && audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+            audioCtx.resume().catch(() => {});
+          }
+        };
+      } catch (e) {}
+    }
+
+    function ensureAudioReady() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx || audioCtx.state === 'closed') {
+          rebuildAudioContext();
+        }
+        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+          audioCtx.resume().catch(() => {});
+        }
+        // Detectar si iOS/Android congeló el reloj interno del AudioContext tras bloqueo o inactividad
+        if (audioCtx && audioCtx.state === 'running') {
+          if (audioCtx.currentTime === lastCtxCurrentTime) {
+            stalledCtxChecks++;
+            if (stalledCtxChecks >= 10) {
+              rebuildAudioContext();
+            }
+          } else {
+            lastCtxCurrentTime = audioCtx.currentTime;
+            stalledCtxChecks = 0;
+          }
         }
       } catch (e) {}
     }
 
-    function saveData() {
-      try {
-        localStorage.setItem('halo_tabata_state', JSON.stringify(state));
-        localStorage.setItem('halo_tabata_settings', JSON.stringify(settings));
-        localStorage.setItem('halo_tabata_saved', JSON.stringify(savedWorkouts));
-      } catch (e) {}
+    function unlockAudioContext() {
+      initHtmlAudioClips();
+      ensureAudioReady();
+      if (audioCtx) {
+        try {
+          const buffer = audioCtx.createBuffer(1, 1, 22050);
+          const source = audioCtx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(audioCtx.destination);
+          source.start(0);
+        } catch (e) {}
+      }
+      if (isRunning && settings.bgWork) {
+        try {
+          const el = getKeepAliveAudioEl();
+          if (el.paused) el.play().catch(() => {});
+        } catch (e) {}
+      }
     }
 
-    function fmtMMSS(sec) {
-      sec = Math.max(0, Math.floor(sec));
-      const m = Math.floor(sec / 60), s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
+    ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(evt => {
+      document.addEventListener(evt, unlockAudioContext, { passive: true });
+    });
 
-    function fmtTime(sec) {
-      sec = Math.max(0, Math.floor(sec));
-      const m = Math.floor(sec / 60), s = sec % 60;
-      if (m > 0 && s > 0) return `${m} min ${s} seg`;
-      if (m > 0) return `${m} min`;
-      return `${s} seg`;
-    }
-
-    function fmtCompactTime(sec) {
-      sec = Math.max(0, Math.floor(sec));
-      const m = Math.floor(sec / 60), s = sec % 60;
-      if (m > 0 && s > 0) return `${m}m ${s}s`;
-      if (m > 0) return `${m}m`;
-      return `${s}s`;
-    }
-
-    function buildIntervals(src = state) {
-      const list = [];
-      const prepare = Math.max(0, src.prepare);
-      const work = Math.max(0, src.work);
-      const rest = Math.max(0, src.rest);
-      const cycles = clampParam('cycles', src.cycles);
-      const sets = clampParam('sets', src.sets);
-      const restSets = Math.max(0, src.restSets);
-      const cooldown = Math.max(0, src.cooldown);
-      const descWork = (src.descWork || '').trim();
-      const descRest = (src.descRest || '').trim();
-
-      if (prepare > 0) list.push({ type: 'prepare', label: 'Preparación', duration: prepare, cycle: 1, set: 1, totalCycles: cycles, totalSets: sets });
-
-      for (let s = 1; s <= sets; s++) {
-        for (let c = 1; c <= cycles; c++) {
-          if (work > 0) list.push({ type: 'work', label: descWork || 'Trabajo', duration: work, cycle: c, set: s, totalCycles: cycles, totalSets: sets });
-          const isLastCycleOfSet = (c === cycles);
-          const isLastSet = (s === sets);
-          const skipThisRest = settings.skipLastRest && isLastCycleOfSet && (isLastSet || restSets > 0);
-          if (rest > 0 && !skipThisRest) list.push({ type: 'rest', label: descRest || 'Descanso', duration: rest, cycle: c, set: s, totalCycles: cycles, totalSets: sets });
+    function startKeepAliveAudio() {
+      unlockAudioContext();
+      setupMediaSessionKeepAlive();
+      if (settings.bgWork) {
+        try {
+          const el = getKeepAliveAudioEl();
+          if (el.paused) {
+            el.play().catch(() => {});
+          }
+        } catch (e) {}
+      }
+      if (audioHeartbeatTimer) clearInterval(audioHeartbeatTimer);
+      audioHeartbeatTimer = setInterval(() => {
+        if (!isRunning) return;
+        ensureAudioReady();
+        if (settings.bgWork) {
+          try {
+            const el = getKeepAliveAudioEl();
+            if (el.paused) el.play().catch(() => {});
+          } catch (e) {}
         }
-        if (restSets > 0 && s < sets) list.push({ type: 'restSets', label: 'Descanso entre series', duration: restSets, cycle: cycles, set: s, totalCycles: cycles, totalSets: sets });
+      }, 2000);
+    }
+
+    function stopKeepAliveAudio() {
+      if (audioHeartbeatTimer) {
+        clearInterval(audioHeartbeatTimer);
+        audioHeartbeatTimer = null;
+      }
+      if ('mediaSession' in navigator) {
+        try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+      }
+      if (keepAliveAudioEl) {
+        try {
+          keepAliveAudioEl.pause();
+          keepAliveAudioEl.currentTime = 0;
+        } catch (e) {}
+      }
+    }
+
+    let tvSafeMasterOut = null;
+    let tvSafeMasterCtx = null;
+
+    function getTvSafeOutput() {
+      if (!audioCtx) return null;
+      if (tvSafeMasterOut && tvSafeMasterCtx === audioCtx) {
+        return tvSafeMasterOut;
+      }
+      // Cadena anti-distorsión para TV/HDMI/Cast: evita saturación por picos > 0 dBFS y resonancias agudas
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 4200;
+      filter.Q.value = 0.7;
+
+      const compressor = audioCtx.createDynamicsCompressor();
+      compressor.threshold.value = -14;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 8;
+      compressor.attack.value = 0.003;
+      compressor.release.value = 0.15;
+
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.62;
+
+      filter.connect(compressor);
+      compressor.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      tvSafeMasterOut = filter;
+      tvSafeMasterCtx = audioCtx;
+      return tvSafeMasterOut;
+    }
+
+    function playWhistle(startTime) {
+      const out = getTvSafeOutput();
+      const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(2650, startTime);
+      osc.frequency.exponentialRampToValueAtTime(2950, startTime + 0.08);
+      osc.frequency.setValueAtTime(2880, startTime + 0.52);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(42, startTime);
+      lfoGain.gain.setValueAtTime(110, startTime);
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(0.45, startTime + 0.03);
+      gain.gain.setValueAtTime(0.42, startTime + 0.44);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.58);
+
+      osc.connect(gain);
+      gain.connect(out);
+
+      osc.start(startTime);
+      lfo.start(startTime);
+      osc.stop(startTime + 0.6);
+      lfo.stop(startTime + 0.6);
+    }
+
+    function playBoxingBell(startTime) {
+      const out = getTvSafeOutput();
+      const partials = [
+        { freq: 830, amp: 0.42, dur: 1.45 },
+        { freq: 1245, amp: 0.26, dur: 1.1 },
+        { freq: 1690, amp: 0.19, dur: 0.85 },
+        { freq: 2210, amp: 0.14, dur: 0.6 },
+        { freq: 3140, amp: 0.09, dur: 0.35 }
+      ];
+
+      const masterBellGain = audioCtx.createGain();
+      masterBellGain.gain.setValueAtTime(0.68, startTime);
+      masterBellGain.connect(out);
+
+      partials.forEach(p => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, startTime);
+        g.gain.setValueAtTime(0.001, startTime);
+        g.gain.linearRampToValueAtTime(p.amp, startTime + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0008, startTime + p.dur);
+        osc.connect(g);
+        g.connect(masterBellGain);
+        osc.start(startTime);
+        osc.stop(startTime + p.dur + 0.03);
+      });
+    }
+
+    function playSoundForPhase(phaseType) {
+      if (phaseType === 'prepare') return;
+      ensureAudioReady();
+      if (settings.bgWork) {
+        try {
+          const el = getKeepAliveAudioEl();
+          if (el.paused) el.play().catch(() => {});
+        } catch (e) {}
       }
 
-      if (cooldown > 0) list.push({ type: 'cooldown', label: 'Enfriamiento', duration: cooldown, cycle: cycles, set: sets, totalCycles: cycles, totalSets: sets });
-      return list;
-    }
-
-    function renderEditor() {
-      for (const k of Object.keys(MIN_VALS)) {
-        const el = document.getElementById(`val-${k}`);
-        if (el) el.textContent = TIME_KEYS.has(k) ? fmtMMSS(state[k]) : String(state[k]);
-      }
-      const dw = document.getElementById('desc-work');
-      const dr = document.getElementById('desc-rest');
-      dw.textContent = state.descWork ? state.descWork : 'Añadir descripción';
-      dr.textContent = state.descRest ? state.descRest : 'Añadir descripción';
-      dw.style.fontStyle = state.descWork ? 'normal' : 'italic';
-      dr.style.fontStyle = state.descRest ? 'normal' : 'italic';
-
-      const intervals = buildIntervals(state);
-      const totalSec = intervals.reduce((acc, it) => acc + it.duration, 0);
-      document.getElementById('top-summary').textContent = `${fmtTime(totalSec)} • ${intervals.length} ${intervals.length === 1 ? 'intervalo' : 'intervalos'}`;
-    }
-
-    function changeParam(key, delta) {
-      state[key] = clampParam(key, state[key] + delta);
-      saveData();
-      renderEditor();
-    }
-
-    function editParamValue(key) {
-      const slot = document.querySelector(`.param-value-slot[data-key="${key}"]`);
-      if (!slot || slot.querySelector('input')) return;
-      const oldBtn = slot.querySelector('.param-value-btn');
-      if (oldBtn) oldBtn.style.display = 'none';
-
-      let committed = false;
-      const cleanup = () => {
-        if (oldBtn) oldBtn.style.display = '';
-        wrap.remove();
+      const scheduleWebAudio = () => {
+        if (!audioCtx || audioCtx.state !== 'running') {
+          playHtmlFallback(phaseType);
+          return;
+        }
+        try {
+          const out = getTvSafeOutput();
+          const now = audioCtx.currentTime;
+          if (phaseType === 'work') {
+            playWhistle(now);
+          } else if (phaseType === 'rest' || phaseType === 'restSets' || phaseType === 'cooldown') {
+            playBoxingBell(now);
+          } else if (phaseType === 'countdown') {
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc1.type = 'triangle';
+            osc2.type = 'sine';
+            osc1.frequency.setValueAtTime(980, now);
+            osc2.frequency.setValueAtTime(1960, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.45, now + 0.012);
+            gain.gain.setValueAtTime(0.40, now + 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(out);
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + 0.23);
+            osc2.stop(now + 0.23);
+          } else if (phaseType === 'finish') {
+            playBoxingBell(now);
+            playBoxingBell(now + 0.38);
+            playBoxingBell(now + 0.76);
+          }
+        } catch (e) {
+          playHtmlFallback(phaseType);
+        }
       };
 
-      const wrap = document.createElement('div');
-      if (TIME_KEYS.has(key)) {
-        const cur = Math.max(0, Math.floor(state[key] || 0));
-        const initM = Math.floor(cur / 60);
-        const initS = cur % 60;
-        wrap.className = 'dual-time-editor';
-        const inpM = document.createElement('input');
-        inpM.type = 'number'; inpM.min = '0'; inpM.max = '999'; inpM.inputMode = 'numeric'; inpM.value = String(initM); inpM.setAttribute('aria-label', 'Minutos');
-        const sep = document.createElement('span'); sep.textContent = ':';
-        const inpS = document.createElement('input');
-        inpS.type = 'number'; inpS.min = '0'; inpS.max = '59'; inpS.inputMode = 'numeric'; inpS.value = String(initS).padStart(2, '0'); inpS.setAttribute('aria-label', 'Segundos');
-
-        const commit = () => {
-          if (committed) return;
-          committed = true;
-          const m = Math.max(0, parseInt(inpM.value, 10) || 0);
-          const s = Math.min(59, Math.max(0, parseInt(inpS.value, 10) || 0));
-          state[key] = clampParam(key, m * 60 + s);
-          saveData();
-          renderEditor();
-          cleanup();
-        };
-
-        [inpM, inpS].forEach((inp, idx) => {
-          inp.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') { e.preventDefault(); commit(); }
-            else if (e.key === 'Escape') { committed = true; cleanup(); }
-            else if (e.key === ':' && idx === 0) { e.preventDefault(); inpS.focus(); inpS.select(); }
-          });
-          inp.addEventListener('blur', () => {
-            setTimeout(() => { if (!committed && !wrap.contains(document.activeElement)) commit(); }, 0);
-          });
-        });
-
-        wrap.append(inpM, sep, inpS);
-        slot.appendChild(wrap);
-        inpM.focus(); inpM.select();
-      } else {
-        const min = MIN_VALS[key] ?? 1;
-        const inp = document.createElement('input');
-        inp.type = 'number'; inp.className = 'inline-num-input'; inp.min = String(min); inp.max = '999'; inp.value = String(state[key]);
-        const commit = () => {
-          if (committed) return;
-          committed = true;
-          const parsed = parseInt(inp.value, 10);
-          if (!isNaN(parsed)) { state[key] = clampParam(key, parsed); saveData(); renderEditor(); }
-          cleanup();
-        };
-        inp.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') commit();
-          else if (e.key === 'Escape') { committed = true; cleanup(); }
-        });
-        inp.addEventListener('blur', commit);
-        wrap.appendChild(inp);
-        slot.appendChild(wrap);
-        inp.focus(); inp.select();
-      }
-    }
-
-    function editDesc(which) {
-      const current = which === 'work' ? state.descWork : state.descRest;
-      const next = prompt(which === 'work' ? 'Descripción del intervalo de trabajo:' : 'Descripción del intervalo de descanso:', current);
-      if (next !== null) {
-        if (which === 'work') state.descWork = next.trim();
-        else state.descRest = next.trim();
-        saveData(); renderEditor();
-      }
-    }
-
-    document.querySelectorAll('.param-value-slot[data-key]').forEach(slot => {
-      const key = slot.dataset.key;
-      const btn = slot.querySelector('.param-value-btn');
-      if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); editParamValue(key); });
-    });
-
-    let holdTimeout = null, holdInterval = null, didHold = false;
-    document.querySelectorAll('.circle-btn').forEach(btn => {
-      const key = btn.dataset.key, delta = parseInt(btn.dataset.delta, 10);
-      const stopHold = () => { clearTimeout(holdTimeout); clearInterval(holdInterval); holdTimeout = null; holdInterval = null; };
-      const startHold = (e) => {
-        if (e.type === 'mousedown' && e.button !== 0) return;
-        e.preventDefault(); stopHold(); didHold = false; changeParam(key, delta);
-        holdTimeout = setTimeout(() => { didHold = true; holdInterval = setInterval(() => changeParam(key, delta), 85); }, 380);
-      };
-      btn.addEventListener('touchstart', startHold, { passive: false });
-      btn.addEventListener('mousedown', startHold);
-      btn.addEventListener('click', (e) => { if (didHold) { e.preventDefault(); didHold = false; } });
-      ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(ev => btn.addEventListener(ev, stopHold));
-    });
-
-    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-      if (confirm('¿Restablecer todos los valores a su mínimo?')) {
-        state = { ...DEFAULTS };
-        saveData(); renderEditor();
-      }
-    });
-
-    let currentTab = 'editor';
-    function switchTab(tab) {
-      currentTab = tab;
-      document.getElementById('tab-editor').classList.toggle('active', tab === 'editor');
-      document.getElementById('tab-saved').classList.toggle('active', tab === 'saved');
-      document.getElementById('view-editor').style.display = tab === 'editor' ? 'block' : 'none';
-      document.getElementById('view-saved').style.display = tab === 'saved' ? 'block' : 'none';
-      document.getElementById('btn-fab-add').style.display = tab === 'saved' ? 'flex' : 'none';
-      if (tab === 'saved') renderSavedWorkouts();
-    }
-    document.getElementById('tab-editor').addEventListener('click', () => switchTab('editor'));
-    document.getElementById('tab-saved').addEventListener('click', () => switchTab('saved'));
-
-    function workoutSummaryText(w) {
-      const parts = [];
-      const cycles = clampParam('cycles', w.cycles);
-      const sets = clampParam('sets', w.sets);
-      if (w.prepare > 0) parts.push(`Preparación ${fmtCompactTime(w.prepare)}`);
-      if (w.work > 0) parts.push(`Trabajo ${fmtCompactTime(w.work)}`);
-      if (w.rest > 0) parts.push(`Descanso ${fmtCompactTime(w.rest)}`);
-      parts.push(`Ciclos x${cycles}`);
-      parts.push(`Series x${sets}`);
-      if (w.restSets > 0) parts.push(`Descanso series ${fmtCompactTime(w.restSets)}`);
-      if (w.cooldown > 0) parts.push(`Enfriamiento ${fmtCompactTime(w.cooldown)}`);
-      return parts.join(', ');
-    }
-
-    function workoutTotalSeconds(w) {
-      return buildIntervals(w).reduce((acc, it) => acc + it.duration, 0);
-    }
-
-    function renderSavedWorkouts() {
-      const container = document.getElementById('view-saved');
-      if (!savedWorkouts.length) {
-        container.innerHTML = `<div class="saved-empty-hint">NO HAY ENTRENAMIENTOS GUARDADOS<br>PULSA + PARA AÑADIR UNO</div>`;
+      if (!audioCtx) {
+        playHtmlFallback(phaseType);
         return;
       }
-      container.innerHTML = savedWorkouts.map(w => {
-        const total = workoutTotalSeconds(w);
-        const notesHtml = w.notes ? `<div class="saved-card-notes">${escapeHtml(w.notes)}</div>` : '';
-        return `
-          <div class="saved-card" data-id="${w.id}">
-            <div class="saved-card-top">
-              <div class="saved-card-title">${escapeHtml(w.name)}</div>
-              <div class="saved-card-actions">
-                <button type="button" class="saved-play-btn" data-action="start" data-id="${w.id}" aria-label="Iniciar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-                <button type="button" class="saved-dots-btn" data-action="menu" data-id="${w.id}" aria-label="Opciones">•••</button>
-              </div>
+
+      if (audioCtx.state !== 'running') {
+        let settled = false;
+        // Si resume() tarda más de 90ms (típico tras desbloquear el móvil), disparar HTML5 WAV al instante
+        const fallbackTimer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            playHtmlFallback(phaseType);
+          }
+        }, 90);
+        audioCtx.resume().then(() => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(fallbackTimer);
+            scheduleWebAudio();
+          }
+        }).catch(() => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(fallbackTimer);
+            rebuildAudioContext();
+            playHtmlFallback(phaseType);
+          }
+        });
+      } else {
+        scheduleWebAudio();
+      }
+    }
+
+    /* ==========================================================================
+       3. GENERACIÓN DE SECUENCIA DE INTERVALOS
+       ========================================================================== */
+    function buildTimeline(cfg) {
+      const items = [];
+      const effCycles = Math.max(1, Number(cfg.cycles) || 1);
+      const effSets = Math.max(1, Number(cfg.sets) || 1);
+
+      if (cfg.prepare > 0) {
+        items.push({
+          type: 'prepare',
+          label: 'Preparación',
+          duration: cfg.prepare,
+          desc: '',
+          cycle: effCycles > 0 ? 1 : 0,
+          totalCycles: effCycles,
+          set: effSets > 0 ? 1 : 0,
+          totalSets: effSets
+        });
+      }
+
+      for (let s = 1; s <= effSets; s++) {
+        for (let c = 1; c <= effCycles; c++) {
+          if (cfg.work > 0) {
+            items.push({
+              type: 'work',
+              label: 'Trabajo',
+              duration: cfg.work,
+              desc: cfg.workDesc,
+              cycle: c,
+              totalCycles: effCycles,
+              set: s,
+              totalSets: effSets
+            });
+          }
+
+          const isLastCycleInSet = (c === effCycles);
+          const isLastSet = (s === effSets);
+          const isSingleCycleSingleSet = (effCycles === 1 && effSets === 1);
+
+          let addRest = cfg.rest > 0;
+          if (!isSingleCycleSingleSet) {
+            if (addRest && isLastCycleInSet && isLastSet && settings.skipLastRest) addRest = false;
+            if (addRest && isLastCycleInSet && !isLastSet && settings.skipSetRest && cfg.restSets > 0) addRest = false;
+          }
+
+          if (addRest) {
+            items.push({
+              type: 'rest',
+              label: 'Descanso',
+              duration: cfg.rest,
+              desc: cfg.restDesc,
+              cycle: c,
+              totalCycles: effCycles,
+              set: s,
+              totalSets: effSets
+            });
+          }
+        }
+
+        if (s < effSets && cfg.restSets > 0) {
+          items.push({
+            type: 'restSets',
+            label: 'Descanso entre series',
+            duration: cfg.restSets,
+            desc: '',
+            cycle: effCycles,
+            totalCycles: effCycles,
+            set: s,
+            totalSets: effSets
+          });
+        }
+      }
+
+      if (cfg.cooldown > 0) {
+        items.push({
+          type: 'cooldown',
+          label: 'Enfriamiento',
+          duration: cfg.cooldown,
+          desc: '',
+          cycle: effCycles,
+          totalCycles: effCycles,
+          set: effSets,
+          totalSets: effSets
+        });
+      }
+
+      return items;
+    }
+
+    function formatTime(sec, forceMS = false) {
+      const s = Math.max(0, Math.ceil(sec));
+      if (!forceMS && !settings.msFormat && s < 60) return `${s}`;
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    /* ==========================================================================
+       4. RENDERIZADO Y CONTROLES DE LA PANTALLA PRINCIPAL
+       ========================================================================== */
+    function updateSetupUI() {
+      ['prepare', 'work', 'rest', 'cycles', 'sets', 'restSets', 'cooldown'].forEach(key => {
+        const el = document.getElementById(`val-${key}`);
+        if (!el) return;
+        if (key === 'cycles' || key === 'sets') {
+          el.textContent = config[key];
+        } else {
+          el.textContent = formatTime(config[key]);
+        }
+      });
+
+      document.getElementById('desc-work').textContent = config.workDesc || 'Añadir descripción';
+      document.getElementById('desc-rest').textContent = config.restDesc || 'Añadir descripción';
+
+      const timeline = buildTimeline(config);
+      const totalSec = timeline.reduce((acc, item) => acc + item.duration, 0);
+      const effSets = Math.max(1, Number(config.sets) || 1);
+      const setsPart = effSets > 1 ? ` • ${effSets} series` : '';
+      document.getElementById('top-summary').textContent = `${formatMMSS(totalSec)} • ${timeline.length} intervalos${setsPart}`;
+    }
+
+    let holdTimeout = null;
+    let holdInterval = null;
+    function clearHoldTimers() {
+      if (holdTimeout) { clearTimeout(holdTimeout); holdTimeout = null; }
+      if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+    }
+
+    document.querySelectorAll('.circle-btn').forEach(btn => {
+      const applyStep = () => {
+        const key = btn.dataset.key;
+        const delta = parseInt(btn.dataset.delta, 10);
+        const minVal = (key === 'cycles' || key === 'sets') ? 1 : 0;
+        config[key] = Math.max(minVal, config[key] + delta);
+        updateSetupUI();
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        clearHoldTimers();
+        applyStep();
+        holdTimeout = setTimeout(() => {
+          holdInterval = setInterval(applyStep, 90);
+        }, 400);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => {
+        btn.addEventListener(ev, clearHoldTimers);
+      });
+    });
+
+    document.querySelectorAll('.param-value-slot').forEach(slot => {
+      slot.addEventListener('click', () => {
+        if (slot.querySelector('input')) return;
+        const key = slot.dataset.key;
+        const btn = slot.querySelector('.param-value-btn');
+        const isCountField = (key === 'cycles' || key === 'sets');
+
+        if (isCountField) {
+          const input = document.createElement('input');
+          input.type = 'number';
+          input.inputMode = 'numeric';
+          input.pattern = '[0-9]*';
+          input.min = '1';
+          input.max = '999';
+          input.className = 'inline-num-input';
+          input.value = String(Math.max(1, config[key]));
+          input.placeholder = '1';
+
+          let committed = false;
+          const commit = () => {
+            if (committed) return;
+            committed = true;
+            const parsed = parseInt(input.value, 10);
+            config[key] = isNaN(parsed) || parsed < 1 ? 1 : parsed;
+            slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${key}">${config[key]}</button>`;
+            updateSetupUI();
+          };
+
+          input.addEventListener('blur', commit);
+          input.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              input.blur();
+            }
+          });
+
+          btn.replaceWith(input);
+          input.focus();
+          input.select();
+        } else {
+          // Editor dual Minutos : Segundos para todos los tiempos
+          const totalSec = Math.max(0, Number(config[key]) || 0);
+          const initMins = Math.floor(totalSec / 60);
+          const initSecs = totalSec % 60;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'dual-time-editor';
+
+          const minInput = document.createElement('input');
+          minInput.type = 'number';
+          minInput.inputMode = 'numeric';
+          minInput.pattern = '[0-9]*';
+          minInput.min = '0';
+          minInput.max = '99';
+          minInput.placeholder = '00';
+          minInput.ariaLabel = 'Minutos';
+          minInput.value = initMins > 0 ? String(initMins) : '';
+
+          const sep = document.createElement('span');
+          sep.textContent = ':';
+
+          const secInput = document.createElement('input');
+          secInput.type = 'number';
+          secInput.inputMode = 'numeric';
+          secInput.pattern = '[0-9]*';
+          secInput.min = '0';
+          secInput.max = '59';
+          secInput.placeholder = '00';
+          secInput.ariaLabel = 'Segundos';
+          secInput.value = initSecs > 0 ? String(initSecs).padStart(2, '0') : '';
+
+          wrap.appendChild(minInput);
+          wrap.appendChild(sep);
+          wrap.appendChild(secInput);
+
+          let committed = false;
+          const commitDual = () => {
+            if (committed) return;
+            committed = true;
+            const m = Math.max(0, parseInt(minInput.value, 10) || 0);
+            const s = Math.max(0, parseInt(secInput.value, 10) || 0);
+            config[key] = (m * 60) + s;
+            slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${key}">${formatTime(config[key])}</button>`;
+            updateSetupUI();
+          };
+
+          const handleBlur = () => {
+            setTimeout(() => {
+              if (!wrap.contains(document.activeElement)) {
+                commitDual();
+              }
+            }, 30);
+          };
+
+          minInput.addEventListener('blur', handleBlur);
+          secInput.addEventListener('blur', handleBlur);
+          minInput.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ':') {
+              ev.preventDefault();
+              secInput.focus();
+              secInput.select();
+            }
+          });
+          secInput.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              secInput.blur();
+            }
+          });
+
+          btn.replaceWith(wrap);
+          secInput.focus();
+          secInput.select();
+        }
+      });
+    });
+
+    function editDesc(type) {
+      const current = type === 'work' ? config.workDesc : config.restDesc;
+      const text = prompt(`Descripción para ${type === 'work' ? 'Trabajo' : 'Descanso'}:`, current);
+      if (text !== null) {
+        if (type === 'work') config.workDesc = text.trim();
+        else config.restDesc = text.trim();
+        updateSetupUI();
+      }
+    }
+
+    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+      config = { ...ZERO_CONFIG };
+      updateSetupUI();
+    });
+
+    const tabEditor = document.getElementById('tab-editor');
+    const tabSaved = document.getElementById('tab-saved');
+    const viewEditor = document.getElementById('view-editor');
+    const viewSaved = document.getElementById('view-saved');
+    const fabAdd = document.getElementById('btn-fab-add');
+
+    tabEditor.addEventListener('click', () => {
+      tabEditor.classList.add('active');
+      tabSaved.classList.remove('active');
+      viewEditor.style.display = 'block';
+      viewSaved.style.display = 'none';
+      fabAdd.style.display = 'none';
+    });
+
+    tabSaved.addEventListener('click', () => {
+      tabSaved.classList.add('active');
+      tabEditor.classList.remove('active');
+      viewEditor.style.display = 'none';
+      viewSaved.style.display = 'block';
+      fabAdd.style.display = 'flex';
+      renderSavedWorkouts();
+    });
+
+    function renderSavedWorkouts() {
+      viewSaved.innerHTML = '';
+
+      if (savedWorkouts.length === 0) {
+        viewSaved.innerHTML = `
+          <div class="saved-empty-hint">
+            NO HAY ENTRENAMIENTOS GUARDADOS<br>PULSA + PARA GUARDAR UNO
+          </div>
+        `;
+        return;
+      }
+
+      savedWorkouts.forEach((w, idx) => {
+        const c = w.config;
+        const tl = buildTimeline(c);
+        const tot = tl.reduce((a, b) => a + b.duration, 0);
+
+        const effCyc = Math.max(1, Number(c.cycles) || 1);
+        const effSet = Math.max(1, Number(c.sets) || 1);
+        const card = document.createElement('div');
+        card.className = 'saved-card';
+        card.innerHTML = `
+          <div class="saved-card-top">
+            <div class="saved-card-title">${escapeHtml(w.name)}</div>
+            <div class="saved-card-actions">
+              <button type="button" class="saved-play-btn" aria-label="Iniciar entrenamiento">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </button>
+              <button type="button" class="saved-dots-btn" aria-label="Opciones">•••</button>
             </div>
-            <div class="saved-card-lines">
-              <div>${escapeHtml(workoutSummaryText(w))}</div>
-              <div class="saved-card-total">Total: ${fmtTime(total)}</div>
-              ${notesHtml}
-            </div>
-          </div>`;
-      }).join('');
+          </div>
+          <div class="saved-card-lines">
+            <div>Preparación: ${formatTime(c.prepare)} seg</div>
+            <div>Trabajo: ${formatTime(c.work)} seg</div>
+            <div>Descanso: ${formatTime(c.rest)} seg</div>
+            <div>Ciclos: ${effCyc}</div>
+            <div>Series: ${effSet}</div>
+            ${c.restSets > 0 ? `<div>Descanso entre series: ${formatTime(c.restSets)} seg</div>` : ''}
+            ${c.cooldown > 0 ? `<div>Enfriamiento: ${formatTime(c.cooldown)} seg</div>` : ''}
+            <div class="saved-card-total">Total: ${formatMMSS(tot)} • ${tl.length} intervalos</div>
+            ${w.notes ? `<div class="saved-card-notes">${escapeHtml(w.notes)}</div>` : ''}
+          </div>
+        `;
+
+        card.querySelector('.saved-play-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          config = { ...ZERO_CONFIG, ...c, cycles: effCyc, sets: effSet };
+          updateSetupUI();
+          startWorkout();
+        });
+
+        card.querySelector('.saved-dots-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openSavedOptions(idx);
+        });
+
+        viewSaved.appendChild(card);
+      });
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    let actionSheetWorkoutId = null, notesWorkoutId = null;
+    let selectedSavedIdx = -1;
+    const modalSavedActions = document.getElementById('modal-saved-actions');
 
-    function openSaveModal(existingId = null) {
-      editingWorkoutId = existingId;
-      const inp = document.getElementById('save-name-input');
-      if (existingId) {
-        const found = savedWorkouts.find(w => w.id === existingId);
-        inp.value = found ? found.name : '';
-      } else inp.value = '';
-      document.getElementById('modal-save').style.display = 'flex';
-      setTimeout(() => inp.focus(), 50);
+    function closeSavedActions() {
+      modalSavedActions.style.display = 'none';
+      selectedSavedIdx = -1;
     }
 
-    document.getElementById('btn-save-workout').addEventListener('click', () => openSaveModal(null));
-    document.getElementById('btn-fab-add').addEventListener('click', () => openSaveModal(null));
-    document.getElementById('btn-close-save').addEventListener('click', () => { document.getElementById('modal-save').style.display = 'none'; editingWorkoutId = null; });
+    function openSavedOptions(idx) {
+      const item = savedWorkouts[idx];
+      if (!item) return;
+      selectedSavedIdx = idx;
+      document.getElementById('action-sheet-title').textContent = item.name;
+      modalSavedActions.style.display = 'flex';
+    }
 
-    document.getElementById('btn-confirm-save').addEventListener('click', () => {
-      const name = document.getElementById('save-name-input').value.trim() || `Rutina ${savedWorkouts.length + 1}`;
-      if (editingWorkoutId) {
-        const idx = savedWorkouts.findIndex(w => w.id === editingWorkoutId);
-        if (idx !== -1) savedWorkouts[idx] = { ...savedWorkouts[idx], name, ...state };
-        editingWorkoutId = null;
+    modalSavedActions.addEventListener('click', (e) => {
+      if (e.target === modalSavedActions) closeSavedActions();
+    });
+    document.getElementById('act-cancel').addEventListener('click', closeSavedActions);
+
+    document.getElementById('act-edit').addEventListener('click', () => {
+      const item = savedWorkouts[selectedSavedIdx];
+      closeSavedActions();
+      if (!item) return;
+      config = {
+        ...ZERO_CONFIG,
+        ...item.config,
+        cycles: Math.max(1, Number(item.config.cycles) || 1),
+        sets: Math.max(1, Number(item.config.sets) || 1)
+      };
+      updateSetupUI();
+      tabEditor.click();
+    });
+
+    document.getElementById('act-preview').addEventListener('click', () => {
+      const item = savedWorkouts[selectedSavedIdx];
+      closeSavedActions();
+      if (!item) return;
+      openPreviewModal(item.config);
+    });
+
+    document.getElementById('act-notes').addEventListener('click', () => {
+      const idx = selectedSavedIdx;
+      const item = savedWorkouts[idx];
+      closeSavedActions();
+      if (!item) return;
+      const noteText = prompt(`Notas para "${item.name}":`, item.notes || '');
+      if (noteText !== null) {
+        savedWorkouts[idx].notes = noteText.trim();
+        localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
+        renderSavedWorkouts();
+      }
+    });
+
+    document.getElementById('act-copy').addEventListener('click', () => {
+      const item = savedWorkouts[selectedSavedIdx];
+      closeSavedActions();
+      if (!item) return;
+      const copyItem = {
+        name: `${item.name} (Copia)`,
+        config: { ...item.config },
+        notes: item.notes || ''
+      };
+      savedWorkouts.unshift(copyItem);
+      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
+      renderSavedWorkouts();
+    });
+
+    document.getElementById('act-delete').addEventListener('click', () => {
+      const idx = selectedSavedIdx;
+      closeSavedActions();
+      if (idx < 0 || idx >= savedWorkouts.length) return;
+      savedWorkouts.splice(idx, 1);
+      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
+      renderSavedWorkouts();
+    });
+
+    function triggerSaveCurrentWorkout() {
+      const rawName = prompt('Nombre del entrenamiento:', `Entrenamiento ${savedWorkouts.length + 1}`);
+      if (!rawName || !rawName.trim()) return;
+      const cleanName = rawName.trim();
+      const existingIdx = savedWorkouts.findIndex(w => w.name.toLowerCase() === cleanName.toLowerCase());
+
+      if (existingIdx !== -1) {
+        const overwrite = confirm(`Ya existe un entrenamiento llamado "${savedWorkouts[existingIdx].name}". ¿Deseas sobreescribirlo?`);
+        if (!overwrite) return;
+        savedWorkouts[existingIdx] = {
+          ...savedWorkouts[existingIdx],
+          name: cleanName,
+          config: { ...config }
+        };
       } else {
-        savedWorkouts.unshift({ id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name, notes: '', ...state });
+        savedWorkouts.unshift({ name: cleanName, config: { ...config }, notes: '' });
       }
-      saveData();
-      document.getElementById('modal-save').style.display = 'none';
-      if (currentTab === 'saved') renderSavedWorkouts();
-      else alert(`"${name}" guardado en Entrenamientos.`);
-    });
 
-    function openSavedActionSheet(id) {
-      if (!savedWorkouts.find(w => w.id === id)) return;
-      actionSheetWorkoutId = id;
-      document.getElementById('modal-saved-actions').style.display = 'flex';
-    }
-    function closeSavedActionSheet() {
-      document.getElementById('modal-saved-actions').style.display = 'none';
-      actionSheetWorkoutId = null;
+      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
+      if (viewSaved.style.display === 'block') {
+        renderSavedWorkouts();
+      } else {
+        alert('¡Entrenamiento guardado!');
+      }
     }
 
-    document.getElementById('view-saved').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const id = btn.dataset.id;
-      if (btn.dataset.action === 'start') {
-        const w = savedWorkouts.find(item => item.id === id);
-        if (w) { state = sanitizeState(w); saveData(); renderEditor(); startWorkout(); }
-      } else if (btn.dataset.action === 'menu') openSavedActionSheet(id);
-    });
+    document.getElementById('btn-save-workout').addEventListener('click', triggerSaveCurrentWorkout);
+    fabAdd.addEventListener('click', triggerSaveCurrentWorkout);
 
-    document.getElementById('act-saved-cancel').addEventListener('click', closeSavedActionSheet);
-    document.getElementById('modal-saved-actions').addEventListener('click', (e) => { if (e.target.id === 'modal-saved-actions') closeSavedActionSheet(); });
+    /* ==========================================================================
+       5. MODAL VISTA PREVIA
+       ========================================================================== */
+    function openPreviewModal(targetCfg) {
+      const tl = buildTimeline(targetCfg);
+      const totalSec = tl.reduce((a, b) => a + b.duration, 0);
 
-    document.getElementById('act-saved-start').addEventListener('click', () => {
-      const id = actionSheetWorkoutId; closeSavedActionSheet();
-      const w = savedWorkouts.find(item => item.id === id);
-      if (w) { state = sanitizeState(w); saveData(); renderEditor(); startWorkout(); }
-    });
+      const prepSec = tl.filter(i => i.type === 'prepare').reduce((a, b) => a + b.duration, 0);
+      const prepCnt = tl.filter(i => i.type === 'prepare').length;
+      const workSec = tl.filter(i => i.type === 'work').reduce((a, b) => a + b.duration, 0);
+      const workCnt = tl.filter(i => i.type === 'work').length;
+      const restSec = tl.filter(i => i.type === 'rest').reduce((a, b) => a + b.duration, 0);
+      const restCnt = tl.filter(i => i.type === 'rest').length;
+      const coolSec = tl.filter(i => i.type === 'cooldown').reduce((a, b) => a + b.duration, 0);
+      const coolCnt = tl.filter(i => i.type === 'cooldown').length;
 
-    document.getElementById('act-saved-notes').addEventListener('click', () => {
-      const id = actionSheetWorkoutId; closeSavedActionSheet();
-      const w = savedWorkouts.find(item => item.id === id);
-      if (!w) return;
-      notesWorkoutId = id;
-      document.getElementById('notes-workout-title').textContent = w.name;
-      document.getElementById('saved-notes-textarea').value = w.notes || '';
-      document.getElementById('modal-saved-notes').style.display = 'flex';
-      setTimeout(() => document.getElementById('saved-notes-textarea').focus(), 50);
-    });
+      let html = `
+        <svg class="halo-preview-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
+        <div class="pv-header-stats">
+          <div><strong>Total:</strong> ${totalSec} seg • ${tl.length} intervalos</div>
+          ${prepCnt ? `<div>Preparación: ${prepSec} seg • ${prepCnt} intervalo</div>` : ''}
+          ${workCnt ? `<div>Trabajo: ${workSec} seg • ${workCnt} intervalos</div>` : ''}
+          ${restCnt ? `<div>Descanso: ${restSec} seg • ${restCnt} intervalo${restCnt > 1 ? 's' : ''}</div>` : ''}
+          ${coolCnt ? `<div>Enfriamiento: ${coolSec} seg • ${coolCnt} intervalo</div>` : ''}
+        </div>
+      `;
 
-    document.getElementById('btn-close-notes').addEventListener('click', () => { document.getElementById('modal-saved-notes').style.display = 'none'; notesWorkoutId = null; });
-    document.getElementById('btn-save-notes').addEventListener('click', () => {
-      if (!notesWorkoutId) return;
-      const idx = savedWorkouts.findIndex(item => item.id === notesWorkoutId);
-      if (idx !== -1) { savedWorkouts[idx].notes = document.getElementById('saved-notes-textarea').value; saveData(); renderSavedWorkouts(); }
-      document.getElementById('modal-saved-notes').style.display = 'none';
-      notesWorkoutId = null;
-    });
+      let remaining = totalSec;
+      let lastKey = '';
 
-    document.getElementById('act-saved-edit').addEventListener('click', () => {
-      const id = actionSheetWorkoutId; closeSavedActionSheet();
-      const w = savedWorkouts.find(item => item.id === id);
-      if (w) { state = sanitizeState(w); saveData(); renderEditor(); switchTab('editor'); }
-    });
-
-    document.getElementById('act-saved-rename').addEventListener('click', () => {
-      const id = actionSheetWorkoutId; closeSavedActionSheet();
-      const idx = savedWorkouts.findIndex(item => item.id === id);
-      if (idx === -1) return;
-      const next = prompt('Nuevo nombre del entrenamiento:', savedWorkouts[idx].name);
-      if (next !== null && next.trim()) { savedWorkouts[idx].name = next.trim(); saveData(); renderSavedWorkouts(); }
-    });
-
-    document.getElementById('act-saved-duplicate').addEventListener('click', () => {
-      const id = actionSheetWorkoutId; closeSavedActionSheet();
-      const w = savedWorkouts.find(item => item.id === id);
-      if (!w) return;
-      savedWorkouts.unshift({ ...w, id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: `${w.name} (copia)` });
-      saveData(); renderSavedWorkouts();
-    });
-
-    document.getElementById('act-saved-delete').addEventListener('click', () => {
-      const id = actionSheetWorkoutId; closeSavedActionSheet();
-      const w = savedWorkouts.find(item => item.id === id);
-      if (!w) return;
-      if (confirm(`¿Eliminar "${w.name}"?`)) {
-        savedWorkouts = savedWorkouts.filter(item => item.id !== id);
-        saveData(); renderSavedWorkouts();
-      }
-    });
-
-    const LOGO_PREVIEW_SVG = `<svg class="halo-preview-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>`;
-
-    document.getElementById('btn-preview').addEventListener('click', () => {
-      const intervals = buildIntervals(state);
-      const totalSec = intervals.reduce((a, b) => a + b.duration, 0);
-      let html = `${LOGO_PREVIEW_SVG}<div class="pv-header-stats"><div>Tiempo total: ${fmtTime(totalSec)}</div><div>Intervalos: ${intervals.length}</div></div>`;
-      if (!intervals.length) html += `<p style="color:#666;">No hay intervalos configurados todavía.</p>`;
-      else {
-        const cycles = clampParam('cycles', state.cycles);
-        const sets = clampParam('sets', state.sets);
-        let idx = 0;
-        if (state.prepare > 0 && intervals[idx]?.type === 'prepare') { html += `<div class="pv-orange">Preparación (${fmtCompactTime(state.prepare)})</div>`; idx++; }
-        for (let s = 1; s <= sets; s++) {
-          html += `<div class="pv-cycle">Serie ${s} de ${sets} (${cycles} ${cycles === 1 ? 'ciclo' : 'ciclos'})</div>`;
-          for (let c = 1; c <= cycles; c++) {
-            if (state.work > 0 && intervals[idx]?.type === 'work') { html += `<div class="pv-green">${escapeHtml(state.descWork || 'Trabajo')} (${fmtCompactTime(state.work)})</div>`; idx++; }
-            if (intervals[idx]?.type === 'rest') { html += `<div class="pv-blue">${escapeHtml(state.descRest || 'Descanso')} (${fmtCompactTime(state.rest)})</div>`; idx++; }
-          }
-          if (state.restSets > 0 && s < sets && intervals[idx]?.type === 'restSets') { html += `<div class="pv-blue">Descanso entre series (${fmtCompactTime(state.restSets)})</div>`; idx++; }
+      tl.forEach((item, index) => {
+        const key = `${item.set}-${item.cycle}`;
+        if ((item.type === 'work' || item.type === 'rest') && key !== lastKey) {
+          html += `<div class="pv-cycle">${config.sets > 1 ? `Serie ${item.set} • ` : ''}Ciclo: ${item.cycle}</div>`;
+          lastKey = key;
         }
-        if (state.cooldown > 0 && intervals[idx]?.type === 'cooldown') html += `<div class="pv-blue">Enfriamiento (${fmtCompactTime(state.cooldown)})</div>`;
-        html += `<div class="pv-finish">Fin</div><div class="pv-hint">Pulsa en cualquier intervalo durante el entrenamiento para saltar directamente a él.</div>`;
-      }
+        const colorClass =
+          item.type === 'prepare' ? 'pv-orange' :
+          item.type === 'work' ? 'pv-green' : 'pv-blue';
+        html += `<div class="${colorClass}">${index + 1}. ${item.label.toUpperCase()}: ${item.duration} • ${formatMMSS(remaining)}</div>`;
+        remaining -= item.duration;
+      });
+
+      html += `<div class="pv-finish">FIN • 00:00</div>`;
+      html += `<div class="pv-hint">Si deseas configurar intervalos de forma individual, guarda tu rutina y ajusta los tiempos a tu medida.</div>`;
+
       document.getElementById('preview-content').innerHTML = html;
       document.getElementById('modal-preview').style.display = 'flex';
-    });
-    document.getElementById('btn-close-preview').addEventListener('click', () => { document.getElementById('modal-preview').style.display = 'none'; });
-
-    function syncSettingsUI() {
-      document.getElementById('opt-autostart').checked = settings.autoStart;
-      document.getElementById('opt-skip-last-rest').checked = settings.skipLastRest;
-      document.getElementById('opt-sound-beep').checked = settings.soundBeep;
-      document.getElementById('opt-sound-horn').checked = settings.soundHorn;
-      document.getElementById('opt-sound-half').checked = settings.soundHalf;
     }
 
-    document.getElementById('btn-open-settings').addEventListener('click', () => { syncSettingsUI(); document.getElementById('modal-settings').style.display = 'flex'; });
-    document.getElementById('btn-close-settings').addEventListener('click', () => { document.getElementById('modal-settings').style.display = 'none'; });
-
-    [
-      ['opt-autostart', 'autoStart'],
-      ['opt-skip-last-rest', 'skipLastRest'],
-      ['opt-sound-beep', 'soundBeep'],
-      ['opt-sound-horn', 'soundHorn'],
-      ['opt-sound-half', 'soundHalf']
-    ].forEach(([id, prop]) => {
-      document.getElementById(id).addEventListener('change', (e) => {
-        settings[prop] = e.target.checked;
-        saveData();
-        if (prop === 'skipLastRest') renderEditor();
-      });
+    document.getElementById('btn-preview').addEventListener('click', () => {
+      openPreviewModal(config);
     });
 
-    document.querySelectorAll('.modal-backdrop').forEach(bd => {
-      bd.addEventListener('click', (e) => {
-        if (e.target === bd && bd.id !== 'modal-saved-actions') {
-          bd.style.display = 'none';
-          if (bd.id === 'modal-save') editingWorkoutId = null;
-          if (bd.id === 'modal-saved-notes') notesWorkoutId = null;
+    document.getElementById('btn-close-preview').addEventListener('click', () => {
+      document.getElementById('modal-preview').style.display = 'none';
+    });
+
+    /* ==========================================================================
+       6. MOTOR DEL TEMPORIZADOR (SIN BLOQUEOS + AUDIO EN SEGUNDO PLANO)
+       ========================================================================== */
+    let activeTimeline = [];
+    let currentIndex = 0;
+    let isRunning = false;
+    let intervalEndTime = 0;
+    let pausedRemainingMs = 0;
+    let lastBeepSecond = -1;
+    let lastRenderedSecond = -1;
+    let lastHighlightedIndex = -1;
+    let wakeLockSentinel = null;
+    let rafId = null;
+
+    const workerBlob = new Blob([`
+      let timer = null;
+      self.onmessage = function(e) {
+        if (e.data === 'start') {
+          if (timer) clearInterval(timer);
+          timer = setInterval(() => self.postMessage('tick'), 150);
+        } else if (e.data === 'stop') {
+          if (timer) { clearInterval(timer); timer = null; }
+        }
+      };
+    `], { type: 'application/javascript' });
+    const bgWorker = new Worker(URL.createObjectURL(workerBlob));
+
+    async function requestWakeLock() {
+      if (settings.wakeLock && 'wakeLock' in navigator && !wakeLockSentinel) {
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+          });
+        } catch (e) {}
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        try { wakeLockSentinel.release(); } catch (e) {}
+        wakeLockSentinel = null;
+      }
+    }
+
+    function buildQueueDOM() {
+      const queueEl = document.getElementById('intervals-queue-list');
+      queueEl.innerHTML = '';
+
+      activeTimeline.forEach((it, idx) => {
+        const div = document.createElement('div');
+        div.className = 'queue-item';
+        div.dataset.idx = idx;
+        div.textContent = `${idx + 1}. ${it.label}: ${it.duration}`;
+        queueEl.appendChild(div);
+      });
+
+      const finDiv = document.createElement('div');
+      finDiv.className = 'queue-item finish-row';
+      finDiv.dataset.finish = 'true';
+      finDiv.textContent = 'FIN';
+      queueEl.appendChild(finDiv);
+
+      lastHighlightedIndex = null;
+      updateQueueHighlight(true);
+    }
+
+    // Selección manual desde el listado: NO reproduce el silbato/campana de inicio de fase
+    document.getElementById('intervals-queue-list').addEventListener('click', (e) => {
+      const row = e.target.closest('.queue-item');
+      if (!row) return;
+      if (row.dataset.finish === 'true') {
+        finishWorkout();
+        updateQueueHighlight(true);
+        return;
+      }
+      const idx = parseInt(row.dataset.idx, 10);
+      if (!isNaN(idx)) {
+        jumpToInterval(idx, false);
+      }
+    });
+
+    function updateQueueHighlight(scrollIntoView = false) {
+      const targetKey = currentIndex >= activeTimeline.length ? 'finish' : String(currentIndex);
+      if (lastHighlightedIndex === targetKey) return;
+      const queueEl = document.getElementById('intervals-queue-list');
+      const rows = queueEl.querySelectorAll('.queue-item');
+
+      rows.forEach((row) => {
+        const isMatch =
+          (targetKey === 'finish' && row.dataset.finish === 'true') ||
+          (targetKey !== 'finish' && row.dataset.idx === targetKey);
+        if (isMatch) {
+          row.classList.add('active');
+          if (scrollIntoView && queueEl) {
+            const rowTop = row.offsetTop - queueEl.offsetTop;
+            const rowBottom = rowTop + row.offsetHeight;
+            if (rowTop < queueEl.scrollTop) {
+              queueEl.scrollTop = rowTop;
+            } else if (rowBottom > queueEl.scrollTop + queueEl.clientHeight) {
+              queueEl.scrollTop = rowBottom - queueEl.clientHeight;
+            }
+          }
+        } else {
+          row.classList.remove('active');
         }
       });
-    });
-
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-      return audioCtx;
+      lastHighlightedIndex = targetKey;
     }
 
-    function playTone(freq, durationSec, type = 'sine', gainVal = 0.25, delaySec = 0) {
-      const ctx = getAudioCtx(); if (!ctx) return;
-      const now = ctx.currentTime + delaySec;
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = type; osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + durationSec + 0.02);
+    let resizeDebounce = null;
+
+    function resetViewportScrollOffsets() {
+      if (window.scrollY !== 0 || window.scrollX !== 0) {
+        window.scrollTo(0, 0);
+      }
+      if (document.documentElement.scrollTop !== 0) {
+        document.documentElement.scrollTop = 0;
+      }
+      if (document.body.scrollTop !== 0) {
+        document.body.scrollTop = 0;
+      }
+      const setupScreen = document.getElementById('screen-setup');
+      if (setupScreen && setupScreen.scrollTop !== 0) {
+        setupScreen.scrollTop = 0;
+      }
+      const settingsSheet = document.querySelector('.settings-sheet');
+      if (settingsSheet && settingsSheet.scrollTop !== 0) {
+        settingsSheet.scrollTop = 0;
+      }
     }
 
-    function playBeep() { if (settings.soundBeep) playTone(880, 0.14, 'sine', 0.28); }
-    function playHalfBeep() { if (settings.soundHalf) playTone(660, 0.16, 'triangle', 0.24); }
-    function playPhaseChangeSound(isFinish = false) {
-      if (!settings.soundHorn) return;
-      if (isFinish) { playTone(523.25, 0.18, 'triangle', 0.3, 0); playTone(659.25, 0.18, 'triangle', 0.3, 0.16); playTone(783.99, 0.42, 'triangle', 0.34, 0.32); }
-      else { playTone(587.33, 0.16, 'triangle', 0.28, 0); playTone(880, 0.26, 'triangle', 0.32, 0.14); }
-    }
+    function syncOrientationLayout() {
+      clearHoldTimers();
+      resetViewportScrollOffsets();
 
-    let wakeLock = null;
-    async function requestWakeLock() { try { if ('wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
-    async function releaseWakeLock() { try { if (wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (e) {} }
-
-    let timerIntervals = [], currentIdx = 0, remainingSec = 0, totalWorkoutSec = 0, elapsedBeforeCurrent = 0;
-    let isPaused = false, isFinished = false, tickHandle = null, lastTickTimestamp = null;
-    let lastBeepedSecond = null, halfBeepPlayedForCurrent = false, queueAutoScrollTimer = null;
-
-    function syncQueuePosition() {
+      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
       const queueList = document.getElementById('intervals-queue-list');
       const portraitSlot = document.getElementById('portrait-queue-slot');
       const landscapeSlot = document.getElementById('landscape-queue-slot');
-      if (!queueList || !portraitSlot || !landscapeSlot) return;
-      const isLandscape = window.matchMedia('(orientation: landscape)').matches;
-      const targetSlot = isLandscape ? landscapeSlot : portraitSlot;
-      if (queueList.parentElement !== targetSlot) targetSlot.appendChild(queueList);
-    }
-    window.addEventListener('orientationchange', () => setTimeout(syncQueuePosition, 60));
-    window.addEventListener('resize', syncQueuePosition);
+      const timerScreen = document.getElementById('screen-timer');
 
-    function startWorkout() {
-      const list = buildIntervals(state);
-      if (!list.length) { alert('Configura al menos un intervalo mayor que 0 para empezar.'); return; }
-      getAudioCtx(); requestWakeLock();
-      timerIntervals = list;
-      totalWorkoutSec = list.reduce((a, b) => a + b.duration, 0);
-      isFinished = false; isPaused = !settings.autoStart;
-      document.getElementById('screen-setup').style.display = 'none';
-      document.getElementById('screen-timer').style.display = 'flex';
-      syncQueuePosition(); renderQueueList(); jumpToInterval(0, true);
-      if (!isPaused) startTickLoop(); else stopTickLoop();
-    }
+      if (isLandscape) {
+        if (queueList.parentElement !== landscapeSlot) landscapeSlot.appendChild(queueList);
+      } else {
+        if (queueList.parentElement !== portraitSlot) portraitSlot.appendChild(queueList);
+      }
 
-    function exitTimer() {
-      stopTickLoop(); releaseWakeLock(); isFinished = false;
-      document.getElementById('screen-timer').style.display = 'none';
-      document.getElementById('screen-setup').style.display = 'flex';
-      renderEditor();
-    }
-
-    function jumpToInterval(idx, isInitial = false) {
-      if (idx < 0) idx = 0;
-      if (idx >= timerIntervals.length) { finishWorkout(); return; }
-      currentIdx = idx;
-      const item = timerIntervals[currentIdx];
-      remainingSec = item.duration;
-      elapsedBeforeCurrent = timerIntervals.slice(0, currentIdx).reduce((a, b) => a + b.duration, 0);
-      lastTickTimestamp = performance.now();
-      lastBeepedSecond = null; halfBeepPlayedForCurrent = false; isFinished = false;
-      if (!isInitial) playPhaseChangeSound(false);
-      updateTimerUI();
-    }
-
-    function finishWorkout() {
-      stopTickLoop(); releaseWakeLock(); isFinished = true; isPaused = false;
-      playPhaseChangeSound(true);
-      document.getElementById('timer-header-sub').textContent = 'COMPLETADO';
-      document.getElementById('timer-phase-label').textContent = 'COMPLETADO';
-      const secEl = document.getElementById('timer-seconds');
-      secEl.textContent = '0'; secEl.style.color = 'var(--halo-green)';
-      const remEl = document.getElementById('timer-above-progress-clock');
-      if (remEl) remEl.textContent = '00:00';
-      document.getElementById('timer-progress-bar').style.width = '100%';
-      updatePauseIcon(); highlightActiveQueueItem(-1);
-    }
-
-    function togglePauseResume() {
-      if (isFinished) { startWorkout(); return; }
-      getAudioCtx(); isPaused = !isPaused; updatePauseIcon();
-      if (!isPaused) { requestWakeLock(); lastTickTimestamp = performance.now(); startTickLoop(); }
-      else { stopTickLoop(); releaseWakeLock(); }
-    }
-
-    function updatePauseIcon() {
-      document.getElementById('icon-pause').style.display = isPaused ? 'none' : 'block';
-      document.getElementById('icon-play').style.display = isPaused ? 'block' : 'none';
-    }
-
-    function startTickLoop() {
-      stopTickLoop(); lastTickTimestamp = performance.now();
-      tickHandle = setInterval(() => {
-        if (isPaused || isFinished) return;
-        const now = performance.now();
-        const dt = (now - lastTickTimestamp) / 1000;
-        lastTickTimestamp = now;
-        remainingSec -= dt;
-
-        const curItem = timerIntervals[currentIdx];
-        if (curItem && !halfBeepPlayedForCurrent && curItem.duration >= 6) {
-          const halfPoint = curItem.duration / 2;
-          if (remainingSec <= halfPoint && remainingSec > halfPoint - 1.2) { halfBeepPlayedForCurrent = true; playHalfBeep(); }
-        }
-
-        const ceilSec = Math.ceil(remainingSec);
-        if (ceilSec <= 3 && ceilSec >= 1 && ceilSec !== lastBeepedSecond) { lastBeepedSecond = ceilSec; playBeep(); }
-
-        if (remainingSec <= 0) {
-          if (currentIdx + 1 < timerIntervals.length) jumpToInterval(currentIdx + 1, false);
-          else { remainingSec = 0; updateTimerUI(); finishWorkout(); }
-          return;
-        }
-        updateTimerUI();
-      }, 100);
-    }
-
-    function stopTickLoop() { if (tickHandle) { clearInterval(tickHandle); tickHandle = null; } }
-
-    function updateTimerUI() {
-      const item = timerIntervals[currentIdx]; if (!item) return;
-      const displaySec = Math.max(0, Math.ceil(remainingSec));
-      const secEl = document.getElementById('timer-seconds');
-      secEl.textContent = String(displaySec);
-      secEl.style.color = (displaySec <= 3 && displaySec > 0) ? 'var(--num-countdown)' : 'var(--num-work)';
-
-      document.getElementById('timer-phase-label').textContent = item.label.toUpperCase();
-      document.getElementById('timer-header-sub').textContent = `${item.label} • Serie ${item.set}/${item.totalSets}`;
-
-      const totalElapsed = Math.min(totalWorkoutSec, elapsedBeforeCurrent + (item.duration - remainingSec));
-      const remTotalSec = Math.max(0, Math.ceil(totalWorkoutSec - totalElapsed));
-      const remEl = document.getElementById('timer-above-progress-clock');
-      if (remEl) remEl.textContent = fmtMMSS(remTotalSec);
-
-      const pct = totalWorkoutSec > 0 ? Math.min(100, Math.max(0, (totalElapsed / totalWorkoutSec) * 100)) : 0;
-      document.getElementById('timer-progress-bar').style.width = `${pct.toFixed(2)}%`;
-
-      const cycleText = `${item.cycle}/${item.totalCycles}`;
-      const indEl = document.getElementById('timer-cycle-indicator');
-      indEl.innerHTML = item.totalSets > 1
-        ? `<span>${cycleText}</span><span class="cycle-dot" aria-hidden="true"></span><span>${item.set}/${item.totalSets}</span>`
-        : `<span>${cycleText}</span>`;
-
-      updatePauseIcon(); highlightActiveQueueItem(currentIdx);
-    }
-
-    function renderQueueList() {
-      const listEl = document.getElementById('intervals-queue-list');
-      let html = timerIntervals.map((it, idx) => `<div class="queue-item" data-idx="${idx}">${escapeHtml(it.label)} (${fmtCompactTime(it.duration)})</div>`).join('');
-      html += `<div class="queue-item finish-row" data-finish="true">Fin</div>`;
-      listEl.innerHTML = html;
-      listEl.querySelectorAll('.queue-item[data-idx]').forEach(el => {
-        el.addEventListener('click', () => { getAudioCtx(); jumpToInterval(parseInt(el.dataset.idx, 10), false); if (isPaused) { isPaused = false; updatePauseIcon(); startTickLoop(); } });
-      });
-      const finEl = listEl.querySelector('.queue-item.finish-row');
-      if (finEl) finEl.addEventListener('click', () => { getAudioCtx(); finishWorkout(); });
-    }
-
-    function highlightActiveQueueItem(activeIdx) {
-      const listEl = document.getElementById('intervals-queue-list');
-      const items = listEl.querySelectorAll('.queue-item');
-      items.forEach(el => el.classList.remove('active'));
-      if (activeIdx >= 0 && items[activeIdx]) {
-        const target = items[activeIdx];
-        target.classList.add('active');
-        if (queueAutoScrollTimer) clearTimeout(queueAutoScrollTimer);
-        queueAutoScrollTimer = setTimeout(() => {
-          const desiredTop = target.offsetTop - (listEl.clientHeight / 2) + (target.clientHeight / 2);
-          listEl.scrollTo({ top: Math.max(0, desiredTop), behavior: 'smooth' });
-        }, 120);
-      } else if (isFinished && items.length) {
-        const finRow = items[items.length - 1];
-        finRow.classList.add('active');
-        listEl.scrollTo({ top: listEl.scrollHeight, behavior: 'smooth' });
+      if (activeTimeline.length > 0 && timerScreen && timerScreen.style.display !== 'none') {
+        timerScreen.style.pointerEvents = 'auto';
+        queueList.scrollTop = 0;
+        buildQueueDOM();
+        lastRenderedSecond = -1;
+        renderTimerUI(true);
       }
     }
 
-    document.getElementById('btn-start').addEventListener('click', startWorkout);
-    document.getElementById('btn-exit-timer').addEventListener('click', exitTimer);
-    document.getElementById('btn-pause-resume').addEventListener('click', togglePauseResume);
-    document.getElementById('btn-prev-interval').addEventListener('click', () => { getAudioCtx(); if (isFinished) { jumpToInterval(Math.max(0, timerIntervals.length - 1), false); if (!isPaused) startTickLoop(); } else jumpToInterval(Math.max(0, currentIdx - 1), false); });
-    document.getElementById('btn-next-interval').addEventListener('click', () => { getAudioCtx(); if (isFinished) return; if (currentIdx + 1 < timerIntervals.length) jumpToInterval(currentIdx + 1, false); else finishWorkout(); });
+    window.addEventListener('resize', () => {
+      resetViewportScrollOffsets();
+      clearTimeout(resizeDebounce);
+      resizeDebounce = setTimeout(syncOrientationLayout, 120);
+    });
 
-    loadData();
-    renderEditor();
-    syncSettingsUI();
+    window.addEventListener('orientationchange', () => {
+      resetViewportScrollOffsets();
+      clearTimeout(resizeDebounce);
+      resizeDebounce = setTimeout(syncOrientationLayout, 150);
+    });
+
+    function jumpToInterval(idx, playPhaseSound = false) {
+      if (!activeTimeline || activeTimeline.length === 0) return;
+      if (idx < 0) idx = 0;
+      if (idx >= activeTimeline.length) idx = activeTimeline.length - 1;
+
+      currentIndex = idx;
+      lastBeepSecond = -1;
+      lastRenderedSecond = -1;
+      lastHighlightedIndex = -1;
+      const durMs = activeTimeline[currentIndex].duration * 1000;
+
+      if (isRunning) {
+        intervalEndTime = Date.now() + durMs;
+        if (!rafId && !document.hidden) {
+          startAnimationLoop();
+        }
+      } else {
+        pausedRemainingMs = durMs;
+        document.getElementById('icon-pause').style.display = 'none';
+        document.getElementById('icon-play').style.display = 'block';
+      }
+
+      if (playPhaseSound) {
+        playSoundForPhase(activeTimeline[currentIndex].type);
+      }
+      updateQueueHighlight(true);
+      renderTimerUI(true);
+    }
+
+    function startWorkout() {
+      activeTimeline = buildTimeline(config);
+      if (activeTimeline.length === 0) return;
+
+      startKeepAliveAudio();
+      requestWakeLock();
+
+      currentIndex = 0;
+      isRunning = true;
+      lastBeepSecond = -1;
+      lastRenderedSecond = -1;
+      intervalEndTime = Date.now() + activeTimeline[0].duration * 1000;
+
+      document.getElementById('screen-setup').style.display = 'none';
+      document.getElementById('screen-timer').style.display = 'flex';
+      document.getElementById('icon-pause').style.display = 'block';
+      document.getElementById('icon-play').style.display = 'none';
+
+      syncOrientationLayout();
+      if (activeTimeline[0].type !== 'prepare') {
+        playSoundForPhase(activeTimeline[0].type);
+      }
+      bgWorker.postMessage('start');
+      startAnimationLoop();
+    }
+
+    function getRemainingWorkoutSeconds(currentIntervalRemSec) {
+      let total = currentIntervalRemSec;
+      for (let i = currentIndex + 1; i < activeTimeline.length; i++) {
+        total += activeTimeline[i].duration;
+      }
+      return total;
+    }
+
+    function getTotalWorkoutDuration() {
+      return activeTimeline.reduce((a, b) => a + b.duration, 0);
+    }
+
+    function renderTimerUI(forceFullUpdate = false) {
+      if (currentIndex >= activeTimeline.length) return;
+      const item = activeTimeline[currentIndex];
+      const remMs = isRunning ? Math.max(0, intervalEndTime - Date.now()) : pausedRemainingMs;
+      const remSec = Math.ceil(remMs / 1000);
+
+      const totalDur = getTotalWorkoutDuration();
+      const elapsedTotal = Math.max(0, totalDur - getRemainingWorkoutSeconds(remMs / 1000));
+      const pct = totalDur > 0 ? Math.min(100, Math.max(0, (elapsedTotal / totalDur) * 100)) : 0;
+      document.getElementById('timer-progress-bar').style.width = `${pct.toFixed(2)}%`;
+
+      if (!forceFullUpdate && remSec === lastRenderedSecond) return;
+      lastRenderedSecond = remSec;
+
+      // Verde de fase "trabajo" en todas las fases, excepto últimos 3 segundos (3, 2, 1) en rojo
+      const bigNumEl = document.getElementById('timer-seconds');
+      const isLastThreeSeconds = remSec <= 3 && remSec >= 1;
+      bigNumEl.style.color = isLastThreeSeconds ? 'var(--num-countdown)' : 'var(--num-work)';
+      bigNumEl.textContent = formatTime(remSec);
+      const phaseLabelEl = document.getElementById('timer-phase-label');
+      const customDesc = (item.desc || '').trim();
+      phaseLabelEl.textContent = customDesc ? customDesc : (item.label || '');
+
+      // Si series es 1, ocultar 1/1 y mostrar solo ciclos (x/y)
+      const cycleIndEl = document.getElementById('timer-cycle-indicator');
+      if (item.totalSets <= 1) {
+        cycleIndEl.innerHTML = `<span>${item.cycle}/${item.totalCycles}</span>`;
+      } else {
+        cycleIndEl.innerHTML = `<span>${item.set}/${item.totalSets}</span><span class="cycle-dot"></span><span>${item.cycle}/${item.totalCycles}</span>`;
+      }
+
+      document.getElementById('timer-header-sub').textContent =
+        formatMMSS(getRemainingWorkoutSeconds(remSec));
+
+      updateQueueHighlight(forceFullUpdate);
+    }
+
+    function processTimerTick() {
+      if (!isRunning) return;
+      ensureAudioReady();
+
+      const now = Date.now();
+      let remMs = intervalEndTime - now;
+
+      // Avance automático por agotarse el tiempo: reproduce sonido de la nueva fase automáticamente
+      while (remMs <= 0 && currentIndex < activeTimeline.length) {
+        currentIndex++;
+        lastBeepSecond = -1;
+        lastRenderedSecond = -1;
+        if (currentIndex < activeTimeline.length) {
+          intervalEndTime += activeTimeline[currentIndex].duration * 1000;
+          remMs = intervalEndTime - now;
+          playSoundForPhase(activeTimeline[currentIndex].type);
+          updateQueueHighlight(true);
+        } else {
+          finishWorkout();
+          return;
+        }
+      }
+
+      const remSec = Math.ceil(remMs / 1000);
+      if (remSec <= 3 && remSec >= 1 && remSec !== lastBeepSecond) {
+        lastBeepSecond = remSec;
+        playSoundForPhase('countdown');
+      }
+
+      if (!document.hidden) {
+        renderTimerUI(false);
+      }
+    }
+
+    function startAnimationLoop() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      const loop = () => {
+        if (!isRunning || document.hidden) {
+          rafId = null;
+          return;
+        }
+        processTimerTick();
+        rafId = requestAnimationFrame(loop);
+      };
+      rafId = requestAnimationFrame(loop);
+    }
+
+    // Worker ejecuta los ticks de audio y cambio automático incluso cuando la app está en segundo plano
+    bgWorker.onmessage = function() {
+      if (isRunning) {
+        processTimerTick();
+      }
+    };
+
+    function finishWorkout() {
+      isRunning = false;
+      currentIndex = activeTimeline.length;
+      lastRenderedSecond = 0;
+      bgWorker.postMessage('stop');
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      playSoundForPhase('finish');
+      releaseWakeLock();
+      stopKeepAliveAudio();
+
+      document.getElementById('timer-header-sub').textContent = '00:00';
+      document.getElementById('timer-seconds').textContent = formatTime(0);
+      document.getElementById('timer-seconds').style.color = 'var(--num-work)';
+      document.getElementById('timer-phase-label').textContent = '';
+      document.getElementById('timer-progress-bar').style.width = '100%';
+    }
+
+    document.getElementById('btn-start').addEventListener('click', startWorkout);
+
+    document.getElementById('btn-pause-resume').addEventListener('click', () => {
+      if (currentIndex >= activeTimeline.length) return;
+      if (isRunning) {
+        isRunning = false;
+        bgWorker.postMessage('stop');
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        pausedRemainingMs = Math.max(0, intervalEndTime - Date.now());
+        document.getElementById('icon-pause').style.display = 'none';
+        document.getElementById('icon-play').style.display = 'block';
+      } else {
+        startKeepAliveAudio();
+        isRunning = true;
+        intervalEndTime = Date.now() + pausedRemainingMs;
+        document.getElementById('icon-pause').style.display = 'block';
+        document.getElementById('icon-play').style.display = 'none';
+        bgWorker.postMessage('start');
+        startAnimationLoop();
+      }
+    });
+
+    document.getElementById('btn-next-interval').addEventListener('click', () => {
+      if (currentIndex < activeTimeline.length - 1) {
+        jumpToInterval(currentIndex + 1, false);
+      } else {
+        finishWorkout();
+      }
+    });
+
+    document.getElementById('btn-prev-interval').addEventListener('click', () => {
+      if (activeTimeline.length === 0) return;
+      if (currentIndex >= activeTimeline.length) {
+        jumpToInterval(activeTimeline.length - 1, false);
+      } else if (currentIndex > 0) {
+        jumpToInterval(currentIndex - 1, false);
+      } else {
+        jumpToInterval(0, false);
+      }
+    });
+
+    document.getElementById('btn-exit-timer').addEventListener('click', () => {
+      isRunning = false;
+      bgWorker.postMessage('stop');
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      releaseWakeLock();
+      stopKeepAliveAudio();
+      document.getElementById('screen-timer').style.display = 'none';
+      document.getElementById('screen-setup').style.display = 'flex';
+    });
+
+    function recoverActiveSessionAfterUnlock() {
+      if (!isRunning) return;
+      ensureAudioReady();
+      startKeepAliveAudio();
+      requestWakeLock();
+      processTimerTick();
+      if (isRunning) {
+        renderTimerUI(true);
+        startAnimationLoop();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isRunning) {
+        recoverActiveSessionAfterUnlock();
+      } else if (document.hidden && isRunning) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') && settings.bgWork) {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+    });
+
+    window.addEventListener('pageshow', recoverActiveSessionAfterUnlock);
+    window.addEventListener('focus', recoverActiveSessionAfterUnlock);
+
+    /* ==========================================================================
+       7. AJUSTES & PWA
+       ========================================================================== */
+    const modalSettings = document.getElementById('modal-settings');
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      document.getElementById('set-ms-format').checked = settings.msFormat;
+      document.getElementById('set-skip-last-rest').checked = settings.skipLastRest;
+      document.getElementById('set-skip-set-rest').checked = settings.skipSetRest;
+      document.getElementById('set-bg-work').checked = settings.bgWork;
+      document.getElementById('set-wake-lock').checked = settings.wakeLock;
+      modalSettings.style.display = 'flex';
+    });
+
+    document.getElementById('btn-close-settings').addEventListener('click', () => {
+      settings.msFormat = document.getElementById('set-ms-format').checked;
+      settings.skipLastRest = document.getElementById('set-skip-last-rest').checked;
+      settings.skipSetRest = document.getElementById('set-skip-set-rest').checked;
+      settings.bgWork = document.getElementById('set-bg-work').checked;
+      settings.wakeLock = document.getElementById('set-wake-lock').checked;
+      localStorage.setItem('halo_tabata_settings', JSON.stringify(settings));
+      if (isRunning) {
+        if (settings.bgWork) startKeepAliveAudio();
+        else stopKeepAliveAudio();
+        if (settings.wakeLock) requestWakeLock();
+        else releaseWakeLock();
+      }
+      modalSettings.style.display = 'none';
+      updateSetupUI();
+    });
+
+    updateSetupUI();
+
+    (function setupSingleFilePWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 75 280 250"><rect x="50" y="75" width="280" height="250" fill="#DCD8C8"/><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>`;
+      const iconDataUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconDataUrl;
+      document.head.appendChild(appleIcon);
+
+      const manifestObj = {
+        name: "HALO — Tabata Timer",
+        short_name: "HALO Tabata",
+        start_url: "./",
+        display: "standalone",
+        orientation: "any",
+        background_color: "#DCD8C8",
+        theme_color: "#DCD8C8",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
   </script>
 </body>
 </html>
