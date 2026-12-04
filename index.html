@@ -558,19 +558,20 @@
       overflow: hidden;
     }
 
-    /* Texto de fase o descripción entre la barra de progreso y el reloj principal, máximo tamaño sin solapar */
+    /* Texto de fase o descripción entre la barra de progreso y el reloj principal, bajado un poco y con mayor tamaño */
     .timer-phase-between {
       width: 100%;
       max-width: 100%;
-      padding: 4px 14px 2px 14px;
-      min-height: 1.25em;
-      font-size: clamp(26px, 8.2vw, 54px);
+      padding: 14px 12px 0px 12px;
+      margin-top: 4px;
+      min-height: 1.22em;
+      font-size: clamp(32px, 10vw, 66px);
       font-weight: 800;
       color: var(--halo-green-deep);
       text-transform: uppercase;
       letter-spacing: 0.8px;
       text-align: center;
-      line-height: 1.08;
+      line-height: 1.05;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -579,11 +580,11 @@
       z-index: 2;
     }
 
-    /* Reloj extra grande hasta 3 cifras (ej. 999 / 09:59) sin solaparse ni cortarse */
+    /* Reloj extra grande hasta 3 cifras (ej. 999 / 09:59) lo más grande posible sin solaparse */
     .timer-big-number {
-      font-size: clamp(112px, 32vw, 220px);
+      font-size: clamp(132px, 38vw, 260px);
       font-weight: 700;
-      line-height: 0.9;
+      line-height: 0.88;
       font-variant-numeric: tabular-nums;
       color: var(--num-work);
       max-width: 100%;
@@ -705,12 +706,13 @@
       }
 
       .timer-phase-between {
-        font-size: clamp(22px, 6.2vh, 42px);
-        padding: 2px 10px;
+        font-size: clamp(26px, 7.6vh, 52px);
+        padding: 8px 10px 0 10px;
+        margin-top: 2px;
       }
 
       .timer-big-number {
-        font-size: clamp(92px, 29vh, 175px);
+        font-size: clamp(108px, 34vh, 210px);
       }
 
       .timer-right-pane {
@@ -1427,17 +1429,112 @@
     }
 
     /* ==========================================================================
-       2. MOTOR DE AUDIO BLINDADO (SIEMPRE ACTIVO, INCLUSO EN SEGUNDO PLANO)
+       2. MOTOR DE AUDIO ULTRA-BLINDADO (WEB AUDIO + FALLBACK HTML5 WAV + MEDIA SESSION)
        ========================================================================== */
     let audioCtx = null;
     let keepAliveAudioEl = null;
+    let audioHeartbeatTimer = null;
+    const htmlAudioClips = {};
+
+    // Generador de WAV PCM mono 22050Hz en memoria para fallback instantáneo si el navegador suspende WebAudio
+    function createWavDataUri(sampleRate, durationSec, renderFn) {
+      const numSamples = Math.max(1, Math.floor(sampleRate * durationSec));
+      const dataSize = numSamples * 2;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const s = Math.max(-1, Math.min(1, renderFn(t, durationSec)));
+        view.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      let binary = '';
+      const bytes = new Uint8Array(buffer);
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(binary);
+    }
+
+    function initHtmlAudioClips() {
+      if (htmlAudioClips.ready) return;
+      htmlAudioClips.ready = true;
+      const sr = 22050;
+      try {
+        // Silencio real de 2 segundos (evita que iOS/Android descarten buffers de 1 muestra)
+        htmlAudioClips.silence = createWavDataUri(8000, 2.0, () => 0);
+
+        // Pitido cuenta atrás (3, 2, 1)
+        htmlAudioClips.countdown = createWavDataUri(sr, 0.23, (t, dur) => {
+          const env = t < 0.012 ? (t / 0.012) : Math.exp(-(t - 0.012) * 14);
+          return 0.42 * env * (0.65 * Math.sin(2 * Math.PI * 980 * t) + 0.35 * Math.sin(2 * Math.PI * 1960 * t));
+        });
+
+        // Silbato inicio trabajo
+        htmlAudioClips.work = createWavDataUri(sr, 0.60, (t) => {
+          const env = t < 0.03 ? (t / 0.03) : (t > 0.44 ? Math.max(0, 1 - (t - 0.44) / 0.16) : 1);
+          const baseFreq = t < 0.08 ? 2650 + (300 * (t / 0.08)) : 2880;
+          const vibrato = 110 * Math.sin(2 * Math.PI * 42 * t);
+          return 0.45 * env * Math.sin(2 * Math.PI * (baseFreq + vibrato) * t);
+        });
+
+        // Campana descanso / enfriamiento
+        const bellPartials = [
+          { f: 830, a: 0.42, d: 1.45 },
+          { f: 1245, a: 0.26, d: 1.1 },
+          { f: 1690, a: 0.19, d: 0.85 },
+          { f: 2210, a: 0.14, d: 0.6 },
+          { f: 3140, a: 0.09, d: 0.35 }
+        ];
+        const bellFn = (t) => {
+          if (t < 0) return 0;
+          let sum = 0;
+          for (let i = 0; i < bellPartials.length; i++) {
+            const p = bellPartials[i];
+            if (t <= p.d) {
+              const env = t < 0.012 ? (t / 0.012) : Math.exp(-(t - 0.012) * (5.5 / p.d));
+              sum += p.a * env * Math.sin(2 * Math.PI * p.f * t);
+            }
+          }
+          return 0.52 * sum;
+        };
+        htmlAudioClips.rest = createWavDataUri(sr, 1.48, bellFn);
+        htmlAudioClips.finish = createWavDataUri(sr, 2.25, (t) => {
+          return bellFn(t) + bellFn(t - 0.38) + bellFn(t - 0.76);
+        });
+      } catch (e) {}
+    }
+
+    function playHtmlFallback(phaseType) {
+      initHtmlAudioClips();
+      const key = (phaseType === 'restSets' || phaseType === 'cooldown') ? 'rest' : phaseType;
+      const uri = htmlAudioClips[key];
+      if (!uri) return;
+      try {
+        const el = new Audio(uri);
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.volume = 0.85;
+        el.play().catch(() => {});
+      } catch (e) {}
+    }
 
     function getKeepAliveAudioEl() {
+      initHtmlAudioClips();
       if (!keepAliveAudioEl) {
-        // WAV PCM 1 segundo silencioso para mantener viva la sesión de audio en iOS/Android
-        const wavBase64 = "UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
         const el = document.createElement('audio');
-        el.src = "data:audio/wav;base64," + wavBase64;
+        el.src = htmlAudioClips.silence || "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
         el.loop = true;
         el.setAttribute('playsinline', '');
         el.setAttribute('webkit-playsinline', '');
@@ -1447,36 +1544,104 @@
       return keepAliveAudioEl;
     }
 
+    function setupMediaSessionKeepAlive() {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'HALO Tabata',
+          artist: 'Temporizador activo',
+          album: 'Entrenamiento'
+        });
+        navigator.mediaSession.playbackState = isRunning ? 'playing' : 'paused';
+        navigator.mediaSession.setActionHandler('play', () => {
+          if (!isRunning && activeTimeline.length > 0 && currentIndex < activeTimeline.length) {
+            document.getElementById('btn-pause-resume').click();
+          }
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          if (isRunning) {
+            document.getElementById('btn-pause-resume').click();
+          }
+        });
+      } catch (e) {}
+    }
+
+    let lastCtxCurrentTime = -1;
+    let stalledCtxChecks = 0;
+
+    function rebuildAudioContext() {
+      try {
+        if (audioCtx && audioCtx.state !== 'closed') {
+          audioCtx.close().catch(() => {});
+        }
+      } catch (e) {}
+      audioCtx = null;
+      tvSafeMasterOut = null;
+      tvSafeMasterCtx = null;
+      lastCtxCurrentTime = -1;
+      stalledCtxChecks = 0;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        audioCtx.onstatechange = () => {
+          if (isRunning && audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+            audioCtx.resume().catch(() => {});
+          }
+        };
+      } catch (e) {}
+    }
+
     function ensureAudioReady() {
       try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!audioCtx || audioCtx.state === 'closed') {
-          audioCtx = new AudioContext();
+          rebuildAudioContext();
         }
-        if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
           audioCtx.resume().catch(() => {});
+        }
+        // Detectar si iOS/Android congeló el reloj interno del AudioContext tras bloqueo o inactividad
+        if (audioCtx && audioCtx.state === 'running') {
+          if (audioCtx.currentTime === lastCtxCurrentTime) {
+            stalledCtxChecks++;
+            if (stalledCtxChecks >= 10) {
+              rebuildAudioContext();
+            }
+          } else {
+            lastCtxCurrentTime = audioCtx.currentTime;
+            stalledCtxChecks = 0;
+          }
         }
       } catch (e) {}
     }
 
     function unlockAudioContext() {
+      initHtmlAudioClips();
       ensureAudioReady();
-      if (!audioCtx) return;
-      try {
-        const buffer = audioCtx.createBuffer(1, 1, 22050);
-        const source = audioCtx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(audioCtx.destination);
-        source.start(0);
-      } catch (e) {}
+      if (audioCtx) {
+        try {
+          const buffer = audioCtx.createBuffer(1, 1, 22050);
+          const source = audioCtx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(audioCtx.destination);
+          source.start(0);
+        } catch (e) {}
+      }
+      if (isRunning && settings.bgWork) {
+        try {
+          const el = getKeepAliveAudioEl();
+          if (el.paused) el.play().catch(() => {});
+        } catch (e) {}
+      }
     }
 
-    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+    ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(evt => {
       document.addEventListener(evt, unlockAudioContext, { passive: true });
     });
 
     function startKeepAliveAudio() {
       unlockAudioContext();
+      setupMediaSessionKeepAlive();
       if (settings.bgWork) {
         try {
           const el = getKeepAliveAudioEl();
@@ -1485,9 +1650,27 @@
           }
         } catch (e) {}
       }
+      if (audioHeartbeatTimer) clearInterval(audioHeartbeatTimer);
+      audioHeartbeatTimer = setInterval(() => {
+        if (!isRunning) return;
+        ensureAudioReady();
+        if (settings.bgWork) {
+          try {
+            const el = getKeepAliveAudioEl();
+            if (el.paused) el.play().catch(() => {});
+          } catch (e) {}
+        }
+      }, 2000);
     }
 
     function stopKeepAliveAudio() {
+      if (audioHeartbeatTimer) {
+        clearInterval(audioHeartbeatTimer);
+        audioHeartbeatTimer = null;
+      }
+      if ('mediaSession' in navigator) {
+        try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+      }
       if (keepAliveAudioEl) {
         try {
           keepAliveAudioEl.pause();
@@ -1592,54 +1775,86 @@
     }
 
     function playSoundForPhase(phaseType) {
+      if (phaseType === 'prepare') return;
       ensureAudioReady();
-      startKeepAliveAudio();
-      if (!audioCtx) return;
+      if (settings.bgWork) {
+        try {
+          const el = getKeepAliveAudioEl();
+          if (el.paused) el.play().catch(() => {});
+        } catch (e) {}
+      }
 
-      const trigger = () => {
-        if (!audioCtx) return;
-        const out = getTvSafeOutput();
-        const now = audioCtx.currentTime;
-        if (phaseType === 'work') {
-          playWhistle(now);
-        } else if (phaseType === 'rest' || phaseType === 'restSets' || phaseType === 'cooldown') {
-          playBoxingBell(now);
-        } else if (phaseType === 'countdown') {
-          const osc1 = audioCtx.createOscillator();
-          const osc2 = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc1.type = 'triangle';
-          osc2.type = 'sine';
-          osc1.frequency.setValueAtTime(980, now);
-          osc2.frequency.setValueAtTime(1960, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.45, now + 0.012);
-          gain.gain.setValueAtTime(0.40, now + 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc1.connect(gain);
-          osc2.connect(gain);
-          gain.connect(out);
-          osc1.start(now);
-          osc2.start(now);
-          osc1.stop(now + 0.23);
-          osc2.stop(now + 0.23);
-        } else if (phaseType === 'finish') {
-          playBoxingBell(now);
-          playBoxingBell(now + 0.38);
-          playBoxingBell(now + 0.76);
+      const scheduleWebAudio = () => {
+        if (!audioCtx || audioCtx.state !== 'running') {
+          playHtmlFallback(phaseType);
+          return;
+        }
+        try {
+          const out = getTvSafeOutput();
+          const now = audioCtx.currentTime;
+          if (phaseType === 'work') {
+            playWhistle(now);
+          } else if (phaseType === 'rest' || phaseType === 'restSets' || phaseType === 'cooldown') {
+            playBoxingBell(now);
+          } else if (phaseType === 'countdown') {
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc1.type = 'triangle';
+            osc2.type = 'sine';
+            osc1.frequency.setValueAtTime(980, now);
+            osc2.frequency.setValueAtTime(1960, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.45, now + 0.012);
+            gain.gain.setValueAtTime(0.40, now + 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(out);
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + 0.23);
+            osc2.stop(now + 0.23);
+          } else if (phaseType === 'finish') {
+            playBoxingBell(now);
+            playBoxingBell(now + 0.38);
+            playBoxingBell(now + 0.76);
+          }
+        } catch (e) {
+          playHtmlFallback(phaseType);
         }
       };
 
+      if (!audioCtx) {
+        playHtmlFallback(phaseType);
+        return;
+      }
+
       if (audioCtx.state !== 'running') {
-        audioCtx.resume().then(trigger).catch(() => {
-          try {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioContext();
-            trigger();
-          } catch (e) {}
+        let settled = false;
+        // Si resume() tarda más de 90ms (típico tras desbloquear el móvil), disparar HTML5 WAV al instante
+        const fallbackTimer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            playHtmlFallback(phaseType);
+          }
+        }, 90);
+        audioCtx.resume().then(() => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(fallbackTimer);
+            scheduleWebAudio();
+          }
+        }).catch(() => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(fallbackTimer);
+            rebuildAudioContext();
+            playHtmlFallback(phaseType);
+          }
         });
       } else {
-        trigger();
+        scheduleWebAudio();
       }
     }
 
@@ -2458,9 +2673,8 @@
         cycleIndEl.innerHTML = `<span>${item.set}/${item.totalSets}</span><span class="cycle-dot"></span><span>${item.cycle}/${item.totalCycles}</span>`;
       }
 
-      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
       document.getElementById('timer-header-sub').textContent =
-        isLandscape ? formatMMSS(getRemainingWorkoutSeconds(remSec)) : '';
+        formatMMSS(getRemainingWorkoutSeconds(remSec));
 
       updateQueueHighlight(forceFullUpdate);
     }
@@ -2529,8 +2743,7 @@
       releaseWakeLock();
       stopKeepAliveAudio();
 
-      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
-      document.getElementById('timer-header-sub').textContent = isLandscape ? '00:00' : '';
+      document.getElementById('timer-header-sub').textContent = '00:00';
       document.getElementById('timer-seconds').textContent = formatTime(0);
       document.getElementById('timer-seconds').style.color = 'var(--num-work)';
       document.getElementById('timer-phase-label').textContent = '';
@@ -2588,20 +2801,31 @@
       document.getElementById('screen-setup').style.display = 'flex';
     });
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && isRunning) {
-        startKeepAliveAudio();
-        requestWakeLock();
-        processTimerTick();
+    function recoverActiveSessionAfterUnlock() {
+      if (!isRunning) return;
+      ensureAudioReady();
+      startKeepAliveAudio();
+      requestWakeLock();
+      processTimerTick();
+      if (isRunning) {
         renderTimerUI(true);
         startAnimationLoop();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isRunning) {
+        recoverActiveSessionAfterUnlock();
       } else if (document.hidden && isRunning) {
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        if (audioCtx && audioCtx.state === 'suspended' && settings.bgWork) {
+        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') && settings.bgWork) {
           audioCtx.resume().catch(() => {});
         }
       }
     });
+
+    window.addEventListener('pageshow', recoverActiveSessionAfterUnlock);
+    window.addEventListener('focus', recoverActiveSessionAfterUnlock);
 
     /* ==========================================================================
        7. AJUSTES & PWA
