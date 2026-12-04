@@ -83,17 +83,18 @@
     }
 
     .nav-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      padding: 2px 12px 6px 12px;
-      min-height: 44px;
-      gap: 6px;
+      padding: 4px 14px 8px 14px;
+      min-height: 50px;
+      gap: 8px;
     }
 
     .nav-left {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 4px;
       flex-shrink: 0;
     }
@@ -106,7 +107,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 7px;
+      padding: 8px;
       border-radius: 10px;
       touch-action: manipulation;
     }
@@ -115,9 +116,10 @@
     .segmented-control {
       display: flex;
       background: rgba(99, 146, 88, 0.16);
-      border-radius: 8px;
-      padding: 2px;
-      width: 124px;
+      border-radius: 10px;
+      padding: 3px;
+      width: 148px;
+      justify-self: center;
       flex-shrink: 0;
     }
     .seg-btn {
@@ -125,8 +127,8 @@
       border: none;
       background: transparent;
       color: var(--halo-green-dark);
-      padding: 5px 0;
-      border-radius: 6px;
+      padding: 6px 0;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -141,7 +143,8 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 2px;
+      justify-content: flex-end;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -1040,9 +1043,12 @@
     }
 
     .timer-watermark-svg {
-      width: min(72vw, 320px);
+      width: min(76vw, 350px);
       height: auto;
-      opacity: 0.085;
+      opacity: 0.16;
+      shape-rendering: geometricPrecision;
+      vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 0 0.5px rgba(99, 146, 88, 0.25));
     }
 
     .timer-header,
@@ -1056,8 +1062,8 @@
 
     @media (orientation: landscape) {
       .timer-watermark-svg {
-        width: min(68vh, 290px);
-        opacity: 0.09;
+        width: min(72vh, 320px);
+        opacity: 0.17;
       }
     }
   </style>
@@ -1073,7 +1079,7 @@
       <div class="nav-row">
         <div class="nav-left">
           <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
             </svg>
           </button>
@@ -1081,12 +1087,12 @@
 
         <div class="segmented-control">
           <button class="seg-btn active" id="tab-editor" aria-label="Editor">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
               <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
             </svg>
           </button>
           <button class="seg-btn" id="tab-saved" aria-label="Guardados">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
               <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
             </svg>
           </button>
@@ -1094,12 +1100,12 @@
 
         <div class="nav-right">
           <button class="icon-btn" id="btn-preview" aria-label="Vista previa">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
             </svg>
           </button>
           <button class="icon-btn" id="btn-save-workout" aria-label="Guardar rutina">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
             </svg>
           </button>
@@ -1243,7 +1249,13 @@
     <div class="timer-layout">
       <div class="timer-left-pane">
         <div class="timer-watermark-bg" aria-hidden="true">
-          <svg class="timer-watermark-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
+          <svg class="timer-watermark-svg" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="18" width="44" height="174" rx="10" fill="#639258"/>
+          <rect x="172" y="18" width="44" height="174" rx="10" fill="#639258"/>
+          <rect x="68" y="83" width="104" height="44" rx="10" fill="#639258"/>
+          <circle cx="120" cy="44" r="14" fill="#639258"/>
+          <circle cx="120" cy="166" r="14" fill="#639258"/>
+        </svg>
         </div>
         <div class="timer-header">
           <div class="timer-header-left">
@@ -1650,10 +1662,13 @@
 
           const isLastCycleInSet = (c === effCycles);
           const isLastSet = (s === effSets);
+          const isSingleCycleSingleSet = (effCycles === 1 && effSets === 1);
 
           let addRest = cfg.rest > 0;
-          if (addRest && isLastCycleInSet && isLastSet && settings.skipLastRest) addRest = false;
-          if (addRest && isLastCycleInSet && !isLastSet && settings.skipSetRest) addRest = false;
+          if (!isSingleCycleSingleSet) {
+            if (addRest && isLastCycleInSet && isLastSet && settings.skipLastRest) addRest = false;
+            if (addRest && isLastCycleInSet && !isLastSet && settings.skipSetRest) addRest = false;
+          }
 
           if (addRest) {
             items.push({
@@ -2259,25 +2274,45 @@
     }
 
     let resizeDebounce = null;
+    let orientationSettleTimer = null;
+
     function syncOrientationLayout() {
       const isLandscape = window.matchMedia("(orientation: landscape)").matches;
       const queueList = document.getElementById('intervals-queue-list');
       const portraitSlot = document.getElementById('portrait-queue-slot');
       const landscapeSlot = document.getElementById('landscape-queue-slot');
+      const timerScreen = document.getElementById('screen-timer');
+
+      if (timerScreen && timerScreen.style.display !== 'none') {
+        timerScreen.style.pointerEvents = 'none';
+        clearTimeout(orientationSettleTimer);
+        orientationSettleTimer = setTimeout(() => {
+          timerScreen.style.pointerEvents = 'auto';
+        }, 320);
+      }
 
       if (isLandscape) {
         if (queueList.parentElement !== landscapeSlot) landscapeSlot.appendChild(queueList);
       } else {
         if (queueList.parentElement !== portraitSlot) portraitSlot.appendChild(queueList);
       }
-      if (activeTimeline.length > 0 && document.getElementById('screen-timer').style.display !== 'none') {
+
+      if (activeTimeline.length > 0 && timerScreen && timerScreen.style.display !== 'none') {
+        queueList.scrollTop = 0;
         buildQueueDOM();
+        lastRenderedSecond = -1;
         renderTimerUI(true);
       }
     }
+
     window.addEventListener('resize', () => {
       clearTimeout(resizeDebounce);
-      resizeDebounce = setTimeout(syncOrientationLayout, 100);
+      resizeDebounce = setTimeout(syncOrientationLayout, 140);
+    });
+
+    window.addEventListener('orientationchange', () => {
+      clearTimeout(resizeDebounce);
+      resizeDebounce = setTimeout(syncOrientationLayout, 180);
     });
 
     function jumpToInterval(idx, playPhaseSound = false) {
