@@ -41,25 +41,27 @@
       touch-action: manipulation;
     }
 
-    .corner-logo-wrap {
-      display: inline-flex;
+    .brand-top-center {
+      width: 100%;
+      display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
+      padding: calc(max(14px, env(safe-area-inset-top)) + 6px) 12px 4px 12px;
       flex-shrink: 0;
       line-height: 0;
     }
 
-    .halo-corner-svg {
+    .halo-top-svg {
       display: block;
-      width: 44px;
-      height: auto;
+      width: 54px;
+      height: 48px;
       flex-shrink: 0;
     }
 
     .halo-preview-svg {
       display: block;
-      width: 68px;
-      height: auto;
+      width: 72px;
+      height: 64px;
       margin: 0 auto 10px auto;
     }
 
@@ -76,7 +78,7 @@
       background-color: var(--halo-cream);
       color: var(--halo-green);
       flex-shrink: 0;
-      padding-top: max(6px, env(safe-area-inset-top));
+      padding-top: 0;
       border-bottom: 1px solid rgba(99, 146, 88, 0.25);
     }
 
@@ -439,7 +441,7 @@
       color: var(--halo-ink);
       z-index: 100;
       flex-direction: column;
-      padding-top: max(4px, env(safe-area-inset-top));
+      padding-top: 0;
     }
 
     #screen-timer .icon-btn {
@@ -895,24 +897,125 @@
       transition: 0.25s;
     }
     .ios-switch:checked::after { left: 22px; }
+
+    .dual-time-editor {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: #FFFFFF;
+      border: 2px solid var(--halo-green);
+      border-radius: 10px;
+      padding: 2px 6px;
+    }
+    .dual-time-editor input {
+      width: 40px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--halo-ink);
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 2px 0;
+    }
+    .dual-time-editor span {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--halo-green-dark);
+    }
+
+    .saved-card-notes {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 14px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: pre-wrap;
+    }
+
+    /* iOS Action Sheet para opciones de entrenamiento guardado */
+    #modal-saved-actions {
+      padding: 12px;
+      align-items: flex-end;
+      z-index: 250;
+    }
+    .ios-action-sheet-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+    .ios-action-group {
+      background: rgba(248, 248, 248, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .ios-action-header {
+      padding: 13px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: #6E6E73;
+      border-bottom: 1px solid rgba(60, 60, 67, 0.16);
+    }
+    .ios-action-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(60, 60, 67, 0.16);
+      color: #007AFF;
+      font-size: 19px;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ios-action-row:last-child {
+      border-bottom: none;
+    }
+    .ios-action-row:active {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .ios-action-row.destructive {
+      color: #FF3B30;
+    }
+    .ios-action-cancel {
+      width: 100%;
+      padding: 15px 18px;
+      background: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      color: #007AFF;
+      font-size: 19px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+    .ios-action-cancel:active {
+      background: #EFEFF4;
+    }
   </style>
 </head>
 <body>
 
-  <svg style="display:none;" aria-hidden="true">
-    <symbol id="halo-brand-mark" viewBox="76 98 229 204">
-      <path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/>
-    </symbol>
-  </svg>
-
   <!-- ================= PANTALLA 1: CONFIGURADOR ================= -->
   <div id="screen-setup">
     <header class="top-bar">
+      <div class="brand-top-center" aria-label="HALO">
+        <svg class="halo-top-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
+      </div>
       <div class="nav-row">
         <div class="nav-left">
-          <span class="corner-logo-wrap" aria-label="HALO">
-            <svg class="halo-corner-svg" viewBox="76 98 229 204"><use href="#halo-brand-mark"/></svg>
-          </span>
           <button class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
@@ -1081,13 +1184,13 @@
 
   <!-- ================= PANTALLA 2: TEMPORIZADOR ACTIVO ================= -->
   <div id="screen-timer">
+    <div class="brand-top-center" aria-label="HALO">
+      <svg class="halo-top-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
+    </div>
     <div class="timer-layout">
       <div class="timer-left-pane">
         <div class="timer-header">
           <div class="timer-header-left">
-            <span class="corner-logo-wrap" aria-label="HALO">
-              <svg class="halo-corner-svg" viewBox="76 98 229 204"><use href="#halo-brand-mark"/></svg>
-            </span>
             <button class="icon-btn" id="btn-exit-timer" aria-label="Volver">
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="15 18 9 12 15 6"></polyline>
@@ -1115,7 +1218,6 @@
         </div>
 
         <div class="timer-center-display">
-          <div class="timer-phase-above" id="timer-phase-above">PREPARACIÓN</div>
           <div class="timer-big-number" id="timer-seconds">0</div>
           <div class="timer-desc-sub" id="timer-current-desc"></div>
         </div>
@@ -1162,9 +1264,7 @@
     <div class="settings-sheet">
       <div class="settings-nav">
         <div class="settings-nav-left">
-          <span class="corner-logo-wrap" aria-label="HALO">
-            <svg class="halo-corner-svg" viewBox="76 98 229 204"><use href="#halo-brand-mark"/></svg>
-          </span>
+          <svg class="halo-top-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
           <span>Ajustes</span>
         </div>
         <button class="icon-btn" id="btn-close-settings" style="font-size:17px;font-weight:600;">Cerrar</button>
@@ -1216,6 +1316,36 @@
     </div>
   </div>
 
+  <!-- ================= MODAL 3: ACTION SHEET GUARDADOS (SIN SHARE) ================= -->
+  <div class="modal-backdrop" id="modal-saved-actions">
+    <div class="ios-action-sheet-wrap">
+      <div class="ios-action-group">
+        <div class="ios-action-header" id="action-sheet-title">Entrenamiento</div>
+        <button type="button" class="ios-action-row" id="act-edit">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          <span>Editar</span>
+        </button>
+        <button type="button" class="ios-action-row" id="act-preview">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          <span>Vista previa</span>
+        </button>
+        <button type="button" class="ios-action-row" id="act-notes">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          <span>Notas</span>
+        </button>
+        <button type="button" class="ios-action-row" id="act-copy">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>Copiar</span>
+        </button>
+        <button type="button" class="ios-action-row destructive" id="act-delete">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          <span>Eliminar</span>
+        </button>
+      </div>
+      <button type="button" class="ios-action-cancel" id="act-cancel">Cancelar</button>
+    </div>
+  </div>
+
   <script>
     /* ==========================================================================
        1. ESTADO INICIAL
@@ -1224,8 +1354,8 @@
       prepare: 0,
       work: 0,
       rest: 0,
-      cycles: 0,
-      sets: 0,
+      cycles: 1,
+      sets: 1,
       restSets: 0,
       cooldown: 0,
       workDesc: "",
@@ -1380,16 +1510,24 @@
         } else if (phaseType === 'rest' || phaseType === 'restSets' || phaseType === 'cooldown') {
           playBoxingBell(now);
         } else if (phaseType === 'countdown') {
-          const osc = audioCtx.createOscillator();
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(880, now);
-          gain.gain.setValueAtTime(0.45, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-          osc.connect(gain);
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(980, now);
+          osc2.frequency.setValueAtTime(1960, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.85, now + 0.008);
+          gain.gain.setValueAtTime(0.75, now + 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc1.connect(gain);
+          osc2.connect(gain);
           gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.15);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.23);
+          osc2.stop(now + 0.23);
         } else if (phaseType === 'finish') {
           playBoxingBell(now);
           playBoxingBell(now + 0.38);
@@ -1409,8 +1547,8 @@
        ========================================================================== */
     function buildTimeline(cfg) {
       const items = [];
-      const effCycles = Math.max(0, cfg.cycles);
-      const effSets = Math.max(0, cfg.sets);
+      const effCycles = Math.max(1, Number(cfg.cycles) || 1);
+      const effSets = Math.max(1, Number(cfg.sets) || 1);
 
       if (cfg.prepare > 0) {
         items.push({
@@ -1539,7 +1677,8 @@
       const applyStep = () => {
         const key = btn.dataset.key;
         const delta = parseInt(btn.dataset.delta, 10);
-        config[key] = Math.max(0, config[key] + delta);
+        const minVal = (key === 'cycles' || key === 'sets') ? 1 : 0;
+        config[key] = Math.max(minVal, config[key] + delta);
         updateSetupUI();
       };
 
@@ -1561,37 +1700,115 @@
         if (slot.querySelector('input')) return;
         const key = slot.dataset.key;
         const btn = slot.querySelector('.param-value-btn');
-        const input = document.createElement('input');
-        input.type = 'number';
-        input.inputMode = 'numeric';
-        input.pattern = '[0-9]*';
-        input.min = '0';
-        input.max = '999';
-        input.className = 'inline-num-input';
-        input.value = config[key] === 0 ? '' : String(config[key]);
-        input.placeholder = '0';
+        const isCountField = (key === 'cycles' || key === 'sets');
 
-        let committed = false;
-        const commit = () => {
-          if (committed) return;
-          committed = true;
-          const parsed = parseInt(input.value, 10);
-          config[key] = isNaN(parsed) || parsed < 0 ? 0 : parsed;
-          slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${key}">${(key === 'cycles' || key === 'sets') ? config[key] : formatTime(config[key])}</button>`;
-          updateSetupUI();
-        };
+        if (isCountField) {
+          const input = document.createElement('input');
+          input.type = 'number';
+          input.inputMode = 'numeric';
+          input.pattern = '[0-9]*';
+          input.min = '1';
+          input.max = '999';
+          input.className = 'inline-num-input';
+          input.value = String(Math.max(1, config[key]));
+          input.placeholder = '1';
 
-        input.addEventListener('blur', commit);
-        input.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Enter') {
-            ev.preventDefault();
-            input.blur();
-          }
-        });
+          let committed = false;
+          const commit = () => {
+            if (committed) return;
+            committed = true;
+            const parsed = parseInt(input.value, 10);
+            config[key] = isNaN(parsed) || parsed < 1 ? 1 : parsed;
+            slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${key}">${config[key]}</button>`;
+            updateSetupUI();
+          };
 
-        btn.replaceWith(input);
-        input.focus();
-        input.select();
+          input.addEventListener('blur', commit);
+          input.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              input.blur();
+            }
+          });
+
+          btn.replaceWith(input);
+          input.focus();
+          input.select();
+        } else {
+          // Editor dual Minutos : Segundos para todos los tiempos
+          const totalSec = Math.max(0, Number(config[key]) || 0);
+          const initMins = Math.floor(totalSec / 60);
+          const initSecs = totalSec % 60;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'dual-time-editor';
+
+          const minInput = document.createElement('input');
+          minInput.type = 'number';
+          minInput.inputMode = 'numeric';
+          minInput.pattern = '[0-9]*';
+          minInput.min = '0';
+          minInput.max = '99';
+          minInput.placeholder = '00';
+          minInput.ariaLabel = 'Minutos';
+          minInput.value = initMins > 0 ? String(initMins) : '';
+
+          const sep = document.createElement('span');
+          sep.textContent = ':';
+
+          const secInput = document.createElement('input');
+          secInput.type = 'number';
+          secInput.inputMode = 'numeric';
+          secInput.pattern = '[0-9]*';
+          secInput.min = '0';
+          secInput.max = '59';
+          secInput.placeholder = '00';
+          secInput.ariaLabel = 'Segundos';
+          secInput.value = initSecs > 0 ? String(initSecs).padStart(2, '0') : '';
+
+          wrap.appendChild(minInput);
+          wrap.appendChild(sep);
+          wrap.appendChild(secInput);
+
+          let committed = false;
+          const commitDual = () => {
+            if (committed) return;
+            committed = true;
+            const m = Math.max(0, parseInt(minInput.value, 10) || 0);
+            const s = Math.max(0, parseInt(secInput.value, 10) || 0);
+            config[key] = (m * 60) + s;
+            slot.innerHTML = `<button type="button" class="param-value-btn" id="val-${key}">${formatTime(config[key])}</button>`;
+            updateSetupUI();
+          };
+
+          const handleBlur = () => {
+            setTimeout(() => {
+              if (!wrap.contains(document.activeElement)) {
+                commitDual();
+              }
+            }, 30);
+          };
+
+          minInput.addEventListener('blur', handleBlur);
+          secInput.addEventListener('blur', handleBlur);
+          minInput.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ':') {
+              ev.preventDefault();
+              secInput.focus();
+              secInput.select();
+            }
+          });
+          secInput.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              secInput.blur();
+            }
+          });
+
+          btn.replaceWith(wrap);
+          secInput.focus();
+          secInput.select();
+        }
       });
     });
 
@@ -1650,6 +1867,8 @@
         const tl = buildTimeline(c);
         const tot = tl.reduce((a, b) => a + b.duration, 0);
 
+        const effCyc = Math.max(1, Number(c.cycles) || 1);
+        const effSet = Math.max(1, Number(c.sets) || 1);
         const card = document.createElement('div');
         card.className = 'saved-card';
         card.innerHTML = `
@@ -1665,19 +1884,21 @@
             </div>
           </div>
           <div class="saved-card-lines">
-            <div>Preparación: ${c.prepare} seg</div>
-            <div>Trabajo: ${c.work} seg</div>
-            <div>Descanso: ${c.rest} seg</div>
-            <div>Ciclos: ${c.cycles}</div>
-            <div>Series: ${c.sets}</div>
-            ${c.cooldown > 0 ? `<div>Enfriamiento: ${c.cooldown} seg</div>` : ''}
+            <div>Preparación: ${formatTime(c.prepare)} seg</div>
+            <div>Trabajo: ${formatTime(c.work)} seg</div>
+            <div>Descanso: ${formatTime(c.rest)} seg</div>
+            <div>Ciclos: ${effCyc}</div>
+            <div>Series: ${effSet}</div>
+            ${c.restSets > 0 ? `<div>Descanso entre series: ${formatTime(c.restSets)} seg</div>` : ''}
+            ${c.cooldown > 0 ? `<div>Enfriamiento: ${formatTime(c.cooldown)} seg</div>` : ''}
             <div class="saved-card-total">Total: ${formatMMSS(tot)} • ${tl.length} intervalos</div>
+            ${w.notes ? `<div class="saved-card-notes">${escapeHtml(w.notes)}</div>` : ''}
           </div>
         `;
 
         card.querySelector('.saved-play-btn').addEventListener('click', (e) => {
           e.stopPropagation();
-          config = { ...c };
+          config = { ...ZERO_CONFIG, ...c, cycles: effCyc, sets: effSet };
           updateSetupUI();
           startWorkout();
         });
@@ -1699,34 +1920,83 @@
         .replace(/"/g, '&quot;');
     }
 
+    let selectedSavedIdx = -1;
+    const modalSavedActions = document.getElementById('modal-saved-actions');
+
+    function closeSavedActions() {
+      modalSavedActions.style.display = 'none';
+      selectedSavedIdx = -1;
+    }
+
     function openSavedOptions(idx) {
       const item = savedWorkouts[idx];
       if (!item) return;
-      const action = prompt(
-        `"${item.name}"
-Escribe:
-1 = Cargar en editor
-2 = Renombrar
-3 = Eliminar`,
-        '1'
-      );
-      if (action === '1') {
-        config = { ...item.config };
-        updateSetupUI();
-        tabEditor.click();
-      } else if (action === '2') {
-        const nuevo = prompt('Nuevo nombre:', item.name);
-        if (nuevo && nuevo.trim()) {
-          savedWorkouts[idx].name = nuevo.trim();
-          localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
-          renderSavedWorkouts();
-        }
-      } else if (action === '3') {
-        savedWorkouts.splice(idx, 1);
+      selectedSavedIdx = idx;
+      document.getElementById('action-sheet-title').textContent = item.name;
+      modalSavedActions.style.display = 'flex';
+    }
+
+    modalSavedActions.addEventListener('click', (e) => {
+      if (e.target === modalSavedActions) closeSavedActions();
+    });
+    document.getElementById('act-cancel').addEventListener('click', closeSavedActions);
+
+    document.getElementById('act-edit').addEventListener('click', () => {
+      const item = savedWorkouts[selectedSavedIdx];
+      closeSavedActions();
+      if (!item) return;
+      config = {
+        ...ZERO_CONFIG,
+        ...item.config,
+        cycles: Math.max(1, Number(item.config.cycles) || 1),
+        sets: Math.max(1, Number(item.config.sets) || 1)
+      };
+      updateSetupUI();
+      tabEditor.click();
+    });
+
+    document.getElementById('act-preview').addEventListener('click', () => {
+      const item = savedWorkouts[selectedSavedIdx];
+      closeSavedActions();
+      if (!item) return;
+      openPreviewModal(item.config);
+    });
+
+    document.getElementById('act-notes').addEventListener('click', () => {
+      const idx = selectedSavedIdx;
+      const item = savedWorkouts[idx];
+      closeSavedActions();
+      if (!item) return;
+      const noteText = prompt(`Notas para "${item.name}":`, item.notes || '');
+      if (noteText !== null) {
+        savedWorkouts[idx].notes = noteText.trim();
         localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
         renderSavedWorkouts();
       }
-    }
+    });
+
+    document.getElementById('act-copy').addEventListener('click', () => {
+      const item = savedWorkouts[selectedSavedIdx];
+      closeSavedActions();
+      if (!item) return;
+      const copyItem = {
+        name: `${item.name} (Copia)`,
+        config: { ...item.config },
+        notes: item.notes || ''
+      };
+      savedWorkouts.unshift(copyItem);
+      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
+      renderSavedWorkouts();
+    });
+
+    document.getElementById('act-delete').addEventListener('click', () => {
+      const idx = selectedSavedIdx;
+      closeSavedActions();
+      if (idx < 0 || idx >= savedWorkouts.length) return;
+      savedWorkouts.splice(idx, 1);
+      localStorage.setItem('halo_tabata_saved_v2', JSON.stringify(savedWorkouts));
+      renderSavedWorkouts();
+    });
 
     function triggerSaveCurrentWorkout() {
       const name = prompt('Nombre del entrenamiento:', `Entrenamiento ${savedWorkouts.length + 1}`);
@@ -1747,8 +2017,8 @@ Escribe:
     /* ==========================================================================
        5. MODAL VISTA PREVIA
        ========================================================================== */
-    document.getElementById('btn-preview').addEventListener('click', () => {
-      const tl = buildTimeline(config);
+    function openPreviewModal(targetCfg) {
+      const tl = buildTimeline(targetCfg);
       const totalSec = tl.reduce((a, b) => a + b.duration, 0);
 
       const prepSec = tl.filter(i => i.type === 'prepare').reduce((a, b) => a + b.duration, 0);
@@ -1761,7 +2031,7 @@ Escribe:
       const coolCnt = tl.filter(i => i.type === 'cooldown').length;
 
       let html = `
-        <svg class="halo-preview-svg" viewBox="76 98 229 204" aria-label="HALO"><use href="#halo-brand-mark"/></svg>
+        <svg class="halo-preview-svg" viewBox="76 98 229 204" xmlns="http://www.w3.org/2000/svg"><path d="M 200 206 L 196 210 L 196 211 L 194 213 L 194 214 L 192 217 L 192 223 L 191 224 L 191 229 L 190 230 L 190 236 L 189 237 L 189 243 L 188 244 L 188 253 L 186 256 L 186 264 L 185 265 L 185 269 L 184 270 L 184 279 L 183 280 L 183 292 L 184 293 L 184 295 L 185 295 L 190 299 L 266 299 L 267 298 L 269 298 L 270 297 L 271 297 L 273 295 L 273 294 L 276 291 L 276 290 L 277 289 L 277 287 L 278 286 L 278 281 L 279 280 L 279 272 L 280 271 L 280 269 L 281 268 L 281 259 L 282 258 L 282 255 L 283 254 L 283 241 L 285 239 L 285 231 L 286 230 L 286 225 L 287 224 L 287 211 L 286 210 L 286 208 L 283 207 L 281 205 L 280 205 L 279 204 L 207 204 L 206 205 L 204 205 L 203 206 Z M 230 213 L 231 213 L 232 214 L 254 214 L 255 215 L 256 215 L 258 217 L 258 228 L 257 229 L 257 233 L 256 234 L 256 240 L 255 241 L 255 247 L 254 248 L 254 255 L 253 256 L 253 262 L 252 263 L 252 271 L 251 272 L 251 276 L 250 277 L 250 283 L 249 284 L 248 287 L 246 289 L 243 289 L 242 290 L 216 290 L 214 288 L 213 288 L 212 287 L 212 279 L 213 278 L 213 265 L 215 263 L 215 255 L 216 254 L 216 250 L 217 249 L 217 240 L 218 239 L 218 235 L 219 234 L 219 228 L 220 227 L 220 222 L 221 221 L 221 219 L 222 218 L 222 217 L 224 215 L 227 215 Z M 90 204 L 89 205 L 89 207 L 88 208 L 88 216 L 87 217 L 87 223 L 86 224 L 86 231 L 85 232 L 85 237 L 84 238 L 84 244 L 83 245 L 83 251 L 82 252 L 82 260 L 81 261 L 81 265 L 80 266 L 80 271 L 79 272 L 79 279 L 78 280 L 78 291 L 79 292 L 80 295 L 85 299 L 168 299 L 169 300 L 170 299 L 171 299 L 171 290 L 112 290 L 107 287 L 107 273 L 109 271 L 109 263 L 110 262 L 110 257 L 111 256 L 111 248 L 112 247 L 112 242 L 113 241 L 113 232 L 115 229 L 115 222 L 116 221 L 116 216 L 117 215 L 117 204 Z M 215 101 L 215 102 L 214 103 L 213 103 L 210 106 L 210 107 L 208 109 L 208 114 L 206 117 L 206 124 L 205 125 L 205 130 L 204 131 L 204 139 L 203 140 L 203 143 L 202 144 L 202 154 L 201 155 L 201 158 L 200 159 L 200 167 L 199 168 L 199 174 L 198 175 L 198 181 L 197 182 L 197 187 L 196 188 L 196 195 L 223 195 L 224 194 L 224 193 L 225 192 L 225 184 L 226 183 L 226 179 L 227 178 L 227 171 L 228 170 L 228 167 L 229 166 L 229 157 L 230 156 L 230 154 L 232 152 L 266 152 L 267 153 L 267 155 L 268 156 L 268 158 L 267 159 L 267 166 L 266 167 L 266 175 L 264 177 L 264 188 L 263 189 L 263 194 L 264 195 L 290 195 L 291 194 L 291 192 L 292 191 L 292 184 L 293 183 L 293 175 L 294 174 L 294 169 L 295 168 L 295 160 L 296 159 L 296 156 L 297 155 L 297 148 L 298 147 L 298 144 L 299 143 L 299 133 L 300 132 L 300 128 L 301 127 L 301 120 L 302 119 L 302 114 L 303 113 L 303 110 L 302 109 L 302 107 L 301 106 L 301 105 L 297 101 L 296 101 L 295 100 L 219 100 L 218 101 Z M 236 113 L 237 112 L 238 112 L 241 109 L 270 109 L 273 112 L 273 120 L 272 121 L 272 130 L 271 131 L 271 136 L 270 137 L 270 141 L 269 142 L 238 142 L 237 143 L 235 143 L 234 142 L 233 142 L 232 141 L 232 138 L 233 137 L 233 128 L 234 127 L 234 124 L 235 123 L 235 116 L 236 115 Z M 104 100 L 104 103 L 103 104 L 103 111 L 102 112 L 102 119 L 101 120 L 101 125 L 100 126 L 100 132 L 99 133 L 99 139 L 98 140 L 98 148 L 97 149 L 97 153 L 96 154 L 96 159 L 95 160 L 95 167 L 94 168 L 94 175 L 93 176 L 93 181 L 92 182 L 92 187 L 91 188 L 91 194 L 92 195 L 119 195 L 119 192 L 120 191 L 120 188 L 121 187 L 121 177 L 123 174 L 123 161 L 125 158 L 125 155 L 127 152 L 162 152 L 163 153 L 163 158 L 162 159 L 162 167 L 160 170 L 160 183 L 158 186 L 158 195 L 185 195 L 187 192 L 187 184 L 188 183 L 188 178 L 189 177 L 189 169 L 190 168 L 190 163 L 191 162 L 191 153 L 193 150 L 193 142 L 194 141 L 194 137 L 195 136 L 195 127 L 196 126 L 196 121 L 197 120 L 197 113 L 198 112 L 198 108 L 199 107 L 199 100 L 170 100 L 170 111 L 169 112 L 169 115 L 168 116 L 168 126 L 166 129 L 166 136 L 165 137 L 165 140 L 162 142 L 128 142 L 127 141 L 127 136 L 128 135 L 128 130 L 129 129 L 129 126 L 130 125 L 130 119 L 131 118 L 131 105 L 133 103 L 133 100 Z" fill="#659460" fill-rule="evenodd"/></svg>
         <div class="pv-header-stats">
           <div><strong>Total:</strong> ${totalSec} seg • ${tl.length} intervalos</div>
           ${prepCnt ? `<div>Preparación: ${prepSec} seg • ${prepCnt} intervalo</div>` : ''}
@@ -1792,6 +2062,10 @@ Escribe:
 
       document.getElementById('preview-content').innerHTML = html;
       document.getElementById('modal-preview').style.display = 'flex';
+    }
+
+    document.getElementById('btn-preview').addEventListener('click', () => {
+      openPreviewModal(config);
     });
 
     document.getElementById('btn-close-preview').addEventListener('click', () => {
@@ -1987,9 +2261,6 @@ Escribe:
       if (!forceFullUpdate && remSec === lastRenderedSecond) return;
       lastRenderedSecond = remSec;
 
-      // Texto limpio de la fase actual encima del reloj (sin número de orden ni cantidad)
-      document.getElementById('timer-phase-above').textContent = item.label.toUpperCase();
-
       // Verde de fase "trabajo" en todas las fases, excepto últimos 3 segundos (3, 2, 1) en rojo
       const bigNumEl = document.getElementById('timer-seconds');
       const isLastThreeSeconds = remSec <= 3 && remSec >= 1;
@@ -2063,15 +2334,19 @@ Escribe:
 
     function finishWorkout() {
       isRunning = false;
+      currentIndex = activeTimeline.length;
+      lastRenderedSecond = 0;
       bgWorker.postMessage('stop');
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       playSoundForPhase('finish');
       releaseWakeLock();
       stopKeepAliveAudio();
 
-      document.getElementById('timer-phase-above').textContent = 'FIN';
-      document.getElementById('timer-seconds').textContent = '0';
+      const isLandscape = window.matchMedia("(orientation: landscape)").matches;
+      document.getElementById('timer-header-sub').textContent = isLandscape ? '00:00' : '';
+      document.getElementById('timer-seconds').textContent = formatTime(0);
       document.getElementById('timer-seconds').style.color = 'var(--num-work)';
+      document.getElementById('timer-current-desc').textContent = '';
       document.getElementById('timer-progress-bar').style.width = '100%';
     }
 
@@ -2106,7 +2381,10 @@ Escribe:
     });
 
     document.getElementById('btn-prev-interval').addEventListener('click', () => {
-      if (currentIndex > 0) {
+      if (activeTimeline.length === 0) return;
+      if (currentIndex >= activeTimeline.length) {
+        jumpToInterval(activeTimeline.length - 1, false);
+      } else if (currentIndex > 0) {
         jumpToInterval(currentIndex - 1, false);
       } else {
         jumpToInterval(0, false);
